@@ -1,8 +1,8 @@
 {
   "target": "preview/pr/187",
   "label": "Pull request #187",
-  "commit": "25872004f8b6def1fa40872d9171a19979cd2617",
-  "builtAt": "2026-11-29T07:42:59.462Z",
+  "commit": "d2714c9fd949c6e43a1c14be91d89e365f601f48",
+  "builtAt": "2026-11-29T08:51:22.339Z",
   "models": [
     {
       "assessment": "pkimm",
