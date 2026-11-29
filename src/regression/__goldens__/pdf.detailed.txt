@@ -1,0 +1,887 @@
+---- page 1 ----
+PKI Maturity Model
+Detailed Report
+{version}
+{generated}
+---- page 2 ----
+Attestation Statement
+PKI Maturity Level: 2 — 2 - Foundational
+Level 2 — 16 of 16 categories, 77 of 77 requirements in scope; 0 excluded — see detailed report
+Assessment Name Full assessment 2026
+Assessor Name J. Reviewer
+Assessed Organization Acme Root CA
+Assessor's Company Acme Consulting
+Assessor Position External
+Assessment Type Formal · Medium confidence
+Model Reference PKI Maturity Model 2.0.0
+Module maturity
+Governance 2 - Foundational
+Management 2 - Foundational
+Operations 2 - Foundational
+Resources 3 - Advanced
+Timeline
+Started: 2026-01-01
+Target completion: 2026-03-01
+Completed: 2026-02-20
+Duration: 50 days
+Scope
+16 of 16 categories and 77 of 77 requirements are in scope.
+All categories and requirements are in scope.
+2 / 19 {version} {generated}
+---- page 3 ----
+Maturity level distribution
+How the 77 in-scope requirements are distributed across the maturity levels, per module. Each bar segment shows the number of requirements at
+that level; the exact per-category numbers follow in the table below.
+Governance 
+5 5 5 5 5 
+25
+Management 
+5 4 4 4 4 
+21
+Operations 
+3 4 4 4 3 
+18
+Resources 
+3 3 2 2 3 
+13
+N/A Not assessed L1 L2 L3 L4 L5
+Category N/A Not Assessed 1 2 3 4 5 Total applicable
+G — Governance
+Strategy and vision 0 0 1 1 1 1 0 4
+Policies and documentation 0 0 1 1 1 1 2 6
+Compliance 0 0 1 1 1 1 0 4
+Processes and procedures 0 0 1 1 1 1 1 5
+Cryptography 0 0 1 1 1 1 2 6
+Subtotal 0 0 5 5 5 5 5 25
+M — Management
+Key management 0 0 1 1 1 1 1 5
+Certificate management 0 0 2 1 1 1 1 6
+Infrastructure management 0 0 1 1 1 1 1 5
+Change management and agility 0 0 1 1 1 1 1 5
+Subtotal 0 0 5 4 4 4 4 21
+3 / 19 {version} {generated}
+---- page 4 ----
+O — Operations
+Resilience 0 0 1 2 1 1 1 6
+Automation 0 0 0 0 1 1 1 3
+Interoperability 0 0 1 1 1 0 0 3
+Monitoring and auditing 0 0 1 1 1 2 1 6
+Subtotal 0 0 3 4 4 4 3 18
+R — Resources
+Sourcing 0 0 1 1 1 0 1 4
+Knowledge and training 0 0 1 1 1 1 1 5
+Awareness 0 0 1 1 0 1 1 4
+Subtotal 0 0 3 3 2 2 3 13
+Total 0 0 16 16 15 15 15 77
+Assessment Completeness
+Overall: 16 / 16 (100%) Governance: 5 / 5 (100%) Management: 4 / 4 (100%) Operations: 4 / 4 (100%) Resources: 3 / 3 (100%)
+PKI Environment
+Field Value
+Components Root CA, two policy CAs, RA/registration portal, OCSP responders.
+Out-of-scope considerations Legacy self-signed device certificates are excluded.
+High-level design
+The production PKI environment spans three tiers: an offline air-gapped root CA held in a hardware security module inside a controlled vault,
+an issuing tier of policy CAs dedicated per business line (retail banking, corporate treasury, and internal IT operations), and a set of registration
+authorities integrated with the corporate identity provider for automated enrollment. Certificates are issued for TLS server authentication,
+S/MIME email protection, code signing for internally developed applications, and device identity for the internal IoT fleet. Key ceremonies for
+the root and policy CAs are performed twice a year with an independent witness and recorded on video for audit purposes, and revocation is
+published via both CRL and OCSP with a four-hour refresh cadence across all issuing tiers.
+Points of interaction Corporate IdP, internal ticketing system, HSM vault.
+4 / 19 {version} {generated}
+---- page 5 ----
+Requirement Assessment
+G — Governance
+Strategy and vision
+Requirement Result Notes Evidence
+Organizational sponsor and support (flagged) 
+1 - Initial 
+Rationale for sponsor-support. Evidence for sponsor-support.
+Formal assignment of responsible leadership
+(completed)
+2 - Foundational 
+Rationale for
+responsible-leadership.
+Evidence for
+responsible-leadership.
+Scope and business drivers for PKI (completed) 
+3 - Advanced 
+Rationale for scope-and-drivers. Evidence for scope-and-drivers.
+Architecture and design of the PKI 
+4 - Managed 
+Rationale for architecture. Evidence for architecture.
+Policies and documentation
+Requirement Result Notes Evidence
+The scope of policies is defined and
+documented (completed)
+5 - Optimized 
+Rationale for policy-scope. Evidence for policy-scope.
+Certificate policy is documented and published
+(completed)
+1 - Initial 
+Rationale for certificate-policy. Evidence for certificate-policy.
+Certification practice statement is documented
+and published
+2 - Foundational 
+Rationale for practice-statement. Evidence for practice-statement.
+Disclosure statement is documented and
+published (completed) (flagged)
+3 - Advanced 
+Rationale for
+disclosure-statement.
+Evidence for
+disclosure-statement.
+Policies are periodically reviewed and updated
+(completed)
+4 - Managed 
+Rationale for policy-review. Evidence for policy-review.
+Certificate validation requirements are
+documented, implemented, and verified
+5 - Optimized 
+Rationale for
+validation-requirements.
+Evidence for
+validation-requirements.
+Compliance
+Requirement Result Notes Evidence
+Compliance policies are defined, implemented,
+and communicated (completed)
+1 - Initial 
+Rationale for
+compliance-policies.
+Evidence for
+compliance-policies.
+A program to monitor compliance with the
+policies is established (completed)
+2 - Foundational 
+Rationale for
+compliance-monitoring.
+Evidence for
+compliance-monitoring.
+Responsibilities for the compliance are formally
+defined and assigned
+3 - Advanced 
+Rationale for
+compliance-responsibilities.
+Evidence for
+compliance-responsibilities.
+List of relevant laws, regulations, and standards,
+exist and is maintained (completed)
+4 - Managed 
+Rationale for
+regulatory-inventory.
+Evidence for regulatory-inventory.
+5 / 19 {version} {generated}
+---- page 6 ----
+Processes and procedures
+Requirement Result Notes Evidence
+Scope of processes and procedure is aligned
+with policies (completed) (flagged)
+5 - Optimized 
+Rationale for process-scope. Evidence for process-scope.
+Processes and procedures are formally
+documented and followed
+1 - Initial 
+Rationale for
+process-documentation.
+Evidence for
+process-documentation.
+Recurring activities are executed on time
+(completed)
+2 - Foundational 
+Rationale for bau-execution. Evidence for bau-execution.
+Evidence from procedures is collected and
+maintained (completed)
+3 - Advanced 
+Rationale for process-evidence. Evidence for process-evidence.
+Processes and procedures are reviewed and
+updated
+4 - Managed 
+Rationale for
+process-improvement.
+Evidence for
+process-improvement.
+Cryptography
+Requirement Result Notes Evidence
+Cryptographic terminology and scope are
+defined and documented (completed)
+5 - Optimized 
+Rationale for crypto-terminology. Evidence for crypto-terminology.
+Cryptographic algorithms and parameters are
+documented and approved (completed)
+1 - Initial 
+Rationale for crypto-algorithms. Evidence for crypto-algorithms.
+Cryptographic protocols and versions are
+documented and approved (flagged)
+2 - Foundational 
+Rationale for crypto-protocols. Evidence for crypto-protocols.
+Visibility into cryptographic usage is established
+and maintained (completed)
+3 - Advanced 
+Rationale for crypto-visibility. Evidence for crypto-visibility.
+Cryptographic lifecycle and deprecation rules
+are defined (completed)
+4 - Managed 
+Rationale for crypto-lifecycle. Evidence for crypto-lifecycle.
+Cryptographic agility is defined and governed 
+5 - Optimized 
+Rationale for crypto-agility. Evidence for crypto-agility.
+M — Management
+Key management
+Requirement Result Notes Evidence
+Key management roles and responsibilities are
+documented and formally assigned (completed)
+1 - Initial 
+Rationale for key-mgmt-roles. Evidence for key-mgmt-roles.
+Inventory of cryptographic keys is documented
+and maintained (completed)
+2 - Foundational 
+Rationale for key-inventory. Evidence for key-inventory.
+Inventory of cryptographic devices is
+documented and maintained
+3 - Advanced 
+Rationale for device-inventory. Evidence for device-inventory.
+Each cryptographic key is defined and has
+documented lifecycle procedures (completed)
+(flagged)
+4 - Managed 
+Rationale for key-lifecycle. Evidence for key-lifecycle.
+Key management is periodically reviewed and
+updated (completed)
+5 - Optimized 
+Rationale for key-mgmt-review. Evidence for key-mgmt-review.
+6 / 19 {version} {generated}
+---- page 7 ----
+Certificate management
+Requirement Result Notes Evidence
+Certificate profiles are documented 
+1 - Initial 
+Rationale for cert-profiles. Evidence for cert-profiles.
+Certificate lifecycle management is
+documented (completed)
+2 - Foundational 
+Rationale for cert-lifecycle. Evidence for cert-lifecycle.
+Inventory of certificates is documented
+(completed)
+3 - Advanced 
+Rationale for cert-inventory. Evidence for cert-inventory.
+Certificate discovery process is documented 
+4 - Managed 
+Rationale for cert-discovery. Evidence for cert-discovery.
+Certificate management is periodically reviewed
+and updated (completed)
+5 - Optimized 
+Rationale for cert-mgmt-review. Evidence for cert-mgmt-review.
+Organizational PKI governance (completed)
+(flagged)
+1 - Initial 
+Rationale for pki-governance. Evidence for pki-governance.
+Infrastructure management
+Requirement Result Notes Evidence
+Network and deployment infrastructure is
+documented
+2 - Foundational 
+Rationale for
+infra-documentation.
+Evidence for
+infra-documentation.
+Separation and segmentation principles are
+applied (completed)
+3 - Advanced 
+Rationale for
+network-segmentation.
+Evidence for
+network-segmentation.
+Network vulnerability management is
+implemented and maintained (completed)
+4 - Managed 
+Rationale for
+vulnerability-management.
+Evidence for
+vulnerability-management.
+Infrastructure recovery objectives controls 
+5 - Optimized 
+Rationale for recovery-objectives. Evidence for recovery-objectives.
+Infrastructure activities are periodically
+reviewed (completed)
+1 - Initial 
+Rationale for infra-review. Evidence for infra-review.
+Change management and agility
+Requirement Result Notes Evidence
+The policy for change management and agility is
+documented (completed)
+2 - Foundational 
+Rationale for change-policy. Evidence for change-policy.
+Request for change structure is documented
+and followed (flagged)
+3 - Advanced 
+Rationale for change-request. Evidence for change-request.
+The change management process is
+documented and implemented (completed)
+4 - Managed 
+Rationale for change-process. Evidence for change-process.
+Requirements for agility are identified
+(completed)
+5 - Optimized 
+Rationale for
+agility-requirements.
+Evidence for agility-requirements.
+Change management and agility is periodically
+reviewed
+1 - Initial 
+Rationale for
+change-mgmt-review.
+Evidence for
+change-mgmt-review.
+7 / 19 {version} {generated}
+---- page 8 ----
+O — Operations
+Resilience
+Requirement Result Notes Evidence
+Risk assessment and business impact analysis
+(completed)
+2 - Foundational 
+Rationale for risk-assessment. Evidence for risk-assessment.
+Cyber-security management and incident
+planning (completed)
+3 - Advanced 
+Rationale for incident-planning. Evidence for incident-planning.
+Business continuity planning and disaster
+recovery
+4 - Managed 
+Rationale for business-continuity. Evidence for business-continuity.
+Technology future proofing (completed)
+(flagged)
+5 - Optimized 
+Rationale for future-proofing. Evidence for future-proofing.
+Competence and information sharing
+(completed)
+1 - Initial 
+Rationale for
+competence-sharing.
+Evidence for
+competence-sharing.
+Continual review and improvement 
+2 - Foundational 
+Rationale for
+continual-improvement.
+Evidence for
+continual-improvement.
+Automation
+Requirement Result Notes Evidence
+Process automation description (completed) 
+3 - Advanced 
+Rationale for
+automation-description.
+Evidence for
+automation-description.
+Monitoring and auditing of automated process
+(completed)
+4 - Managed 
+Rationale for
+automation-monitoring.
+Evidence for
+automation-monitoring.
+Incidents and exceptions handling 
+5 - Optimized 
+Rationale for exception-handling. Evidence for exception-handling.
+Interoperability
+Requirement Result Notes Evidence
+Maintain PKI interoperability strategy
+(completed)
+1 - Initial 
+Rationale for interop-strategy. Evidence for interop-strategy.
+Documented integration guidance (completed)
+(flagged)
+2 - Foundational 
+Rationale for
+integration-guidance.
+Evidence for
+integration-guidance.
+Adoption and application of open standards 
+3 - Advanced 
+Rationale for open-standards. Evidence for open-standards.
+8 / 19 {version} {generated}
+---- page 9 ----
+Monitoring and auditing
+Requirement Result Notes Evidence
+Monitoring events and logging requirements are
+defined and documented (completed)
+4 - Managed 
+Rationale for
+logging-requirements.
+Evidence for
+logging-requirements.
+Event logs from systems are collected
+(completed)
+5 - Optimized 
+Rationale for log-collection. Evidence for log-collection.
+Audit trail can be reconstructed from audit logs 
+1 - Initial 
+Rationale for audit-trail. Evidence for audit-trail.
+Monitoring of operational and security events is
+implemented (completed)
+2 - Foundational 
+Rationale for event-monitoring. Evidence for event-monitoring.
+Critical events are immediately alerted and
+resolved according to incident response plans
+(completed)
+3 - Advanced 
+Rationale for
+critical-event-alerting.
+Evidence for
+critical-event-alerting.
+Review of events and logs is periodically
+performed (flagged)
+4 - Managed 
+Rationale for log-review. Evidence for log-review.
+R — Resources
+Sourcing
+Requirement Result Notes Evidence
+Resources are identified and documented
+(completed)
+5 - Optimized 
+Rationale for
+resource-identification.
+Evidence for
+resource-identification.
+Resources are clearly defined (completed) 
+1 - Initial 
+Rationale for resource-definition. Evidence for resource-definition.
+Availability of resources 
+2 - Foundational 
+Rationale for
+resource-availability.
+Evidence for resource-availability.
+Resources are periodically reviewed
+(completed)
+3 - Advanced 
+Rationale for resource-review. Evidence for resource-review.
+Knowledge and training
+Requirement Result Notes Evidence
+Establish training plan (completed) 
+4 - Managed 
+Rationale for training-plan. Evidence for training-plan.
+Responsible personnel receive training 
+5 - Optimized 
+Rationale for personnel-training. Evidence for personnel-training.
+Perform security awareness training
+(completed) (flagged)
+1 - Initial 
+Rationale for
+security-awareness-training.
+Evidence for
+security-awareness-training.
+Establish education plan (completed) 
+2 - Foundational 
+Rationale for education-plan. Evidence for education-plan.
+Periodically review knowledge 
+3 - Advanced 
+Rationale for knowledge-review. Evidence for knowledge-review.
+Awareness
+Requirement Result Notes Evidence
+Establish and maintain awareness plan
+(completed)
+4 - Managed 
+Rationale for awareness-plan. Evidence for awareness-plan.
+Disclose PKI information (completed) 
+5 - Optimized 
+Rationale for pki-disclosure. Evidence for pki-disclosure.
+Establish single point of contact 
+1 - Initial 
+Rationale for
+single-point-of-contact.
+Evidence for
+single-point-of-contact.
+Timely communication of important information
+(completed)
+2 - Foundational 
+Rationale for
+timely-communication.
+Evidence for
+timely-communication.
+9 / 19 {version} {generated}
+---- page 10 ----
+Gap to Next Level
+Governance — Strategy and vision
+Current: 
+2 
+Next: 
+3 
+Level 2 to Level 3 (Advanced)
+Next-level criteria There is a responsible sponsor of the PKI. Strategy has been defined and approved.
+Limiting requirement Level
+Organizational sponsor and support 
+1
+Formal assignment of responsible leadership 
+2
+Governance — Policies and documentation
+Current: 
+3 
+Next: 
+4 
+Level 3 to Level 4 (Managed)
+Next-level criteria Disclosure of information contains all relevant policies and documentation. CP and CPS are
+published and available. There is a documentation management in place that covers the policies and
+documentation.
+Limiting requirement Level
+Certificate policy is documented and published 
+1
+Certification practice statement is documented and published 
+2
+Disclosure statement is documented and published 
+3
+Governance — Compliance
+Current: 
+2 
+Next: 
+3 
+Level 2 to Level 3 (Advanced)
+Next-level criteria Compliance policy is defined, implemented, and communicated. Compliance program is
+established.
+Limiting requirement Level
+Compliance policies are defined, implemented, and communicated 
+1
+A program to monitor compliance with the policies is established 
+2
+Governance — Processes and procedures
+Current: 
+2 
+Next: 
+3 
+Level 2 to Level 3 (Advanced)
+Next-level criteria The scope of the processes and procedures covers entire PKI implementation and policies, and is
+documented and followed.
+Limiting requirement Level
+Processes and procedures are formally documented and followed 
+1
+Recurring activities are executed on time 
+2
+10 / 19 {version} {generated}
+---- page 11 ----
+Governance — Cryptography
+Current: 
+3 
+Next: 
+4 
+Level 3 to Level 4 (Managed)
+Next-level criteria Cryptographic governance is comprehensive and consistently applied. The organization actively
+manages cryptographic lifecycles, monitors cryptographic usage, and plans cryptographic transitions
+based on risk, standards evolution, and business impact.
+Limiting requirement Level
+Cryptographic algorithms and parameters are documented and approved 
+1
+Cryptographic protocols and versions are documented and approved 
+2
+Visibility into cryptographic usage is established and maintained 
+3
+Management — Key management
+Current: 
+3 
+Next: 
+4 
+Level 3 to Level 4 (Managed)
+Next-level criteria Encryption and key management policies are documented, followed, and integrated in the
+organization. Inventory of cryptographic keys and devices is maintained and validated.
+Responsibilities and roles are assigned and aware of all processes and procedures.
+Limiting requirement Level
+Key management roles and responsibilities are documented and formally assigned 
+1
+Inventory of cryptographic keys is documented and maintained 
+2
+Inventory of cryptographic devices is documented and maintained 
+3
+Management — Certificate management
+Current: 
+2 
+Next: 
+3 
+Level 2 to Level 3 (Advanced)
+Next-level criteria
+Certificate profiles and attributes are documented and enforced. Certificate lifecycle management is documented and followed. Inventory of
+certificates is maintained with up-to-date information. Certificate management procedures and controls on are in place but not fully followed
+and understood.
+Limiting requirement Level
+Certificate profiles are documented 
+1
+Certificate lifecycle management is documented 
+2
+Organizational PKI governance 
+1
+11 / 19 {version} {generated}
+---- page 12 ----
+Management — Infrastructure management
+Current: 
+2 
+Next: 
+3 
+Level 2 to Level 3 (Advanced)
+Next-level criteria Infrastructure is documented and managed. Network vulnerability management is implemented.
+Responsibility for infrastructure is defined and approved by the management.
+Limiting requirement Level
+Network and deployment infrastructure is documented 
+2
+Infrastructure activities are periodically reviewed 
+1
+Management — Change management and agility
+Current: 
+3 
+Next: 
+4 
+Level 3 to Level 4 (Managed)
+Next-level criteria Change management is integrated with the organizational change management process.
+Requirements for the agility are identified and implemented. Procedures are followed and monitored.
+Limiting requirement Level
+The policy for change management and agility is documented 
+2
+Request for change structure is documented and followed 
+3
+Change management and agility is periodically reviewed 
+1
+Operations — Resilience
+Current: 
+2 
+Next: 
+3 
+Level 2 to Level 3 (Advanced)
+Next-level criteria Resilience strategy is defined and implemented. Business continuity planning and disaster recovery
+is executed on a regular basis.
+Limiting requirement Level
+Risk assessment and business impact analysis 
+2
+Competence and information sharing 
+1
+Continual review and improvement 
+2
+Operations — Automation
+Current: 
+3 
+Next: 
+4 
+Level 3 to Level 4 (Managed)
+Next-level criteria Automation is used for all tasks, where it makes sense. Automation is described, followed and
+monitored or audited.
+Limiting requirement Level
+Process automation description 
+3
+12 / 19 {version} {generated}
+---- page 13 ----
+Operations — Interoperability
+Current: 
+2 
+Next: 
+3 
+Level 2 to Level 3 (Advanced)
+Next-level criteria Interoperability strategy is defined and integrated within the infrastructure, covering all necessary
+components.
+Limiting requirement Level
+Maintain PKI interoperability strategy 
+1
+Documented integration guidance 
+2
+Operations — Monitoring and auditing
+Current: 
+2 
+Next: 
+3 
+Level 2 to Level 3 (Advanced)
+Next-level criteria Documeneted requirements for monitoring and auditing are defined and implemented. Logs are
+centrally collected and correlated with other records.
+Limiting requirement Level
+Audit trail can be reconstructed from audit logs 
+1
+Monitoring of operational and security events is implemented 
+2
+Resources — Sourcing
+Current: 
+3 
+Next: 
+4 
+Level 3 to Level 4 (Managed)
+Next-level criteria Resources are identified, documented, and clearly defined. Resource management process ensures
+that the resources are available when needed.
+Limiting requirement Level
+Resources are clearly defined 
+1
+Availability of resources 
+2
+Resources are periodically reviewed 
+3
+Resources — Knowledge and training
+Current: 
+3 
+Next: 
+4 
+Level 3 to Level 4 (Managed)
+Next-level criteria Training plan is defined, maintained and integrated in the organization. It is executed and requirements
+on the knowledge and proficiency are monitored.
+Limiting requirement Level
+Perform security awareness training 
+1
+Establish education plan 
+2
+Periodically review knowledge 
+3
+13 / 19 {version} {generated}
+---- page 14 ----
+Resources — Awareness
+Current: 
+3 
+Next: 
+4 
+Level 3 to Level 4 (Managed)
+Next-level criteria The awareness program is designed to support the PKI participants. The awareness plan is defined,
+followed and communicated to all PKI participants. It is maintained and monitored over the time.
+Limiting requirement Level
+Establish single point of contact 
+1
+Timely communication of important information 
+2
+14 / 19 {version} {generated}
+---- page 15 ----
+Action Plans
+Governance — Strategy and vision 
+2 - Foundational 5 - Optimized
+Responsibility
+Dana Lee
+Target date
+2026-06-01
+Objectives
+• Publish a CP/CPS
+Tasks 0 of 1 done
+Draft policy
+Outputs
+• Signed CP/CPS document
+Resources
+Legal counsel, 2 FTE-weeks
+Comments
+Coordinate with the compliance team.
+Governance — Policies and documentation 
+3 - Advanced 4 - Managed
+15 / 19 {version} {generated}
+---- page 16 ----
+Comparison to Baseline
+Comparing against baseline: Q1 Baseline 2026 · assessed 2026-01-15 · overall was 1 - Initial
+1 - Initial / 2 - Foundational +1
+Improved Declined — no change
+By module
+Module Baseline / Current Change
+Governance 
+1 / 2 
++1
+Management 
+1 / 2 
++1
+Operations 
+1 / 2 
++1
+Resources 
+1 / 3 
++2
+By category
+Category Baseline / Current Change
+Strategy and vision 
+1 / 2 
++1
+Policies and documentation 
+1 / 3 
++2
+Compliance 
+1 / 2 
++1
+Processes and procedures 
+1 / 2 
++1
+Cryptography 
+1 / 3 
++2
+Key management 
+1 / 3 
++2
+Certificate management 
+1 / 2 
++1
+Infrastructure management 
+1 / 2 
++1
+Change management and agility 
+1 / 3 
++2
+Resilience 
+1 / 2 
++1
+Automation 
+1 / 3 
++2
+Interoperability 
+1 / 2 
++1
+Monitoring and auditing 
+1 / 2 
++1
+Sourcing 
+1 / 3 
++2
+Knowledge and training 
+1 / 3 
++2
+Awareness 
+1 / 3 
++2
+Action plan reconciliation
+Category Target Achieved Status
+Strategy and vision 
+5 2 
+not-met
+16 / 19 {version} {generated}
+---- page 17 ----
+Policies and documentation 
+4 3 
+not-met
+17 / 19 {version} {generated}
+---- page 18 ----
+References
+Reference Authority Regions
+CA/Browser Forum Baseline Requirements for the Issuance and Management
+of Publicly-Trusted TLS Server Certificates
+CA/Browser Forum GLOBAL
+CNSA 2.0 - Commercial National Security Algorithm Suite 2.0 NSA US
+COBIT (Control Objectives for Information and Related Technologies) ISACA GLOBAL
+Common Vulnerabilities and Exposures (CVE) Program MITRE GLOBAL
+Common Vulnerability Scoring System (CVSS) FIRST GLOBAL
+18 / 19 {version} {generated}
+---- page 19 ----
+About PKI Maturity Model
+The maturity model is based on the Capability Maturity Model Integration (CMMI) developed by Carnegie Mellon University. It should provide the
+following:
+• Quickly understand the current level of capabilities and performance of the PKI
+• Support comparison of PKI maturity with similar organizations based on size or industry (anonymized)
+• Guidance on how to improve the capabilities of the current PKI
+• Improve overall PKI performance
+The PKI maturity model defines 5 levels of the PKI maturity based on different indicators and associated risks.
+Maturity level Short description
+Initial Unpredictable process with poor control and always reactive
+Foundational Process is characterized by each particular case or project and controls are often reactive
+Advanced Process is characterized by organizational standards and controls are proactive
+Managed Processes are measured and controlled, proactive approach
+Optimized Continuous improvement of the processes and procedures, proactive approach for future technology improvement
+About PKI Consortium
+The PKI Consortium is comprised of leading organizations that are committed to improve, create, and collaborate on generic, industry or use-case
+specific policies, procedures, best practices, standards, and tools that advance trust in assets and communication for everyone and everything
+using Public Key Infrastructure (PKI) as well as the security of the internet in general. By engaging with users, regulators, supervisory bodies and
+other interested or relying parties the consortium can address actual issues.
+Useful Resources
+Resource Description
+PKI Consortium PKI Consortium home page
+PKI maturity model Definition of the PKI maturity model and description of the maturity assessment process and procedures in
+order to rate the current maturity level and to track progress
+Categories description Description of PKI maturity model related categories and associated requirement, guidance, assessment
+tips, and references
+PKI maturity assessment process Description of the assessment process
+Extension framework Overview of the extension framework, including structure, scoring model, and the catalog of available
+extensions
+PKI maturity model community
+discussion
+Ideas, questions, or feedback that you want to share or discuss related to the PKI maturity model.
+PKI Maturity Model content © PKI Consortium, CC BY 4.0, pkic.org/pkimm
+Follow us on:
+19 / 19 {version} {generated}

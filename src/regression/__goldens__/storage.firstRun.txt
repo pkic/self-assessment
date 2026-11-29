@@ -1,0 +1,259 @@
+{
+  "assessments": [
+    {
+      "key": "00000000-0000-4000-8000-000000000001",
+      "value": {
+        "assessmentName": "",
+        "assessorName": "",
+        "dataVersion": "2.0.0",
+        "enabledExtensions": [],
+        "id": "00000000-0000-4000-8000-000000000001",
+        "meta": {
+          "createdAt": "2026-03-02T09:30:00.000Z",
+          "updatedAt": "2026-03-02T09:30:00.000Z"
+        },
+        "name": "New assessment",
+        "progress": {
+          "G.compliance": {
+            "applicability": true,
+            "description": "",
+            "level": 0,
+            "result": "Not Assessed"
+          },
+          "G.cryptography": {
+            "applicability": true,
+            "description": "",
+            "level": 0,
+            "result": "Not Assessed"
+          },
+          "G.policies-and-documentation": {
+            "applicability": true,
+            "description": "",
+            "level": 0,
+            "result": "Not Assessed"
+          },
+          "G.processes-and-procedures": {
+            "applicability": true,
+            "description": "",
+            "level": 0,
+            "result": "Not Assessed"
+          },
+          "G.strategy-and-vision": {
+            "applicability": true,
+            "description": "",
+            "level": 0,
+            "result": "Not Assessed"
+          },
+          "M.certificate-management": {
+            "applicability": true,
+            "description": "",
+            "level": 0,
+            "result": "Not Assessed"
+          },
+          "M.change-management-and-agility": {
+            "applicability": true,
+            "description": "",
+            "level": 0,
+            "result": "Not Assessed"
+          },
+          "M.infrastructure-management": {
+            "applicability": true,
+            "description": "",
+            "level": 0,
+            "result": "Not Assessed"
+          },
+          "M.key-management": {
+            "applicability": true,
+            "description": "",
+            "level": 0,
+            "result": "Not Assessed"
+          },
+          "O.automation": {
+            "applicability": true,
+            "description": "",
+            "level": 0,
+            "result": "Not Assessed"
+          },
+          "O.interoperability": {
+            "applicability": true,
+            "description": "",
+            "level": 0,
+            "result": "Not Assessed"
+          },
+          "O.monitoring-and-auditing": {
+            "applicability": true,
+            "description": "",
+            "level": 0,
+            "result": "Not Assessed"
+          },
+          "O.resilience": {
+            "applicability": true,
+            "description": "",
+            "level": 0,
+            "result": "Not Assessed"
+          },
+          "R.awareness": {
+            "applicability": true,
+            "description": "",
+            "level": 0,
+            "result": "Not Assessed"
+          },
+          "R.knowledge-and-training": {
+            "applicability": true,
+            "description": "",
+            "level": 0,
+            "result": "Not Assessed"
+          },
+          "R.sourcing": {
+            "applicability": true,
+            "description": "",
+            "level": 0,
+            "result": "Not Assessed"
+          }
+        },
+        "sourceStructure": "93 keys, sha256 61cedd78d9d21245ab6a795c0d017fa035e22b5009cd0c3d0fe0231ce6686783",
+        "useCaseDescription": ""
+      }
+    }
+  ],
+  "meta": [
+    {
+      "key": "deletions",
+      "value": {}
+    },
+    {
+      "key": "state",
+      "value": {
+        "activeId": "00000000-0000-4000-8000-000000000001",
+        "order": [
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "stateSchemaVersion": 1
+      }
+    }
+  ],
+  "revisions": [
+    {
+      "key": "00000000-0000-4000-8000-000000000002",
+      "value": {
+        "assessment": {
+          "assessmentName": "",
+          "assessorName": "",
+          "dataVersion": "2.0.0",
+          "enabledExtensions": [],
+          "id": "00000000-0000-4000-8000-000000000001",
+          "meta": {
+            "createdAt": "2026-03-02T09:30:00.000Z",
+            "updatedAt": "2026-03-02T09:30:00.000Z"
+          },
+          "name": "New assessment",
+          "progress": {
+            "G.compliance": {
+              "applicability": true,
+              "description": "",
+              "level": 0,
+              "result": "Not Assessed"
+            },
+            "G.cryptography": {
+              "applicability": true,
+              "description": "",
+              "level": 0,
+              "result": "Not Assessed"
+            },
+            "G.policies-and-documentation": {
+              "applicability": true,
+              "description": "",
+              "level": 0,
+              "result": "Not Assessed"
+            },
+            "G.processes-and-procedures": {
+              "applicability": true,
+              "description": "",
+              "level": 0,
+              "result": "Not Assessed"
+            },
+            "G.strategy-and-vision": {
+              "applicability": true,
+              "description": "",
+              "level": 0,
+              "result": "Not Assessed"
+            },
+            "M.certificate-management": {
+              "applicability": true,
+              "description": "",
+              "level": 0,
+              "result": "Not Assessed"
+            },
+            "M.change-management-and-agility": {
+              "applicability": true,
+              "description": "",
+              "level": 0,
+              "result": "Not Assessed"
+            },
+            "M.infrastructure-management": {
+              "applicability": true,
+              "description": "",
+              "level": 0,
+              "result": "Not Assessed"
+            },
+            "M.key-management": {
+              "applicability": true,
+              "description": "",
+              "level": 0,
+              "result": "Not Assessed"
+            },
+            "O.automation": {
+              "applicability": true,
+              "description": "",
+              "level": 0,
+              "result": "Not Assessed"
+            },
+            "O.interoperability": {
+              "applicability": true,
+              "description": "",
+              "level": 0,
+              "result": "Not Assessed"
+            },
+            "O.monitoring-and-auditing": {
+              "applicability": true,
+              "description": "",
+              "level": 0,
+              "result": "Not Assessed"
+            },
+            "O.resilience": {
+              "applicability": true,
+              "description": "",
+              "level": 0,
+              "result": "Not Assessed"
+            },
+            "R.awareness": {
+              "applicability": true,
+              "description": "",
+              "level": 0,
+              "result": "Not Assessed"
+            },
+            "R.knowledge-and-training": {
+              "applicability": true,
+              "description": "",
+              "level": 0,
+              "result": "Not Assessed"
+            },
+            "R.sourcing": {
+              "applicability": true,
+              "description": "",
+              "level": 0,
+              "result": "Not Assessed"
+            }
+          },
+          "sourceStructure": "93 keys, sha256 61cedd78d9d21245ab6a795c0d017fa035e22b5009cd0c3d0fe0231ce6686783",
+          "useCaseDescription": ""
+        },
+        "assessmentId": "00000000-0000-4000-8000-000000000001",
+        "createdAt": "2026-03-02T09:30:00.000Z",
+        "reason": "timer",
+        "revId": "00000000-0000-4000-8000-000000000002",
+        "seq": 1
+      }
+    }
+  ]
+}
