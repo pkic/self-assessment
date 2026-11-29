@@ -23,6 +23,9 @@ const model = parseEvidenceModel(
 const profile = parseAssessmentProfile(
   getBundledAssessmentProfileYaml("pqcmm-self-assessment", "1.1.0")!,
 );
+// Guidance of the 1.1.0 draft: texts, texts that fold, words in total and
+// words left visible. Update together with the model pin.
+const FOLD_STATS = { texts: 70, folded: 46, words: 5258, visible: 2335 };
 const level = (number: number) =>
   model.levels.find((item) => item.number === number)!;
 const complete = (target: number) =>
@@ -108,25 +111,31 @@ describe("criterionQuestionPlan", () => {
 });
 
 describe("splitGuidance", () => {
-  const filler = "The rest of the guidance goes on for a good while longer.";
+  const filler = "The rest of the guidance goes on for a good while longer. "
+    .repeat(4)
+    .trim();
+  const questions = model.levels
+    .flatMap((item) => item.assessment.groups)
+    .flatMap((group) => group.questions);
+  const words = (text: string) => text.trim().split(/\s+/).length;
 
   it("returns the first sentence and the rest", () => {
-    expect(splitGuidance(`Record the URL. ${filler} ${filler}`)).toEqual({
+    expect(splitGuidance(`Record the URL. ${filler}`)).toEqual({
       lead: "Record the URL.",
-      rest: `${filler} ${filler}`,
+      rest: filler,
     });
   });
 
   it("does not cut inside parentheses, abbreviations, numbers or URLs", () => {
     const lead =
       'Record exact names (e.g., ML-KEM-768. Not just "ML-KEM") as in question 1.5.1, e.g. from https://example.com/a.b for v1.2.';
-    expect(splitGuidance(`${lead} ${filler} ${filler}`).lead).toBe(lead);
+    expect(splitGuidance(`${lead} ${filler}`).lead).toBe(lead);
   });
 
   it("does not leave Markdown emphasis open", () => {
     const lead =
       "**If a library is used (see question 1.5.1). Then:** record it.";
-    expect(splitGuidance(`${lead} ${filler} ${filler}`).lead).toBe(lead);
+    expect(splitGuidance(`${lead} ${filler}`).lead).toBe(lead);
   });
 
   it("keeps short guidance and guidance that starts with a list whole", () => {
@@ -140,19 +149,45 @@ describe("splitGuidance", () => {
 
   it("loses no text from any guidance in the model", () => {
     const squash = (text: string) => text.replace(/\s+/g, "");
-    const guidance = model.levels
-      .flatMap((item) => item.assessment.groups)
-      .flatMap((group) => group.questions)
-      .flatMap((question) => (question.guidance ? [question.guidance] : []));
+    const guidance = questions.flatMap((question) =>
+      question.guidance ? [question.guidance] : [],
+    );
     let folded = 0;
+    let visible = 0;
     for (const text of guidance) {
       const { lead, rest } = splitGuidance(text);
       expect(squash(lead + rest)).toBe(squash(text));
       expect(lead.length).toBeGreaterThan(0);
+      expect(rest).not.toContain("**");
       if (rest) folded += 1;
+      visible += words(lead);
     }
-    // Nearly every guidance text is long enough to fold.
-    expect(folded).toBeGreaterThan(guidance.length * 0.8);
+    expect({
+      texts: guidance.length,
+      folded,
+      words: guidance.reduce((sum, text) => sum + words(text), 0),
+      visible,
+    }).toEqual(FOLD_STATS);
+  });
+
+  it("does not fold a short remainder or one that holds bold text", () => {
+    const short = `Record the URL. ${filler.slice(0, 190).trim()}`;
+    expect(splitGuidance(short)).toEqual({ lead: short, rest: "" });
+    const rule = `Record the setting. ${filler} **Use without it is a finding.**`;
+    expect(splitGuidance(rule)).toEqual({ lead: rule, rest: "" });
+  });
+
+  it.each([
+    ["5.2.2", /Classical use without an explicit operator setting is a/],
+    ["4.3.4", /An unmitigated one is a finding against 4\.1\.2/],
+    ["5.2.3", /Inconsistency between modes is a finding/],
+    ["2.2.5", /The distinction between Level 1 and Level 2 is the/],
+  ])("keeps the deciding sentence of %s visible", (id, sentence) => {
+    const { lead, rest } = splitGuidance(
+      questions.find((question) => question.id === id)!.guidance!,
+    );
+    expect(lead).toMatch(sentence);
+    expect(rest).toBe("");
   });
 });
 
@@ -298,6 +333,26 @@ describe("open items", () => {
     );
   });
 
+  it("does not hold a higher level back for the baseline, as the scoring does not", () => {
+    const record = complete(1);
+    record.criterionProgress["0.1.3"].status = "not-met";
+    // The scoring starts above the baseline level.
+    expect(
+      calculateGatedMaturityScore(model, record, profile.runtime.methodology)
+        .achievedLevel,
+    ).toBe(1);
+    expect(openItemsThroughLevel(model, record, profile, 1)).toEqual([]);
+    // Shown on its own, the baseline level still lists its open item.
+    expect(openItemsThroughLevel(model, record, profile, 0)).toEqual([
+      {
+        level: 0,
+        criterionId: "0.1.3",
+        kind: "conclusion",
+        label: "Conclusion",
+      },
+    ]);
+  });
+
   it("lists the selected level and every level below it", () => {
     const record = complete(1);
     expect(openItemsThroughLevel(model, record, profile, 1)).toEqual([]);
@@ -351,4 +406,82 @@ describe("open items", () => {
       }
     }
   });
+
+  // Seeded random damage to complete records, in both finding modes: the
+  // named items must agree with the scoring for every criterion and level.
+  it.each(["derived", "explicit"])(
+    "agrees with the scoring over random records (%s findings)",
+    (mode) => {
+      const tuned = structuredClone(profile);
+      tuned.runtime.methodology.parameters!.questionFindingMode = mode;
+      let seed = 12345;
+      const random = () => {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 2 ** 32;
+      };
+      const pick = <T>(items: T[]): T =>
+        items[Math.floor(random() * items.length)];
+      const questions = model.levels
+        .flatMap((item) => item.assessment.groups)
+        .flatMap((group) => group.questions);
+      const criteria = model.levels.flatMap((item) => item.criteria.items);
+      const junk = ["", " ", "soon", "no", "ftp://x", "2027-02-30", "-1|year"];
+      for (let round = 0; round < 300; round += 1) {
+        const record = complete(Math.floor(random() * 6));
+        for (const progress of Object.values(record.questionProgress)) {
+          if (mode === "explicit") progress.finding = "supports";
+        }
+        for (let step = 0; step < 4; step += 1) {
+          const question = pick(questions);
+          const answer = record.questionProgress[question.id];
+          const field = pick(question.response!.fields);
+          const own = record.criterionProgress[pick(criteria).id];
+          const operation = Math.floor(random() * 8);
+          if (operation === 0) delete record.questionProgress[question.id];
+          if (operation === 1 && answer) delete answer.values[field.key];
+          if (operation === 2 && answer) answer.values[field.key] = pick(junk);
+          if (operation === 3 && answer) {
+            const marked = field.nonSupportingValues?.[0];
+            if (marked !== undefined) {
+              answer.values[field.key] =
+                typeof marked === "boolean" ? (marked ? "yes" : "no") : marked;
+            }
+          }
+          if (operation === 4 && answer) {
+            answer.evidenceIds = pick([[], ["missing"], ["fixture-file"]]);
+          }
+          if (operation === 5 && own) {
+            own.status = pick(["met", "partial", "not-met", "not-assessed"]);
+          }
+          if (operation === 6 && own) own.evidenceStatement = pick(["", " "]);
+          if (operation === 7 && answer) answer.finding = "does-not-support";
+        }
+        const score = calculateGatedMaturityScore(
+          model,
+          record,
+          tuned.runtime.methodology,
+        );
+        for (const item of model.levels) {
+          const results = score.levelResults.find(
+            (entry) => entry.level === item.number,
+          )!.criteria!;
+          for (const criterion of item.criteria.items) {
+            expect([
+              criterion.id,
+              criterionOpenItems(item, criterion, record, tuned).length === 0,
+            ]).toEqual([
+              criterion.id,
+              results.find(({ id }) => id === criterion.id)!.met,
+            ]);
+          }
+          if (item.number === 0) continue;
+          expect([
+            item.number,
+            openItemsThroughLevel(model, record, tuned, item.number).length ===
+              0,
+          ]).toEqual([item.number, (score.achievedLevel ?? -1) >= item.number]);
+        }
+      }
+    },
+  );
 });

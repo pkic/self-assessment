@@ -9,6 +9,7 @@ import { buildExampleAssessment } from "./exampleAssessment";
 import { newEvidenceAssessment } from "./machine";
 import { parseEvidenceModel } from "./model";
 import { completeLevels } from "./testFixtures";
+import type { EvidenceAssessmentRecord } from "./types";
 
 const model = parseEvidenceModel(
   getBundledAssessmentModelYaml("pqcmm", "1.1.0")!,
@@ -92,6 +93,59 @@ describe("pinned levels for the existing fixtures", () => {
       });
     },
   );
+
+  // Each gate on its own: one thing wrong in an otherwise complete record
+  // keeps the level from being established and is named as the blocker.
+  it.each<[string, number, (record: EvidenceAssessmentRecord) => void, string]>(
+    [
+      [
+        "no evidence on a criterion of the first level that needs it",
+        1,
+        (record) => {
+          record.criterionProgress["1.1.2"].evidenceStatement = " ";
+        },
+        "1.1.2: evidence is required",
+      ],
+      [
+        "a criterion concluded as partial",
+        3,
+        (record) => {
+          record.criterionProgress["3.1.2"].status = "partial";
+        },
+        "3.1.2: partial",
+      ],
+      [
+        "a required file that is missing",
+        3,
+        (record) => {
+          record.questionProgress["3.4.4"].evidenceIds = [];
+        },
+        "3.1.3: assessment questions 3.4.4 do not support the criterion",
+      ],
+      [
+        "an at-least-one rule with none of its fields filled",
+        2,
+        (record) => {
+          delete record.questionProgress["2.2.4"].values.supportPolicyUrl;
+          delete record.questionProgress["2.2.4"].values.policyClause;
+        },
+        "2.1.1: assessment questions 2.2.4 do not support the criterion",
+      ],
+    ],
+  )("%s holds the level back", (_name, target, damage, blocker) => {
+    const record = completeLevels(
+      newEvidenceAssessment(model, profile),
+      model,
+      target,
+    );
+    expect(summary(record).achievedLevel).toBe(target);
+    damage(record);
+    expect(summary(record)).toMatchObject({
+      achievedLevel: target - 1,
+      nextLevel: target,
+      blockers: [blocker, ...notAssessedFrom(target + 1)],
+    });
+  });
 
   it("an answer the model marks as non-supporting holds Level 5 back", () => {
     const record = completeLevels(

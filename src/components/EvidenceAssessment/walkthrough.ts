@@ -79,7 +79,8 @@ export const criterionQuestionPlan = (
 };
 
 const ABBREVIATION = /\b(?:e\.g|i\.e|etc|vs|cf)\.$/i;
-const SHORT_REST = 60;
+// A short remainder is not worth a disclosure, and often holds the rule.
+const SHORT_REST = 200;
 
 const count = (text: string, pattern: RegExp): number =>
   text.match(pattern)?.length ?? 0;
@@ -93,8 +94,9 @@ const markdownBalanced = (text: string): boolean =>
 
 /**
  * Splits guidance into its first sentence and the rest, so the rest can sit
- * behind a disclosure. `rest` is empty when the guidance is short or does not
- * start with a plain sentence. Sentence ends inside parentheses, after
+ * behind a disclosure. `rest` is empty when the guidance is short, does not
+ * start with a plain sentence, or would hide bold text: the model sets its
+ * deciding rules in bold, and a rule is never folded away. Sentence ends inside parentheses, after
  * abbreviations and inside numbers or URLs do not count.
  */
 export const splitGuidance = (
@@ -124,7 +126,7 @@ export const splitGuidance = (
   }
   if (cut === -1) return whole;
   const rest = text.slice(cut).trim();
-  return rest.length < SHORT_REST
+  return rest.length < SHORT_REST || rest.includes("**")
     ? whole
     : { lead: text.slice(0, cut).trim(), rest };
 };
@@ -398,19 +400,30 @@ export const criterionOpenItems = (
 
 /**
  * Everything still open before `targetLevel` is established: the open items
- * of that level and of every level below it, in walkthrough order.
+ * of that level and of every level below it, in walkthrough order. Like the
+ * scoring strategy, a target above the baseline level does not wait for the
+ * baseline's own criteria; they are listed only when the baseline is the
+ * target.
  */
 export const openItemsThroughLevel = (
-  model: Pick<EvidenceModelData, "levels">,
+  model: Pick<EvidenceModelData, "levels" | "scoring">,
   record: RecordProgress,
   profile: AssessmentProfileData,
   targetLevel: number,
-): OpenItem[] =>
-  [...model.levels]
+): OpenItem[] => {
+  const configured = profile.runtime.methodology.parameters?.baselineLevel;
+  const baseline =
+    typeof configured === "number" ? configured : model.scoring.minimumLevel;
+  return [...model.levels]
     .sort((a, b) => a.number - b.number)
-    .filter((level) => level.number <= targetLevel)
+    .filter(
+      (level) =>
+        level.number <= targetLevel &&
+        (level.number > baseline || targetLevel <= baseline),
+    )
     .flatMap((level) =>
       level.criteria.items.flatMap((criterion) =>
         criterionOpenItems(level, criterion, record, profile),
       ),
     );
+};
