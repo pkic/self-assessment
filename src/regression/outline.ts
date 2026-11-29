@@ -4,7 +4,7 @@
 // Subtrees that repeat a shape already printed in the same view collapse to
 // one line: the element, "= #n" (the shape it repeats) and a short hash of
 // its full outline, so a change inside any repeated card still fails.
-import { sha256 } from "./harness";
+import { byCodeUnit, sha256 } from "./harness";
 
 interface Node {
   desc: string;
@@ -107,7 +107,7 @@ const describe = (el: Element): string | null => {
     NAME_FROM_CONTENT.test(el.tagName) ? 70 : 40,
   );
   if (name) parts.push(JSON.stringify(name));
-  const classes = Array.from(el.classList).sort();
+  const classes = Array.from(el.classList).sort(byCodeUnit);
   if (classes.length) parts.push(`.${classes.join(".")}`);
   const input = el as HTMLInputElement;
   if (el.tagName === "INPUT" && /^(checkbox|radio)$/.test(input.type)) {

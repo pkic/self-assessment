@@ -2,7 +2,7 @@
 import * as sass from "sass";
 import { readdirSync, readFileSync } from "fs";
 import { join, relative } from "path";
-import { REPO_ROOT } from "./harness";
+import { byCodeUnit, REPO_ROOT } from "./harness";
 
 const SRC = join(REPO_ROOT, "src");
 
@@ -19,7 +19,7 @@ export const sourceFiles = (
       }
     } else if (ext.test(e.name)) out.push(p);
   }
-  return out.sort();
+  return out.sort(byCodeUnit);
 };
 
 export const rel = (file: string): string =>

@@ -63,6 +63,13 @@ export const stableJson = (value: unknown): string =>
     2,
   );
 
+// Sorts strings by UTF-16 code unit, the order `sort()` uses with no
+// comparator, stated explicitly so the goldens never depend on a locale.
+export const byCodeUnit = (a: string, b: string): number => {
+  if (a < b) return -1;
+  return a > b ? 1 : 0;
+};
+
 export const sha256 = (text: string): string =>
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   (require("crypto") as typeof import("crypto"))
