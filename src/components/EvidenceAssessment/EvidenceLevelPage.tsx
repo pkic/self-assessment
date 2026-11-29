@@ -8,6 +8,7 @@ import { ReportPageNumber } from "./ReportPageNumber";
 import { evidenceNames, plainReportText } from "./reportFormatting";
 import { reportStyles as styles } from "./reportStyles";
 import type { EvidenceAssessmentRecord, EvidenceLevel } from "./types";
+import type { BaselineItem, BaselineReport } from "./baseline";
 import {
   emptyQuestionProgress,
   questionResponseSummary,
@@ -18,12 +19,25 @@ interface Props {
   level: EvidenceLevel;
   profile: AssessmentProfileData;
   record: EvidenceAssessmentRecord;
+  /** Set when this level is a reported baseline: it has no conclusions. */
+  baseline?: BaselineReport | null;
 }
+
+/** What a reported baseline criterion prints instead of a conclusion. */
+const reportedLines = (item: BaselineItem, statement: string): string[] => {
+  const open = item.missing.map((entry) => entry.label).join(", ");
+  const state = item.established ? "Reported" : `Not reported (${open})`;
+  if (item.source === "subject") {
+    return [state, "Given in the subject details of this report."];
+  }
+  return [state, `Statement: ${statement || "Not given"}`];
+};
 
 export const EvidenceLevelPage: React.FC<Props> = ({
   level,
   profile,
   record,
+  baseline,
 }) => (
   <Page size="A4" style={styles.page}>
     <Text style={styles.heading}>
@@ -36,6 +50,12 @@ export const EvidenceLevelPage: React.FC<Props> = ({
     {level.criteria.items.map((criterion) => {
       const progress =
         record.criterionProgress[criterion.id] ?? emptyCriterionProgress();
+      const item = baseline?.items.find(
+        (entry) => entry.criterion.id === criterion.id,
+      );
+      const reported = item
+        ? reportedLines(item, progress.evidenceStatement?.trim() ?? "")
+        : null;
       return (
         <View key={criterion.id} style={styles.item} wrap={false}>
           <View style={styles.itemHeader}>
@@ -44,18 +64,30 @@ export const EvidenceLevelPage: React.FC<Props> = ({
               {plainReportText(criterion.text)}
             </Text>
           </View>
-          <Text style={styles.status}>Status: {progress.status}</Text>
+          {reported ? (
+            <>
+              <Text style={styles.status}>{reported[0]}</Text>
+              <Text style={styles.detail}>{reported[1]}</Text>
+            </>
+          ) : (
+            <Text style={styles.status}>Status: {progress.status}</Text>
+          )}
           {criterion.assessmentQuestionIds?.length ? (
             <Text style={styles.detail}>
               Assessment questions: {criterion.assessmentQuestionIds.join(", ")}
             </Text>
           ) : null}
-          <Text style={styles.detail}>
-            Evidence statement: {progress.evidenceStatement || "Not provided"}
-          </Text>
-          <Text style={styles.detail}>
-            Evidence files: {evidenceNames(progress.evidenceIds, record)}
-          </Text>
+          {reported ? null : (
+            <>
+              <Text style={styles.detail}>
+                Evidence statement:{" "}
+                {progress.evidenceStatement || "Not provided"}
+              </Text>
+              <Text style={styles.detail}>
+                Evidence files: {evidenceNames(progress.evidenceIds, record)}
+              </Text>
+            </>
+          )}
           {progress.notes ? (
             <Text style={styles.detail}>Notes: {progress.notes}</Text>
           ) : null}
