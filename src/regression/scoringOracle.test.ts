@@ -12,7 +12,7 @@ import {
   calculateModuleMaturityRaw,
   calculateOverallMaturityLevel,
   calculateOverallMaturityRaw,
-} from "../utils/maturityCalculations";
+} from "../assessment-engine/methodologies/weightedMaturity";
 import { expectGolden, fixtures, modelData } from "./harness";
 
 type Progress = Record<string, ProgressData>;

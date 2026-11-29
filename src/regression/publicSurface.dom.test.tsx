@@ -33,7 +33,7 @@ describe("custom element", () => {
     ]);
   });
 
-  it("reads exactly four attributes, once, when connected, and renders in light DOM", async () => {
+  it("reads exactly seven attributes, once, when connected, and renders in light DOM", async () => {
     const el = document.createElement("self-assessment");
     el.setAttribute("modes", "self");
     const read: string[] = [];
@@ -45,7 +45,15 @@ describe("custom element", () => {
     await act(async () => {
       document.body.appendChild(el);
     });
-    expect(read).toEqual(["dataUrl", "referencesUrl", "modes", "modelVersion"]);
+    expect(read).toEqual([
+      "dataUrl",
+      "referencesUrl",
+      "modes",
+      "profile",
+      "profileUrl",
+      "model",
+      "modelVersion",
+    ]);
     await waitFor(() =>
       expect(el.querySelector(".pkimm-assessment-container")).not.toBeNull(),
     );
@@ -54,7 +62,7 @@ describe("custom element", () => {
     await act(async () => {
       el.setAttribute("modes", "full");
     });
-    expect(read).toHaveLength(4);
+    expect(read).toHaveLength(7);
     await act(async () => {
       el.remove();
     });

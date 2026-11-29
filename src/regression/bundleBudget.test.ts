@@ -5,9 +5,11 @@ import { existsSync, readFileSync, statSync } from "fs";
 import { join } from "path";
 import { REPO_ROOT } from "./harness";
 
-// Size of the production bundle built from main at 6236f0f (widget 2.0.1).
+// Size of the production bundle (drafts off). It was 5,063,416 bytes on main at
+// 6236f0f (widget 2.0.1); the PQCMM assessment (#169) adds pdf-lib, the PQCMM
+// validators, model and screens, an accepted growth of 23.8 %.
 // Raise it deliberately, in the commit that makes the bundle bigger.
-const BASELINE_BYTES = 5_063_416;
+const BASELINE_BYTES = 6_269_363;
 const MARGIN = 0.01;
 
 const bundle = join(REPO_ROOT, "dist", "self-assessment.js");
