@@ -1,9 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import { Button, Card, Menu, Select } from "../ui";
+import { Banner, Button, Card } from "../ui";
 import { evidenceCriterionPolicy } from "../../assessment-engine/profile";
-import type { AssessmentProfileData } from "../../assessment-engine/types";
+import { shellCapabilities } from "../../assessment-engine/capabilities";
 import { newAssessmentId } from "../../assessment-engine/id";
 import {
   evidenceMediaTypeAllowed,
@@ -34,71 +32,69 @@ import type {
   EvidenceModelData,
   EvidenceQuestionProgress,
 } from "./types";
+import { buildMaturityGateVisualization } from "../../assessment-engine/visualizations/maturityGates";
 import { ApprovalPolicyCard } from "./ApprovalPolicyCard";
+import { MaturityProgressPanel } from "./MaturityProgressPanel";
+import { openItemControl } from "./OpenItems";
+import { attachEvidenceFiles, type OpenItem } from "./walkthrough";
 import {
-  levelStyleVars,
-  MaturityLevelStrip,
-  MaturityProgressPanel,
-} from "./MaturityProgressPanel";
-import { levelColorIndex } from "../../assessment-engine/visualizations/maturityGates";
-import {
-  CriterionCard,
-  LevelNavigation,
-  QuestionCard,
-  QuestionReference,
-} from "./AssessmentItemCards";
-import { OpenItemsList, openItemControl } from "./OpenItems";
-import {
-  attachEvidenceFiles,
-  criterionQuestionPlan,
-  openItemsThroughLevel,
-  type OpenItem,
-} from "./walkthrough";
+  baselineReport,
+  openItemsForLevel,
+  withBaselineState,
+  withReportedBaseline,
+} from "./baseline";
 import { loadActiveAssessment, loadEvidenceModel } from "./loadAssessment";
-import { modelPageUrl } from "./model";
 import {
-  adjacentLevels,
   errorMessage,
-  evidenceRequiredFromLevel,
   exportBlockedReason,
-  levelStatusLabel,
-  passingStatuses,
   questionFindingsExplicit,
   scopeSummary,
 } from "./assessmentView";
 import { ScopeForm } from "./ScopeForm";
-import { ExtraQuestions } from "./ExtraQuestions";
+import { GatedLevelTab, type EvidenceOwner } from "./GatedLevelTab";
 import { updateSubjectWithDefaults } from "../../assessment-engine/subject-convenience";
 import { emptyQuestionProgress } from "./questionResponse";
+import {
+  PrivacyChip,
+  ShellBody,
+  ShellFrame,
+  ShellHeader,
+  ShellPanel,
+  ShellRail,
+} from "../Assessment/AssessmentShell";
+import type { SectionTab } from "../Assessment/contentTabs";
+import type { AssessmentViewProps } from "../Assessment/methodologyViews";
+import { SaveStatusChip } from "../SaveStatusChip/SaveStatusChip";
+import { deriveSaveStatus } from "../../utils/saveStatus";
 import "./EvidenceAssessment.module.scss";
+import "./GatedAssessment.module.scss";
 
-interface Props {
-  src: string | null;
-  profile: AssessmentProfileData;
-}
+type Props = Pick<AssessmentViewProps, "src" | "profile">;
 
-type EvidenceOwner = {
-  kind: "criterion" | "question";
-  id: string;
-  acceptedMediaTypes?: string[];
-  maxFiles?: number;
-};
+const SUBJECT_TAB = "subject";
+const levelTab = (level: number): string => `level-${level}`;
+const tabLevel = (tab: string): number | null =>
+  tab.startsWith("level-") ? Number(tab.slice("level-".length)) : null;
 
 export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
   const cryptographyAvailable = secureCryptographyAvailable();
   const [model, setModel] = useState<EvidenceModelData | null>(null);
-  const [record, setRecord] = useState<EvidenceAssessmentRecord | null>(null);
+  // The record as stored. What the screen, the score, the package and the
+  // PDF use is `record` below, where the reported baseline is applied;
+  // storage is only written with it after an edit.
+  const [stored, setRecord] = useState<EvidenceAssessmentRecord | null>(null);
   const [assessments, setAssessments] = useState<EvidenceAssessmentRecord[]>(
     [],
   );
-  const [selectedLevel, setSelectedLevel] = useState(0);
-  const [statusMessage, setStatusMessage] = useState("Loading assessment…");
+  const [currentTab, setCurrentTab] = useState<string>(SUBJECT_TAB);
+  const [saving, setSaving] = useState(false);
+  const [lastSavedAt, setLastSavedAt] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [generatingPdf, setGeneratingPdf] = useState(false);
-  const [scopeOpen, setScopeOpen] = useState(true);
-  const scopeRecordId = useRef<string | null>(null);
-  const levelPanelRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const focusPanelOnNextTabChange = useRef(false);
   const importRef = useRef<HTMLInputElement>(null);
+  const capabilities = shellCapabilities(profile.runtime.methodology);
 
   useEffect(() => {
     let cancelled = false;
@@ -115,7 +111,6 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
         if (cancelled) return;
         setRecord(current);
         setAssessments(stored);
-        setStatusMessage("Saved locally in this browser");
       } catch (error_) {
         if (!cancelled) setError(errorMessage(error_));
       }
@@ -128,8 +123,9 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
   }, [profile, src]);
 
   useEffect(() => {
-    if (!record) return;
-    setStatusMessage("Saving locally…");
+    if (!stored) return;
+    const record = stored;
+    setSaving(true);
     const timeout = window.setTimeout(() => {
       void saveEvidenceAssessment(record).then(async () => {
         setAssessments(
@@ -137,20 +133,26 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
             (item) => item.dataVersion === record.dataVersion,
           ),
         );
-        setStatusMessage("Saved locally in this browser");
+        setSaving(false);
+        setLastSavedAt(new Date().toISOString());
       });
     }, 400);
     return () => window.clearTimeout(timeout);
-  }, [record]);
+  }, [stored]);
 
-  // Open the scope card when an assessment is first shown with scope gaps and
-  // fold it away when the scope is already complete. It is not toggled while
-  // the user edits, so completing the last field never collapses the form.
+  const record = useMemo(
+    () =>
+      model && stored ? withReportedBaseline(model, profile, stored) : stored,
+    [model, profile, stored],
+  );
+
+  // After a tab switch the panel takes focus, so a screen reader announces
+  // the new content, as in every assessment the shell hosts.
   useEffect(() => {
-    if (!record || scopeRecordId.current === record.id) return;
-    scopeRecordId.current = record.id;
-    setScopeOpen(assessmentSubjectIssues(profile, record.subject).length > 0);
-  }, [profile, record]);
+    if (!focusPanelOnNextTabChange.current) return;
+    focusPanelOnNextTabChange.current = false;
+    panelRef.current?.focus();
+  }, [currentTab]);
 
   const score = useMemo(
     () =>
@@ -164,47 +166,41 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
     [model, profile, record],
   );
   const criterionPolicy = evidenceCriterionPolicy(profile);
+  const selectedLevel = tabLevel(currentTab);
   const level = model?.levels.find((item) => item.number === selectedLevel);
-  const criterionText = useMemo(
-    () =>
-      new Map(
-        (model?.levels ?? []).flatMap((item) =>
-          item.criteria.items.map(
-            (criterion) => [criterion.id, criterion.text] as const,
-          ),
-        ),
-      ),
-    [model],
-  );
 
-  const showLevel = (levelNumber: number) => {
-    setSelectedLevel(levelNumber);
-    // Bring the level heading into view so a choice made in the progress panel
-    // or the level strip lands on the content it selected.
-    window.requestAnimationFrame(() =>
-      levelPanelRef.current?.scrollIntoView?.({
-        behavior: "smooth",
-        block: "start",
-      }),
-    );
+  const selectTab = (tab: string) => {
+    focusPanelOnNextTabChange.current = true;
+    setCurrentTab(tab);
   };
 
-  // Shows the level an open item belongs to, then moves to its control.
+  // Shows the tab an open item belongs to, then moves to its control.
   const goToOpenItem = (item: OpenItem) => {
-    setSelectedLevel(item.level);
+    const onSubject = item.kind === "field" && !item.questionId;
+    setCurrentTab(onSubject ? SUBJECT_TAB : levelTab(item.level));
     const fieldLabel = model?.levels
       .flatMap((entry) => entry.assessment.groups)
       .flatMap((group) => group.questions)
       .find((question) => question.id === item.questionId)
       ?.response?.fields.find((field) => field.key === item.fieldKey)?.label;
     window.requestAnimationFrame(() => {
-      const control = openItemControl(
-        levelPanelRef.current ?? document,
-        item,
-        fieldLabel,
-      );
+      const panel = panelRef.current;
+      if (!panel) return;
+      const subjectLabel = profile.runtime.subjectFields.find(
+        (field) => field.key === item.fieldKey,
+      )?.label;
+      const control = onSubject
+        ? (Array.from(panel.querySelectorAll("label"))
+            .find(
+              (label) =>
+                subjectLabel !== undefined &&
+                label.textContent?.trim().startsWith(subjectLabel),
+            )
+            ?.querySelector<HTMLElement>("input, select, textarea") ??
+          panel.querySelector<HTMLElement>("input, select, textarea"))
+        : openItemControl(panel, item, fieldLabel);
       control?.scrollIntoView?.({ block: "center" });
-      control?.focus();
+      (control ?? panel).focus();
     });
   };
 
@@ -212,10 +208,19 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
     updater: (current: EvidenceAssessmentRecord) => EvidenceAssessmentRecord,
   ) =>
     setRecord((current) =>
-      current
-        ? { ...updater(current), updatedAt: new Date().toISOString() }
+      current && model
+        ? withReportedBaseline(model, profile, {
+            ...updater(current),
+            updatedAt: new Date().toISOString(),
+          })
         : current,
     );
+
+  // A record from storage or a file is shown, and left stored, as it is.
+  const show = (next: EvidenceAssessmentRecord) => {
+    setRecord(next);
+    setCurrentTab(SUBJECT_TAB);
+  };
 
   const updateSubjectField = (field: string, value: string) =>
     mutate((current) => ({
@@ -358,15 +363,14 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
     if (!model) return;
     const created = newEvidenceAssessment(model, profile);
     await saveEvidenceAssessment(created);
-    setRecord(created);
-    setSelectedLevel(0);
+    show(created);
   };
 
   const selectAssessment = async (id: string) => {
     const selected = assessments.find((item) => item.id === id);
     if (!selected) return;
     await selectEvidenceAssessment(id);
-    setRecord(selected);
+    show(selected);
   };
 
   const deleteAssessment = async () => {
@@ -377,7 +381,7 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
       assessments.find((item) => item.id !== record.id) ??
       newEvidenceAssessment(model, profile);
     await saveEvidenceAssessment(next);
-    setRecord(next);
+    show(next);
   };
 
   const importAssessment = async (file: File) => {
@@ -402,8 +406,7 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
         };
       }
       await saveEvidenceAssessment(imported);
-      setRecord(imported);
-      setSelectedLevel(0);
+      show(imported);
       setError(null);
     } catch (error_) {
       setError(errorMessage(error_));
@@ -412,14 +415,18 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
 
   if (error && (!model || !record)) {
     return (
-      <div className="evidence-assessment-load-error" role="alert">
-        {error}
-      </div>
+      <ShellFrame>
+        <Banner tone="danger" title="The assessment could not be loaded">
+          {error}
+        </Banner>
+      </ShellFrame>
     );
   }
-  if (!model || !record || !score || !level) {
+  if (!model || !record || !score) {
     return (
-      <output className="evidence-assessment-loading">{statusMessage}</output>
+      <ShellFrame>
+        <output className="pkimm-gated-muted">Loading assessment…</output>
+      </ShellFrame>
     );
   }
 
@@ -429,63 +436,56 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
     cryptographyAvailable,
     subjectIssues,
   );
-  const scopeExpanded = scopeOpen;
-  const scope = scopeSummary(profile, record.subject);
-  const {
-    previous: previousLevelInModel,
-    next: nextLevelInModel,
-    maximumLevel,
-  } = adjacentLevels(model.levels, level.number);
-  const levelResult = score.levelResults.find(
-    (entry) => entry.level === level.number,
+  const subject = scopeSummary(profile, record.subject);
+  const report = baselineReport(model, profile, record);
+  // One source for every level's state on screen: the score, with the
+  // baseline step following what has been reported.
+  const visualization = withBaselineState(
+    buildMaturityGateVisualization(score, model.levels),
+    report,
   );
-  const levelStatus = levelStatusLabel(score, level.number);
-  const evidenceFromLevel = evidenceRequiredFromLevel(profile);
-  const questionPlan = criterionQuestionPlan(level);
-  const openItems = openItemsThroughLevel(model, record, profile, level.number);
-  const linkedQuestionIds = new Set(
-    level.criteria.items.flatMap(
-      (criterion) => criterion.assessmentQuestionIds ?? [],
-    ),
+  const claimed = visualization.find(
+    (entry) => entry.level === score.achievedLevel,
   );
-  // Questions no criterion links to (planning and intake questions, or
-  // assessment questions that inform the level as a whole).
-  const otherQuestionGroups = level.assessment.groups
-    .map((group) => {
-      const questions = group.questions.filter(
-        (question) => !linkedQuestionIds.has(question.id),
-      );
-      return {
-        group,
-        questions,
+  // The tabs of this methodology: the subject, then one tab per level.
+  const sections: SectionTab[] = [
+    {
+      id: SUBJECT_TAB,
+      name: "Subject",
+      ...(subject.complete
+        ? { state: { kind: "established" as const, label: "complete" } }
+        : {}),
+    },
+    ...visualization.map((entry): SectionTab => {
+      const section = {
+        id: levelTab(entry.level),
+        name: `${entry.level} ${entry.name}`,
       };
-    })
-    .filter((entry) => entry.questions.length > 0);
-  const renderQuestion = (
-    question: (typeof level.assessment.groups)[number]["questions"][number],
-    kind: (typeof level.assessment.groups)[number]["kind"],
-    layout: "step" | "panel",
-  ) => (
-    <QuestionCard
-      key={question.id}
-      question={question}
-      kind={kind}
-      profile={profile}
-      layout={layout}
-      progress={record.questionProgress[question.id]}
-      evidenceFiles={record.evidenceFiles}
-      onUpdate={(update) => updateQuestion(question.id, update)}
-      onAddEvidence={(owner, files) =>
-        addEvidence({ kind: "question", id: question.id, ...owner }, files)
+      if (entry.status === "established") {
+        return {
+          ...section,
+          state: { kind: "established", label: "established" },
+        };
       }
-      onPickEvidence={(owner, id) =>
-        pickEvidence({ kind: "question", id: question.id, ...owner }, id)
-      }
-      onRemoveEvidence={(id) =>
-        removeEvidence({ kind: "question", id: question.id }, id)
-      }
-    />
-  );
+      return entry.criteriaMet > 0 || entry.status === "complete"
+        ? { ...section, state: { kind: "progress", label: "in progress" } }
+        : section;
+    }),
+  ];
+  const shellTabs = {
+    modules: sections,
+    currentTab,
+    fullMode: true,
+    capabilities,
+  };
+  // The one open-items list: what is open before the next level, headed by
+  // the baseline inputs that are still missing, whatever level is next.
+  const railTarget =
+    score.nextLevel ?? (report && !report.established ? report.level : null);
+  const railItems =
+    railTarget === null
+      ? []
+      : openItemsForLevel(model, record, profile, railTarget);
   const findingOptions = questionFindingsExplicit(profile)
     ? (profile.runtime.questions?.findings.filter(
         ({ value }) => value !== "not-assessed",
@@ -501,352 +501,234 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
       setError(errorMessage(error_)),
     );
   };
+  const downloadPdf = async () => {
+    setGeneratingPdf(true);
+    try {
+      await downloadEvidenceAssessmentPdf(model, profile, record);
+    } catch (error_) {
+      setError(errorMessage(error_));
+    } finally {
+      setGeneratingPdf(false);
+    }
+  };
 
   return (
-    <div className="evidence-assessment-assessment-container">
-      <header className="evidence-assessment-header">
-        <div>
-          <span className="evidence-assessment-header__eyebrow">
-            {model.model.name} {model.model.version}
-          </span>
-          <h2>{profile.profile.title}</h2>
-          <p>{profile.profile.description}</p>
-        </div>
-        <output className="evidence-assessment-header__status">
-          {statusMessage}
-        </output>
-      </header>
-
-      <div className="evidence-assessment-toolbar">
-        <Select
-          label="Saved assessment"
-          value={record.id}
-          onChange={(event) => void selectAssessment(event.target.value)}
+    <ShellFrame>
+      <ShellHeader {...shellTabs} onSelect={selectTab}>
+        <span
+          className="pkimm-editing-chip"
+          title={`${model.model.name} ${model.model.version}: ${record.name}`}
         >
-          {assessments.map((item) => (
-            <option key={item.id} value={item.id}>
-              {item.name}
-            </option>
-          ))}
-        </Select>
-        <div className="evidence-assessment-toolbar__actions">
-          <Button onClick={() => void createAssessment()}>New</Button>
-          <Menu
-            label="More assessment actions"
-            align="end"
-            items={[
-              {
-                id: "import",
-                label: "Import JSON",
-                onSelect: () => importRef.current?.click(),
-              },
-              {
-                id: "export",
-                label: "Export JSON",
-                onSelect: exportJson,
-              },
-              {
-                id: "delete",
-                label: "Delete assessment",
-                tone: "danger",
-                onSelect: () => void deleteAssessment(),
-              },
-            ]}
-          />
-          <Button
-            variant="primary"
-            disabled={generatingPdf || !exportAvailable}
-            title={blockedReason}
-            onClick={async () => {
-              setGeneratingPdf(true);
-              try {
-                await downloadEvidenceAssessmentPdf(model, profile, record);
-              } catch (error_) {
-                setError(errorMessage(error_));
-              } finally {
-                setGeneratingPdf(false);
-              }
-            }}
-          >
-            {generatingPdf ? "Generating PDF…" : "Download PDF report"}
-          </Button>
-        </div>
-        <input
-          ref={importRef}
-          className="pkimm-visually-hidden"
-          type="file"
-          accept="application/json,.json"
-          aria-label={`Import ${model.model.abbreviation} assessment JSON`}
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            if (file) void importAssessment(file);
-            event.target.value = "";
-          }}
+          <span className="pkimm-editing-chip__caption">
+            {model.model.abbreviation} {model.model.version}
+          </span>
+          <span className="pkimm-editing-chip__name">{record.name}</span>
+        </span>
+        <PrivacyChip />
+        <SaveStatusChip
+          status={deriveSaveStatus({
+            backend: "indexeddb",
+            isSaving: saving,
+            lastSavedAt,
+            saveError: null,
+            exportNudge: "none",
+          })}
+          lastExportLabel={null}
+          onExport={exportJson}
         />
-      </div>
+      </ShellHeader>
 
       {error ? (
-        <div className="evidence-assessment-inline-error" role="alert">
+        <Banner tone="danger" onDismiss={() => setError(null)}>
           {error}
-        </div>
+        </Banner>
       ) : null}
-
-      {!cryptographyAvailable ? (
-        <output className="evidence-assessment-crypto-notice">
+      {cryptographyAvailable ? null : (
+        <Banner tone="info">
           This page is using an insecure HTTP connection. You can review and
           complete text fields, but evidence hashing, JSON export, and PDF
           generation require HTTPS or localhost.
-        </output>
-      ) : null}
+        </Banner>
+      )}
 
-      <div className="evidence-assessment-layout">
-        <aside
-          className="evidence-assessment-rail"
-          aria-label="Assessment progress"
-        >
-          <Card as="div" padding="lg">
-            <MaturityProgressPanel
-              levels={model.levels}
-              score={score}
-              criterionText={criterionText}
-              statuses={criterionPolicy?.statuses ?? []}
-              findings={findingOptions}
-              scoringRule={model.scoring.rule}
-              selectedLevel={selectedLevel}
-              onSelectLevel={showLevel}
-            />
-          </Card>
-        </aside>
-
-        <main className="evidence-assessment-main">
-          <Card
-            as="section"
-            padding="none"
-            className="evidence-assessment-scope-card"
-            aria-labelledby="evidence-assessment-scope-heading"
-          >
-            <h3
-              id="evidence-assessment-scope-heading"
-              className="evidence-assessment-disclosure__heading"
+      <ShellBody>
+        <ShellPanel ref={panelRef} ready {...shellTabs} onContinue={selectTab}>
+          {currentTab === SUBJECT_TAB ? (
+            <Card
+              as="section"
+              padding="lg"
+              className="pkimm-gated-tab"
+              aria-labelledby="pkimm-gated-subject-heading"
             >
-              <button
-                type="button"
-                className="evidence-assessment-disclosure"
-                aria-expanded={scopeExpanded}
-                aria-controls="evidence-assessment-scope-body"
-                onClick={() => setScopeOpen(!scopeExpanded)}
-              >
-                <span className="evidence-assessment-disclosure__text">
-                  <span className="evidence-assessment-disclosure__title">
-                    Assessment scope
-                  </span>
-                  <span className="evidence-assessment-disclosure__summary">
-                    {scope.summary}
-                  </span>
-                </span>
-                <span
-                  className={`evidence-assessment-disclosure__state evidence-assessment-disclosure__state--${
-                    scope.complete ? "done" : "todo"
-                  }`}
-                >
-                  {scope.complete ? "Complete" : "To do"}
-                </span>
-              </button>
-            </h3>
-            <div
-              id="evidence-assessment-scope-body"
-              className="evidence-assessment-disclosure__body"
-              hidden={!scopeExpanded}
-            >
-              <p className="evidence-assessment-muted">
+              <h2 id="pkimm-gated-subject-heading">Subject</h2>
+              <p className="pkimm-gated-muted">
                 Identify the {model.model.subjectLabel.toLowerCase()} this
-                assessment covers.
+                assessment covers. {profile.profile.description}
               </p>
               <ScopeForm
                 profile={profile}
                 subject={record.subject}
                 onChange={updateSubjectField}
               />
-            </div>
-          </Card>
+              <p aria-live="polite">
+                <span
+                  className={`pkimm-gated-state pkimm-gated-state--${
+                    subject.complete ? "done" : "todo"
+                  }`}
+                >
+                  {subject.complete ? "Complete" : "To do"}
+                </span>{" "}
+                {subject.summary}
+              </p>
+            </Card>
+          ) : null}
 
-          <ApprovalPolicyCard
-            profile={profile}
-            assuranceProfileId={record.assuranceProfileId}
-          />
-
-          <MaturityLevelStrip
-            levels={model.levels}
-            score={score}
-            selectedLevel={selectedLevel}
-            onSelectLevel={showLevel}
-          />
-
-          <section
-            ref={levelPanelRef}
-            className="evidence-assessment-level-panel"
-            aria-labelledby={`evidence-assessment-level-${level.number}`}
-            style={levelStyleVars(levelColorIndex(level.number, maximumLevel))}
-          >
-            <div className="evidence-assessment-level-panel__heading">
-              <span
-                className="evidence-assessment-level-panel__badge"
-                aria-hidden="true"
-              >
-                {level.number}
-              </span>
-              <div>
-                <span className="evidence-assessment-level-panel__eyebrow">
-                  Level {level.number}
-                  <span className="evidence-assessment-level-panel__status">
-                    {levelStatus}
-                    {levelResult
-                      ? ` · ${levelResult.criteriaMet} of ${levelResult.criteriaTotal} criteria met`
-                      : ""}
-                  </span>
-                </span>
-                <h3 id={`evidence-assessment-level-${level.number}`}>
-                  {level.name}
-                </h3>
-                <p>{level.summary}</p>
-                {modelPageUrl(model, level.sourcePage) ? (
-                  <a
-                    href={modelPageUrl(model, level.sourcePage)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Read this level in the model
-                  </a>
-                ) : null}
-              </div>
-            </div>
-
-            <OpenItemsList
-              level={level.number}
-              items={openItems}
-              onOpen={goToOpenItem}
-            />
-
-            <div className="evidence-assessment-model-copy">
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                {level.criteria.introduction}
-              </ReactMarkdown>
-            </div>
-            <div className="evidence-assessment-criterion-list">
-              {level.criteria.items.map((criterion) => {
-                const criterionProgress =
-                  record.criterionProgress[criterion.id] ??
-                  emptyCriterionProgress();
-                // The walkthrough always shows the linked questions; the
-                // profile's questionsForStatuses no longer hides them.
-                const linked = questionPlan[criterion.id];
-                return (
-                  <CriterionCard
-                    key={criterion.id}
-                    criterion={criterion}
-                    progress={criterionProgress}
-                    openItems={openItems.filter(
-                      (item) => item.criterionId === criterion.id,
-                    )}
-                    result={levelResult?.criteria?.find(
-                      (entry) => entry.id === criterion.id,
-                    )}
-                    policy={criterionPolicy}
-                    passingStatuses={passingStatuses(profile)}
-                    evidenceRequired={level.number >= evidenceFromLevel}
-                    evidenceFiles={record.evidenceFiles}
-                    onUpdate={(update) => updateCriterion(criterion.id, update)}
-                    onAddEvidence={(files) =>
-                      addEvidence(
-                        { kind: "criterion", id: criterion.id },
-                        files,
-                      )
-                    }
-                    onPickEvidence={(id) =>
-                      pickEvidence({ kind: "criterion", id: criterion.id }, id)
-                    }
-                    onRemoveEvidence={(id) =>
-                      removeEvidence(
-                        { kind: "criterion", id: criterion.id },
-                        id,
-                      )
-                    }
-                  >
-                    {linked.length > 0
-                      ? linked.map(({ question, kind, shownUnder }) =>
-                          shownUnder === criterion.id ? (
-                            renderQuestion(question, kind, "step")
-                          ) : (
-                            <QuestionReference
-                              key={question.id}
-                              questionId={question.id}
-                              criterionId={shownUnder}
-                              onOpen={() =>
-                                goToOpenItem({
-                                  level: level.number,
-                                  criterionId: shownUnder,
-                                  kind: "answer",
-                                  questionId: question.id,
-                                  label: question.id,
-                                })
-                              }
-                            />
-                          ),
-                        )
-                      : undefined}
-                  </CriterionCard>
-                );
-              })}
-            </div>
-
-            <ExtraQuestions
-              groups={otherQuestionGroups}
+          {level ? (
+            <GatedLevelTab
+              key={level.number}
+              model={model}
+              level={level}
               profile={profile}
-              questionProgress={record.questionProgress}
-              evidenceFiles={record.evidenceFiles}
-              renderQuestion={(question, kind) =>
-                renderQuestion(question, kind, "panel")
-              }
+              record={record}
+              score={score}
+              baseline={report?.level === level.number ? report : null}
+              openItems={openItemsForLevel(
+                model,
+                record,
+                profile,
+                level.number,
+              )}
+              criterionPolicy={criterionPolicy}
+              onUpdateCriterion={updateCriterion}
+              onUpdateQuestion={updateQuestion}
+              onAddEvidence={addEvidence}
+              onPickEvidence={pickEvidence}
+              onRemoveEvidence={removeEvidence}
+              onOpenSubject={() => selectTab(SUBJECT_TAB)}
             />
+          ) : null}
 
-            {level.assessment.methodology ? (
-              <details className="evidence-assessment-methodology">
-                <summary>Assessment methodology record</summary>
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                  {level.assessment.methodology}
-                </ReactMarkdown>
-              </details>
-            ) : null}
-
-            {level.evidenceChecklist.items.length > 0 ? (
+          {currentTab === "report" ? (
+            <div className="pkimm-gated-tab">
               <Card
                 as="section"
                 padding="lg"
-                className="evidence-assessment-checklist"
+                aria-labelledby="pkimm-gated-report-heading"
               >
-                <h4>Evidence checklist</h4>
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                  {level.evidenceChecklist.introduction}
-                </ReactMarkdown>
-                <ul>
-                  {level.evidenceChecklist.items.map((item) => (
-                    <li key={item.id}>
-                      <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                        {item.text}
-                      </ReactMarkdown>
-                    </li>
-                  ))}
-                </ul>
+                <h2 id="pkimm-gated-report-heading">Report</h2>
+                <p>
+                  {claimed
+                    ? `Level reached: Level ${claimed.level} · ${claimed.name}.`
+                    : "No level is established yet."}{" "}
+                  {report && !report.established
+                    ? `Level ${report.level} is not reported yet. `
+                    : ""}
+                  {railItems.length > 0 && railTarget !== null
+                    ? `${railItems.length} open before Level ${railTarget}.`
+                    : ""}
+                </p>
+                {blockedReason ? (
+                  <p className="pkimm-gated-muted">
+                    The report and the package are available once this is
+                    resolved: {blockedReason}
+                  </p>
+                ) : null}
+                <div className="pkimm-gated-actions">
+                  <Button
+                    variant="primary"
+                    disabled={generatingPdf || !exportAvailable}
+                    onClick={() => void downloadPdf()}
+                  >
+                    {generatingPdf ? "Generating PDF…" : "Download PDF report"}
+                  </Button>
+                  <Button disabled={!exportAvailable} onClick={exportJson}>
+                    Export JSON
+                  </Button>
+                </div>
               </Card>
-            ) : null}
-            <LevelNavigation
-              previous={previousLevelInModel?.number}
-              next={nextLevelInModel?.number}
-              onSelect={showLevel}
-            />
-          </section>
-        </main>
-      </div>
-    </div>
+              <ApprovalPolicyCard
+                profile={profile}
+                assuranceProfileId={record.assuranceProfileId}
+              />
+            </div>
+          ) : null}
+
+          {currentTab === "assessments" ? (
+            <Card
+              as="section"
+              padding="lg"
+              className="pkimm-gated-tab"
+              aria-labelledby="pkimm-gated-assessments-heading"
+            >
+              <h2 id="pkimm-gated-assessments-heading">Assessments</h2>
+              <ul className="pkimm-gated-saved">
+                {assessments.map((item) => (
+                  <li key={item.id}>
+                    <span>
+                      {item.name}
+                      <small>
+                        Updated {new Date(item.updatedAt).toLocaleDateString()}
+                      </small>
+                    </span>
+                    <Button
+                      size="sm"
+                      disabled={item.id === record.id}
+                      aria-label={
+                        item.id === record.id
+                          ? `${item.name} is open`
+                          : `Open ${item.name}`
+                      }
+                      onClick={() => void selectAssessment(item.id)}
+                    >
+                      {item.id === record.id ? "Open now" : "Open"}
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+              <div className="pkimm-gated-actions">
+                <Button onClick={() => void createAssessment()}>
+                  New assessment
+                </Button>
+                <Button onClick={() => importRef.current?.click()}>
+                  Import JSON
+                </Button>
+                <Button
+                  variant="danger"
+                  onClick={() => void deleteAssessment()}
+                >
+                  Delete “{record.name}”
+                </Button>
+              </div>
+              <input
+                ref={importRef}
+                className="pkimm-visually-hidden"
+                type="file"
+                accept="application/json,.json"
+                aria-label={`Import ${model.model.abbreviation} assessment JSON`}
+                onChange={(event) => {
+                  const file = event.target.files?.[0];
+                  if (file) void importAssessment(file);
+                  event.target.value = "";
+                }}
+              />
+            </Card>
+          ) : null}
+        </ShellPanel>
+
+        <ShellRail>
+          <MaturityProgressPanel
+            levels={model.levels}
+            score={score}
+            findings={findingOptions}
+            scoringRule={model.scoring.rule}
+            selectedLevel={selectedLevel}
+            onSelectLevel={(number) => selectTab(levelTab(number))}
+            visualization={visualization}
+            openItems={railItems}
+            onOpenItem={goToOpenItem}
+          />
+        </ShellRail>
+      </ShellBody>
+    </ShellFrame>
   );
 };

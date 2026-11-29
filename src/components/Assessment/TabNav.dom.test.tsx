@@ -2,6 +2,7 @@ import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { axe } from "jest-axe";
 import { TabNav } from "./TabNav";
+import { shellCapabilities } from "../../assessment-engine/capabilities";
 
 const baseProps = {
   modules: [
@@ -76,5 +77,41 @@ describe("TabNav", () => {
     expect(idx("Management")).toBeLessThan(idx("Action plans"));
     expect(idx("Action plans")).toBeLessThan(idx("Evaluation"));
     expect(idx("Evaluation")).toBeLessThan(idx("Report"));
+  });
+
+  it("renders the methodology's tabs with their state marks", async () => {
+    const { container } = render(
+      <TabNav
+        modules={[
+          { id: "subject", name: "Subject" },
+          {
+            id: "level-0",
+            name: "0 Baseline",
+            state: { kind: "established", label: "established" },
+          },
+          {
+            id: "level-1",
+            name: "1 Initial",
+            state: { kind: "progress", label: "in progress" },
+          },
+        ]}
+        currentTab="level-0"
+        fullMode
+        onSelect={() => {}}
+        capabilities={shellCapabilities({ strategy: "cumulative-gates" })}
+      />,
+    );
+    const names = screen.getAllByRole("button").map((b) => b.textContent);
+    expect(names).toEqual([
+      "Subject",
+      "0 Baseline, established",
+      "1 Initial, in progress",
+      "Report",
+      "Assessments",
+    ]);
+    expect(
+      container.querySelectorAll(".pkimm-tabs__state--established"),
+    ).toHaveLength(1);
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

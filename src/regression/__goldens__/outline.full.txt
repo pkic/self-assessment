@@ -1,0 +1,1636 @@
+## full / Overview
+shell:
+  div .pkimm-assessment-container #1
+    header .pkimm-main-header #2
+      div .pkimm-header-top #3
+        img .pkimm-logo
+        div .pkimm-header-actions #4
+          tablist "Assessment view mode" .pkimm-view-mode-switch
+            tab "Self" .pkimm-view-mode-switch__option pressed=false
+            tab "Full" .active.pkimm-view-mode-switch__option pressed=true
+          img "Stored in this browser only. All assessm…" .pkimm-privacy-chip
+            span "🔒"
+          status .pkimm-save-status live=polite
+          button "Help" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--md
+          div .pkimm-target-dropdown-container #5
+            button "Assessing: Original▼" .interactive.pkimm-target-badge #6
+              span .target-dot
+              span "Assessing:" .assessing-label
+              span "▼" .dropdown-arrow
+      div .pkimm-tabs-scroller #7
+        span .pkimm-tabs-fade.pkimm-tabs-fade--left
+        nav "Assessment sections" .pkimm-tabs #8
+          div .pkimm-tabs__group.pkimm-tabs__group--content #9
+            button "Overview" .active
+            button "Scope"
+            button "Workspace"
+            button "Governance"
+            button "Management"
+            button "Operations"
+            button "Resources"
+            button "Action plans"
+            button "Evaluation"
+            button "Report"
+          div .pkimm-tabs__group.pkimm-tabs__group--meta
+            button "Extensions"
+            button "Assessments"
+        span .pkimm-tabs-fade.pkimm-tabs-fade--right
+    div .pkimm-content-container #10
+      div .pkimm-chart-container #11
+        p "2 - Foundational"
+        div .pkimm-chart-progress live=polite #12
+          div .pkimm-chart-progress__row.pkimm-chart-progress__row--level-2.pkimm-chart-progress__row--overall #13
+            div .pkimm-chart-progress__header #14
+              span .pkimm-chart-progress__label
+                span "Overall" .pkimm-chart-progress__label-text
+              span "2 - Foundational · 92% → L3" .pkimm-chart-progress__level
+              span "16 / 16" .pkimm-chart-progress__count
+            div .pkimm-chart-progress__bar
+              div .pkimm-chart-progress__fill
+          div .pkimm-chart-progress__row.pkimm-chart-progress__row--level-2 = #13 054463fc
+          div .pkimm-chart-progress__row.pkimm-chart-progress__row--level-2 = #13 b744d50b
+          div .pkimm-chart-progress__row.pkimm-chart-progress__row--level-2 = #13 e6ffff7d
+          div .pkimm-chart-progress__row.pkimm-chart-progress__row--level-3 = #13 4af9a353
+        div "Version: {v}" .pkimm-version
+panel:
+  div .pkimm-categories-container #1
+    section .pkimm-card.pkimm-card--pad-lg.pkimm-overview #2
+      div .pkimm-overview__hero
+        h1 "PKI Maturity Model" .pkimm-overview__title
+        span "Full assessment" .pkimm-overview__chip
+      p "Assess how well your PKI is governed, ma…" .pkimm-overview__intro
+      div .pkimm-overview__guide #3
+        h2 "How the full assessment works" .pkimm-overview__guide-heading
+        ol .pkimm-overview__steps #4
+          li .pkimm-overview__step
+            span "Scope" .pkimm-overview__step-chip
+              span "1" .pkimm-overview__step-num
+          li .pkimm-overview__step
+            span "Workspace" .pkimm-overview__step-chip
+              span "2" .pkimm-overview__step-num
+          li .pkimm-overview__step
+            span "Assess" .pkimm-overview__step-chip
+              span "3" .pkimm-overview__step-num
+          li .pkimm-overview__step
+            span "Action plans" .pkimm-overview__step-chip
+              span "4" .pkimm-overview__step-num
+          li .pkimm-overview__step
+            span "Report" .pkimm-overview__step-chip
+              span "5" .pkimm-overview__step-num
+        div .pkimm-overview__facts #5
+          div .pkimm-overview__fact
+            div "Time" .pkimm-overview__fact-label
+            div "A few hours — plan across several sessio…" .pkimm-overview__fact-body
+          div .pkimm-overview__fact
+            div "What you'll need" .pkimm-overview__fact-label
+            div "PKI documentation, points of contact for…" .pkimm-overview__fact-body
+          div .pkimm-overview__fact
+            div "Private" .pkimm-overview__fact-label
+            div "Everything stays in this browser — nothi…" .pkimm-overview__fact-body
+        p "A full assessment is typically run by an…" .pkimm-overview__note
+        p "Need help on any screen? Open the ? butt…" .pkimm-overview__note
+      h2 "The five maturity levels" .pkimm-overview__section-heading
+      p "Each category is rated on this ladder — …" .pkimm-overview__section-sub
+      ol "The five PKI maturity levels, from Initi…" .pkimm-maturity-ladder #6
+        li .pkimm-maturity-ladder__rung #7
+          div .pkimm-maturity-ladder__bar.pkimm-maturity-ladder__bar--lvl-1
+            span "1" .pkimm-maturity-ladder__badge
+          div .pkimm-maturity-ladder__label
+            span "Initial" .pkimm-maturity-ladder__name
+            span "Unpredictable, poorly controlled, always…" .pkimm-maturity-ladder__desc
+        li .pkimm-maturity-ladder__rung = #7 59b027a8
+        li .pkimm-maturity-ladder__rung = #7 d0f7690f
+        li .pkimm-maturity-ladder__rung = #7 bfd73207
+        li .pkimm-maturity-ladder__rung = #7 656acafb
+      h2 "Resources" .pkimm-overview__section-heading
+      div .pkimm-overview__resources #8
+        link "PKI maturity modelModel definition and assessment process." .pkimm-overview__resource href="https://pkic.org/wg/pkimm/model/"
+          span "PKI maturity model" .pkimm-overview__resource-title
+          span "Model definition and assessment process." .pkimm-overview__resource-desc
+        link "Categories descriptionRequirements, guidance, and references." .pkimm-overview__resource href="https://pkic.org/wg/pkimm/model/categories/"
+          span "Categories description" .pkimm-overview__resource-title
+          span "Requirements, guidance, and references." .pkimm-overview__resource-desc
+        link "Assessment processHow the assessment works." .pkimm-overview__resource href="https://pkic.org/wg/pkimm/model/assessment/"
+          span "Assessment process" .pkimm-overview__resource-title
+          span "How the assessment works." .pkimm-overview__resource-desc
+        link "Extension frameworkAssess through an added lens." .pkimm-overview__resource href="https://pkic.org/wg/pkimm/extensions/"
+          span "Extension framework" .pkimm-overview__resource-title
+          span "Assess through an added lens." .pkimm-overview__resource-desc
+        link "Community discussionIdeas, questions, and feedback." .pkimm-overview__resource href="https://github.com/orgs/pkic/discussions/categories/pki-maturity-model-pkimm"
+          span "Community discussion" .pkimm-overview__resource-title
+          span "Ideas, questions, and feedback." .pkimm-overview__resource-desc
+    div .pkimm-continue-cta
+      button "Continue to Scope" .pkimm-btn.pkimm-btn--md.pkimm-btn--primary
+        span .pkimm-btn__icon
+cards: pkimm-card ×1
+
+## full / Scope
+shell (difference from this mode's first view):
+  - button "Overview" .active
+  - button "Scope"
+  + button "Overview"
+  + button "Scope" .active
+panel:
+  div .pkimm-categories-container #1
+    div .pkimm-scope #2
+      p "Choose which categories and requirements…" .pkimm-scope__intro
+      div .pkimm-scope__summary-row #3
+        div .pkimm-scope__summary-group
+          div "16 of 16 categories, 77 of 77 requiremen…" .pkimm-scope__summary live=polite
+          button "Help with scope" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+        div .pkimm-scope__expandall
+          button "Expand all" .pkimm-btn.pkimm-btn--ghost.pkimm-btn--sm
+          button "Collapse all" .pkimm-btn.pkimm-btn--ghost.pkimm-btn--sm
+      div .pkimm-scope__toolbar #4
+        label "Scope templateSelect a template…" .pkimm-field.pkimm-scope__template-field #5
+          span "Scope template" .pkimm-field__label
+          select "Scope template" .pkimm-field__control value="Select a template…" options=1
+            option "Select a template…"
+        button "Apply" .pkimm-btn.pkimm-btn--md.pkimm-btn--primary disabled
+        button "Delete" .pkimm-btn.pkimm-btn--danger.pkimm-btn--md disabled
+        button "Save current scope as…" .pkimm-btn.pkimm-btn--md.pkimm-btn--secondary
+        button "Export" .pkimm-btn.pkimm-btn--md.pkimm-btn--secondary disabled
+        label "Import scope template" .pkimm-scope__import
+          span "Import scope template" .pkimm-visually-hidden
+          input:file "Import scope template" accept=".yaml,.yml"
+      section "G — Governance" .pkimm-card.pkimm-scope__module #6
+        div .pkimm-scope__module-header #7
+          button "G — Governance" .pkimm-scope__disclosure expanded=true
+            span .pkimm-scope__chevron.pkimm-scope__chevron--open
+            strong "G — Governance" .pkimm-scope__name
+          span "5 of 5 categories in scope" .pkimm-scope__coverage
+          button "In scope — G Governance, activate to exclude" .pkimm-scope__pill.pkimm-status-pill.pkimm-status-pill--success
+            span "— G Governance , activate to exclude" .pkimm-visually-hidden
+        div .pkimm-scope__cats #8
+          div .pkimm-scope__cat #9
+            div .pkimm-scope__cat-header #10
+              button "Strategy and vision" .pkimm-scope__disclosure expanded=false
+                span .pkimm-scope__chevron
+                span "Strategy and vision" .pkimm-scope__name
+              button "In scope — Strategy and vision, activate to exclude" .pkimm-scope__pill.pkimm-status-pill.pkimm-status-pill--success
+                span "— Strategy and vision , activate to excl…" .pkimm-visually-hidden
+          div .pkimm-scope__cat = #9 dc2c60a2
+          div .pkimm-scope__cat = #9 f9f07259
+          div .pkimm-scope__cat = #9 fbc958c4
+          div .pkimm-scope__cat = #9 50816605
+      section "M — Management" .pkimm-card.pkimm-scope__module #11
+        div .pkimm-scope__module-header = #7 9858bba6
+        div .pkimm-scope__cats #12
+          div .pkimm-scope__cat = #9 92d69cde
+          div .pkimm-scope__cat = #9 f0aa7e03
+          div .pkimm-scope__cat = #9 ae393234
+          div .pkimm-scope__cat = #9 f901f591
+      section "O — Operations" .pkimm-card.pkimm-scope__module = #11 2853e9d3
+      section "R — Resources" .pkimm-card.pkimm-scope__module #13
+        div .pkimm-scope__module-header = #7 a255a817
+        div .pkimm-scope__cats #14
+          div .pkimm-scope__cat = #9 b9882018
+          div .pkimm-scope__cat = #9 3b12356a
+          div .pkimm-scope__cat = #9 e752c70b
+    div .pkimm-continue-cta
+      button "Continue to Workspace" .pkimm-btn.pkimm-btn--md.pkimm-btn--primary
+        span .pkimm-btn__icon
+cards: pkimm-card ×4
+
+## full / Workspace
+shell (difference from this mode's first view):
+  - button "Overview" .active
+  - button "Workspace"
+  + button "Overview"
+  + button "Workspace" .active
+panel:
+  div .pkimm-categories-container #1
+    div .pkimm-workspace #2
+      p "The Workspace is your planning and execu…" .pkimm-workspace__intro
+        strong "never affects the maturity score"
+      section "Intake" .pkimm-card.pkimm-card--pad-md.pkimm-workspace__section #3
+        h3 "Intake"
+        span "1 question" .pkimm-workspace__count
+        p "Scope the organizational and operational…" .pkimm-workspace__hint
+        div .pkimm-ws-record #4
+          div .pkimm-ws-record__header #5
+            button "How many CAs?" .pkimm-ws-record__disclosure expanded=false
+              span "How many CAs?" .pkimm-ws-record__summary
+            button "Remove How many CAs?" .pkimm-icon-btn.pkimm-icon-btn--danger.pkimm-icon-btn--sm
+        div .pkimm-workspace__actions = #5 70e792bb
+      section "Working notes" .pkimm-card.pkimm-card--pad-md.pkimm-workspace__section #6
+        h3 "Working notes"
+        p "Free-form notes as you work. Assessment-…" .pkimm-workspace__hint
+        textarea "Working notes" .pkimm-field__control value="Interviews scheduled for week 3."
+      section "Artifacts" .pkimm-card.pkimm-card--pad-md.pkimm-workspace__section #7
+        h3 "Artifacts"
+        span "2 artifacts" .pkimm-workspace__count
+        p "Documents you reviewed as evidence — oft…" .pkimm-workspace__hint
+        p "Attach an artifact to any requirement un…" .pkimm-workspace__link-note
+        div .pkimm-ws-record #8
+          div .pkimm-ws-record__header #9
+            button "CP/CPS v4 · dms://policies/cps-v4" .pkimm-ws-record__disclosure expanded=false
+              span "CP/CPS v4" .pkimm-ws-record__summary
+              span "· dms://policies/cps-v4" .pkimm-ws-record__secondary
+            button "Remove CP/CPS v4" .pkimm-icon-btn.pkimm-icon-btn--danger.pkimm-icon-btn--sm
+        div .pkimm-ws-record = #4 873b01d3
+        div .pkimm-workspace__actions
+          button "Add artifact" .pkimm-btn.pkimm-btn--md.pkimm-btn--primary
+            span .pkimm-btn__icon
+      section "Points of contact" .pkimm-card.pkimm-card--pad-md.pkimm-workspace__section #10
+        h3 "Points of contact"
+        span "1 contact" .pkimm-workspace__count
+        p "People to interview or ask for evidence." .pkimm-workspace__hint
+        p "Assign a contact to a requirement under …" .pkimm-workspace__link-note
+        div .pkimm-ws-record = #8 53e1fe15
+        div .pkimm-workspace__actions
+          button "Add contact" .pkimm-btn.pkimm-btn--md.pkimm-btn--primary
+            span .pkimm-btn__icon
+      section "Checklist" .pkimm-card.pkimm-card--pad-md.pkimm-workspace__section #11
+        h3 "Checklist"
+        p "Track your process and implementation-pa…" .pkimm-workspace__hint
+        span "1 of 2 done" .pkimm-workspace__checklist-count live=polite
+        div .pkimm-workspace__tasks #12
+          div .pkimm-workspace__task #13
+            input:checkbox "Kick-off held" .pkimm-checkbox checked
+            label "Edit Kick-off held" .pkimm-field
+              span "Edit Kick-off held" .pkimm-field__label.pkimm-visually-hidden
+              input:text "Edit Kick-off held" .pkimm-field__control.pkimm-workspace__task-label--done value="Kick-off held"
+            button "Remove Kick-off held" .pkimm-icon-btn.pkimm-icon-btn--danger.pkimm-icon-btn--sm
+          div .pkimm-workspace__task = #13 16f8efe9
+        div .pkimm-workspace__actions = #5 e4db4264
+    div .pkimm-continue-cta
+      button "Continue to Governance" .pkimm-btn.pkimm-btn--md.pkimm-btn--primary
+        span .pkimm-btn__icon
+cards: pkimm-card ×5
+
+## full / Governance
+shell (difference from this mode's first view):
+  - button "Overview" .active
+  - button "Governance"
+  + button "Overview"
+  + button "Governance" .active
+panel:
+  div .pkimm-categories-container #1
+    div .pkimm-module #2
+      div "Consist of the leadership, overall struc…" .pkimm-module-description
+      p "Rate each requirement on how well your P…" .pkimm-module__intro
+      div .pkimm-requirement-finder #3
+        div .pkimm-requirement-finder__controls #4
+          searchbox "Search requirements" .pkimm-requirement-finder__search value=""
+          div .pkimm-requirement-finder__chips #5
+            button "Not Assessed" .pkimm-requirement-finder__chip pressed=false
+            button "1" .pkimm-requirement-finder__chip pressed=false
+            button "2" .pkimm-requirement-finder__chip pressed=false
+            button "3" .pkimm-requirement-finder__chip pressed=false
+            button "4" .pkimm-requirement-finder__chip pressed=false
+            button "5" .pkimm-requirement-finder__chip pressed=false
+            button "N-A" .pkimm-requirement-finder__chip pressed=false
+            button "Completed" .pkimm-requirement-finder__chip pressed=false
+            button "Flagged" .pkimm-requirement-finder__chip pressed=false
+        ul "matching requirements" .pkimm-requirement-finder__list #6
+          li .pkimm-requirement-finder__item #7
+            button "Strategy and visionOrganizational sponsor and support" .pkimm-requirement-finder__row
+              span "Strategy and vision" .pkimm-requirement-finder__category
+              span "Organizational sponsor and support" .pkimm-requirement-finder__description
+          … ×96 more like it 192bcbe5
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card.pkimm-category-card--full #8
+        div .pkimm-category-header #9
+          div .pkimm-category-text #10
+            label .pkimm-toggle-switch
+              input:checkbox "Strategy and vision applicable" checked
+              span .pkimm-slider
+            button "Help on category applicability" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            strong "Strategy and vision"
+        div "Trusted and secure PKI must be properly …" .pkimm-category-description
+        div .level-2.pkimm-category-sticky-level #11
+          div .pkimm-category-sticky-level__live live=polite
+            span "2 - Foundational" .pkimm-category-sticky-level__label
+            span "4 of 4 assessed" .pkimm-category-sticky-level__count
+          div .pkimm-category-sticky-level__actions #12
+            button "Next unassessed" .pkimm-btn.pkimm-btn--secondary.pkimm-btn--sm
+              span .pkimm-btn__icon
+            button "Show calculation" .pkimm-btn.pkimm-btn--secondary.pkimm-btn--sm
+              span .pkimm-btn__icon
+            div .pkimm-menu
+              button "More actions" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--md expanded=false haspopup=menu
+        div .pkimm-requirement-list #13
+          div .level-1.pkimm-requirement-card #14
+            div "Organizational sponsor and support" .pkimm-requirement-card__title
+            div .pkimm-requirement-card__meta #15
+              span "weight 3" .pkimm-requirement-card__weight
+              span "1 - Initial" .level-1.pkimm-status-chip
+              button "Unflag requirement" .active.pkimm-btn.pkimm-btn--ghost.pkimm-btn--md.pkimm-flag-toggle pressed=true
+              button "Mark complete" .pkimm-btn.pkimm-btn--ghost.pkimm-btn--md.pkimm-completed-toggle pressed=false
+            details "The success of the PKI implementation hi…" .pkimm-requirement-card__disclosure open
+              summary "Guidance"
+            details "The following is sample evidence that ca…" .pkimm-requirement-card__disclosure open
+              summary "Assessment criteria"
+            details .pkimm-category-references #16
+              summary "References (1)"
+              li #17
+                link "ISO/IEC 27001 - Information security management systems - Requirements" href="https://www.iso.org/standard/27001"
+                span "— ISO/IEC" .pkimm-category-references__authority
+                span "GLOBAL" .pkimm-category-references__region
+            div .pkimm-requirement-card__applicability-row #18
+              div .pkimm-requirement-card__applicability
+                button "Organizational sponsor and support in scope" .pkimm-inscope-toggle pressed=true
+              button "Help on applicability" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            div .pkimm-requirement-card__level-header
+              span "Level"
+              button "Help on rating levels" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            radiogroup "Organizational sponsor and support matur…" .pkimm-requirement-card__levels #19
+              radio "Not Assessed" .level-0.pkimm-requirement-card__level-option checked=false
+              radio "level 1" .level-1.pkimm-requirement-card__level-option.selected checked=true
+              radio "level 2" .level-2.pkimm-requirement-card__level-option checked=false
+              radio "level 3" .level-3.pkimm-requirement-card__level-option checked=false
+              radio "level 4" .level-4.pkimm-requirement-card__level-option checked=false
+              radio "level 5" .level-5.pkimm-requirement-card__level-option checked=false
+            label "Rationale / NotesRationale for sponsor-support." .pkimm-requirement-card__field
+              span "Rationale / Notes"
+              textarea "Rationale / Notes" .pkimm-field__control value="Rationale for sponsor-support."
+            label "EvidenceEvidence for sponsor-support." .pkimm-requirement-card__field
+              span "Evidence"
+              textarea "Evidence" .pkimm-field__control value="Evidence for sponsor-support."
+            details .pkimm-requirement-card__links #20
+              summary "Workspace links — Dana Lee · CP/CPS v4"
+              div .pkimm-requirement-card__links-body #21
+                label "Point of contact— none —Dana Lee (PKI Architect)" .pkimm-field.pkimm-requirement-card__link-field #22
+                  span "Point of contact" .pkimm-field__label
+                  select "Point of contact" .pkimm-field__control value="Dana Lee (PKI Architect)" options=2
+                    option "— none —"
+                    option "Dana Lee (PKI Architect)"
+                label "Interview date" .pkimm-field.pkimm-requirement-card__link-field
+                  span "Interview date" .pkimm-field__label
+                  input:date "Interview date" .pkimm-field__control value=""
+                div .pkimm-requirement-card__artifacts #23
+                  span "Artifacts" .pkimm-requirement-card__artifacts-label
+                  div .pkimm-artifact-chips #24
+                    span .pkimm-artifact-chip #25
+                      span "CP/CPS v4" .pkimm-artifact-chip__label
+                      button "Remove CP/CPS v4" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+                        span "×"
+                    button "Add artifact" .pkimm-btn.pkimm-btn--ghost.pkimm-btn--sm expanded=false
+                      span .pkimm-btn__icon
+                  div .pkimm-artifact-picker
+          div .level-2.pkimm-requirement-card = #14 6b78a754
+          div .level-3.pkimm-requirement-card #26
+            div "Scope and business drivers for PKI" .pkimm-requirement-card__title
+            div .pkimm-requirement-card__meta = #15 70c330e7
+            details "The scope of the PKI should be clearly d…" .pkimm-requirement-card__disclosure open
+              summary "Guidance"
+            details "The following is sample evidence that ca…" .pkimm-requirement-card__disclosure open
+              summary "Assessment criteria"
+            details .pkimm-category-references #27
+              summary "References (2)"
+              li = #17 278115c9
+              li = #17 3cf4bf1f
+            div .pkimm-requirement-card__applicability-row = #18 12f54a2f
+            div .pkimm-requirement-card__level-header
+              span "Level"
+              button "Help on rating levels" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            radiogroup "Scope and business drivers for PKI matur…" .pkimm-requirement-card__levels = #19 a501ce49
+            label "Rationale / NotesRationale for scope-and-drivers." .pkimm-requirement-card__field
+              span "Rationale / Notes"
+              textarea "Rationale / Notes" .pkimm-field__control value="Rationale for scope-and-drivers."
+            label "EvidenceEvidence for scope-and-drivers." .pkimm-requirement-card__field
+              span "Evidence"
+              textarea "Evidence" .pkimm-field__control value="Evidence for scope-and-drivers."
+            details .pkimm-requirement-card__links #28
+              summary "Workspace links — none yet"
+              div .pkimm-requirement-card__links-body #29
+                label "Point of contact— none —Dana Lee (PKI Architect)" .pkimm-field.pkimm-requirement-card__link-field = #22 cc9cf53e
+                label "Interview date" .pkimm-field.pkimm-requirement-card__link-field
+                  span "Interview date" .pkimm-field__label
+                  input:date "Interview date" .pkimm-field__control value=""
+                div .pkimm-requirement-card__artifacts #30
+                  span "Artifacts" .pkimm-requirement-card__artifacts-label
+                  div .pkimm-artifact-chips
+                    button "Add artifact" .pkimm-btn.pkimm-btn--ghost.pkimm-btn--sm expanded=false
+                      span .pkimm-btn__icon
+                  div .pkimm-artifact-picker
+          div .level-4.pkimm-requirement-card = #26 898fd9a1
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card.pkimm-category-card--full #31
+        div .pkimm-category-header = #9 799188a2
+        div "Documented policies plays an important r…" .pkimm-category-description
+        div .level-3.pkimm-category-sticky-level = #11 be4801fe
+        div .pkimm-requirement-list #32
+          div .level-5.pkimm-requirement-card #33
+            div "The scope of policies is defined and doc…" .pkimm-requirement-card__title
+            div .pkimm-requirement-card__meta = #15 b78c4e16
+            details "Each PKI implementation and use case is …" .pkimm-requirement-card__disclosure open
+              summary "Guidance"
+            details "- The scope of policies is defined and d…" .pkimm-requirement-card__disclosure open
+              summary "Assessment criteria"
+            details .pkimm-category-references #34
+              summary "References (3)"
+              li = #17 64e6c510
+              li = #17 278115c9
+              li = #17 cfb17f77
+            div .pkimm-requirement-card__applicability-row = #18 890aa61c
+            div .pkimm-requirement-card__level-header
+              span "Level"
+              button "Help on rating levels" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            radiogroup "The scope of policies is defined and doc…" .pkimm-requirement-card__levels = #19 37c22873
+            label "Rationale / NotesRationale for policy-scope." .pkimm-requirement-card__field
+              span "Rationale / Notes"
+              textarea "Rationale / Notes" .pkimm-field__control value="Rationale for policy-scope."
+            label "EvidenceEvidence for policy-scope." .pkimm-requirement-card__field
+              span "Evidence"
+              textarea "Evidence" .pkimm-field__control value="Evidence for policy-scope."
+            details .pkimm-requirement-card__links = #28 b60bdce4
+          div .level-1.pkimm-requirement-card = #33 46f76d83
+          div .level-2.pkimm-requirement-card = #33 6b18bdf1
+          div .level-3.pkimm-requirement-card #35
+            div "Disclosure statement is documented and p…" .pkimm-requirement-card__title
+            div .pkimm-requirement-card__meta = #15 2bf9a8f2
+            details "The disclosure statement (DS) is a docum…" .pkimm-requirement-card__disclosure open
+              summary "Guidance"
+            details "- The DS is properly documented in its f…" .pkimm-requirement-card__disclosure open
+              summary "Assessment criteria"
+            details .pkimm-category-references = #16 a85f891b
+            div .pkimm-requirement-card__applicability-row = #18 529ae7f1
+            div .pkimm-requirement-card__level-header
+              span "Level"
+              button "Help on rating levels" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            radiogroup "Disclosure statement is documented and p…" .pkimm-requirement-card__levels = #19 1fe9ac32
+            label "Rationale / NotesRationale for disclosure-statement." .pkimm-requirement-card__field
+              span "Rationale / Notes"
+              textarea "Rationale / Notes" .pkimm-field__control value="Rationale for disclosure-statement."
+            label "EvidenceEvidence for disclosure-statement." .pkimm-requirement-card__field
+              span "Evidence"
+              textarea "Evidence" .pkimm-field__control value="Evidence for disclosure-statement."
+            details .pkimm-requirement-card__links = #28 b60bdce4
+          div .level-4.pkimm-requirement-card = #33 e0bb804d
+          div .level-5.pkimm-requirement-card #36
+            div "Certificate validation requirements are …" .pkimm-requirement-card__title
+            div .pkimm-requirement-card__meta = #15 1bf5fc59
+            details "Trust decisions are only as strong as th…" .pkimm-requirement-card__disclosure open
+              summary "Guidance"
+            details "- Documented validation requirements for…" .pkimm-requirement-card__disclosure open
+              summary "Assessment criteria"
+            details .pkimm-category-references #37
+              summary "References (6)"
+              li = #17 ea8b046b
+              … ×20 more like it 5f371888
+            div .pkimm-requirement-card__applicability-row = #18 6f0b1f13
+            div .pkimm-requirement-card__level-header
+              span "Level"
+              button "Help on rating levels" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            radiogroup "Certificate validation requirements are …" .pkimm-requirement-card__levels = #19 8eeba043
+            label "Rationale / NotesRationale for validation-requirements." .pkimm-requirement-card__field
+              span "Rationale / Notes"
+              textarea "Rationale / Notes" .pkimm-field__control value="Rationale for validation-requirements."
+            label "EvidenceEvidence for validation-requirements." .pkimm-requirement-card__field
+              span "Evidence"
+              textarea "Evidence" .pkimm-field__control value="Evidence for validation-requirements."
+            details .pkimm-requirement-card__links = #28 b60bdce4
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card.pkimm-category-card--full #38
+        div .pkimm-category-header = #9 c5e34027
+        div "Compliance refers to the ability of an o…" .pkimm-category-description
+        div .level-2.pkimm-category-sticky-level = #11 2f97c6ee
+        div .pkimm-requirement-list #39
+          div .level-1.pkimm-requirement-card = #26 d4866704
+          div .level-2.pkimm-requirement-card = #26 4d14f3c8
+          div .level-3.pkimm-requirement-card = #26 50852698
+          div .level-4.pkimm-requirement-card = #26 81d38f06
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card.pkimm-category-card--full #40
+        div .pkimm-category-header = #9 d976aea5
+        div "Proper and effective processes and proce…" .pkimm-category-description
+        div .level-2.pkimm-category-sticky-level = #11 03144d38
+        div .pkimm-requirement-list #41
+          div .level-5.pkimm-requirement-card = #26 9903881e
+          div .level-1.pkimm-requirement-card = #26 1ed6fcbc
+          div .level-2.pkimm-requirement-card = #26 3b51880b
+          div .level-3.pkimm-requirement-card = #33 57b89396
+          div .level-4.pkimm-requirement-card = #33 5dd89d6c
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card.pkimm-category-card--full #42
+        div .pkimm-category-header = #9 577b4b90
+        div "The organization defines how it governs …" .pkimm-category-description
+        div .level-3.pkimm-category-sticky-level = #11 be4801fe
+        div .pkimm-requirement-list #43
+          div .level-5.pkimm-requirement-card = #33 4464ef11
+          div .level-1.pkimm-requirement-card #44
+            div "Cryptographic algorithms and parameters …" .pkimm-requirement-card__title
+            div .pkimm-requirement-card__meta = #15 1e4082d3
+            details "Without explicit approval rules, cryptog…" .pkimm-requirement-card__disclosure open
+              summary "Guidance"
+            details "- Approved and prohibited algorithms are…" .pkimm-requirement-card__disclosure open
+              summary "Assessment criteria"
+            details .pkimm-category-references #45
+              summary "References (5)"
+              li = #17 1e3449e9
+              li = #17 632697ce
+              li = #17 76b645f5
+              li = #17 3f696ba5
+              li = #17 e0b2d649
+            div .pkimm-requirement-card__applicability-row = #18 9f228201
+            div .pkimm-requirement-card__level-header
+              span "Level"
+              button "Help on rating levels" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            radiogroup "Cryptographic algorithms and parameters …" .pkimm-requirement-card__levels = #19 7492da02
+            label "Rationale / NotesRationale for crypto-algorithms." .pkimm-requirement-card__field
+              span "Rationale / Notes"
+              textarea "Rationale / Notes" .pkimm-field__control value="Rationale for crypto-algorithms."
+            label "EvidenceEvidence for crypto-algorithms." .pkimm-requirement-card__field
+              span "Evidence"
+              textarea "Evidence" .pkimm-field__control value="Evidence for crypto-algorithms."
+            details .pkimm-requirement-card__links = #28 b60bdce4
+          div .level-2.pkimm-requirement-card = #26 a5e24ad5
+          div .level-3.pkimm-requirement-card = #26 a4d702ba
+          div .level-4.pkimm-requirement-card = #33 fe35bdc8
+          div .level-5.pkimm-requirement-card = #35 4e995a02
+    div .pkimm-continue-cta
+      button "Continue to Management" .pkimm-btn.pkimm-btn--md.pkimm-btn--primary
+        span .pkimm-btn__icon
+cards: pkimm-card ×5, pkimm-category-card ×5, pkimm-requirement-card ×25
+
+## full / Management
+shell (difference from this mode's first view):
+  - button "Overview" .active
+  - button "Management"
+  + button "Overview"
+  + button "Management" .active
+panel:
+  div .pkimm-categories-container #1
+    div .pkimm-module #2
+      div "Translates the governance into actions t…" .pkimm-module-description
+      p "Rate each requirement on how well your P…" .pkimm-module__intro
+      div .pkimm-requirement-finder #3
+        div .pkimm-requirement-finder__controls #4
+          searchbox "Search requirements" .pkimm-requirement-finder__search value=""
+          div .pkimm-requirement-finder__chips #5
+            button "Not Assessed" .pkimm-requirement-finder__chip pressed=false
+            button "1" .pkimm-requirement-finder__chip pressed=false
+            button "2" .pkimm-requirement-finder__chip pressed=false
+            button "3" .pkimm-requirement-finder__chip pressed=false
+            button "4" .pkimm-requirement-finder__chip pressed=false
+            button "5" .pkimm-requirement-finder__chip pressed=false
+            button "N-A" .pkimm-requirement-finder__chip pressed=false
+            button "Completed" .pkimm-requirement-finder__chip pressed=false
+            button "Flagged" .pkimm-requirement-finder__chip pressed=false
+        ul "matching requirements" .pkimm-requirement-finder__list #6
+          li .pkimm-requirement-finder__item #7
+            button "Key managementKey management roles and responsibilities are documented…" .pkimm-requirement-finder__row
+              span "Key management" .pkimm-requirement-finder__category
+              span "Key management roles and responsibilitie…" .pkimm-requirement-finder__description
+          … ×80 more like it 008b74e9
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card.pkimm-category-card--full #8
+        div .pkimm-category-header #9
+          div .pkimm-category-text #10
+            label .pkimm-toggle-switch
+              input:checkbox "Key management applicable" checked
+              span .pkimm-slider
+            button "Help on category applicability" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            strong "Key management"
+        div "Key management is the set of techniques …" .pkimm-category-description
+        div .level-3.pkimm-category-sticky-level #11
+          div .pkimm-category-sticky-level__live live=polite
+            span "3 - Advanced" .pkimm-category-sticky-level__label
+            span "5 of 5 assessed" .pkimm-category-sticky-level__count
+          div .pkimm-category-sticky-level__actions #12
+            button "Next unassessed" .pkimm-btn.pkimm-btn--secondary.pkimm-btn--sm
+              span .pkimm-btn__icon
+            button "Show calculation" .pkimm-btn.pkimm-btn--secondary.pkimm-btn--sm
+              span .pkimm-btn__icon
+            div .pkimm-menu
+              button "More actions" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--md expanded=false haspopup=menu
+        div .pkimm-requirement-list #13
+          div .level-1.pkimm-requirement-card #14
+            div "Key management roles and responsibilitie…" .pkimm-requirement-card__title
+            div .pkimm-requirement-card__meta #15
+              span "weight 2" .pkimm-requirement-card__weight
+              span "1 - Initial" .level-1.pkimm-status-chip.pkimm-status-chip--completed
+              button "Flag requirement" .pkimm-btn.pkimm-btn--ghost.pkimm-btn--md.pkimm-flag-toggle pressed=false
+              button "Completed" .active.pkimm-btn.pkimm-btn--ghost.pkimm-btn--md.pkimm-completed-toggle pressed=true
+            details "Proper definition of roles and responsib…" .pkimm-requirement-card__disclosure open
+              summary "Guidance"
+            details "- Documented roles and responsibilities …" .pkimm-requirement-card__disclosure open
+              summary "Assessment criteria"
+            details .pkimm-category-references #16
+              summary "References (1)"
+              li #17
+                link "ISO/IEC 27000 family - Information security management" href="https://www.iso.org/standard/iso-iec-27000-family"
+                span "— ISO/IEC" .pkimm-category-references__authority
+                span "GLOBAL" .pkimm-category-references__region
+            div .pkimm-requirement-card__applicability-row #18
+              div .pkimm-requirement-card__applicability
+                button "Key management roles and responsibilities are documented and formally …" .pkimm-inscope-toggle pressed=true
+              button "Help on applicability" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            div .pkimm-requirement-card__level-header
+              span "Level"
+              button "Help on rating levels" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            radiogroup "Key management roles and responsibilitie…" .pkimm-requirement-card__levels #19
+              radio "Not Assessed" .level-0.pkimm-requirement-card__level-option checked=false
+              radio "level 1" .level-1.pkimm-requirement-card__level-option.selected checked=true
+              radio "level 2" .level-2.pkimm-requirement-card__level-option checked=false
+              radio "level 3" .level-3.pkimm-requirement-card__level-option checked=false
+              radio "level 4" .level-4.pkimm-requirement-card__level-option checked=false
+              radio "level 5" .level-5.pkimm-requirement-card__level-option checked=false
+            label "Rationale / NotesRationale for key-mgmt-roles." .pkimm-requirement-card__field
+              span "Rationale / Notes"
+              textarea "Rationale / Notes" .pkimm-field__control value="Rationale for key-mgmt-roles."
+            label "EvidenceEvidence for key-mgmt-roles." .pkimm-requirement-card__field
+              span "Evidence"
+              textarea "Evidence" .pkimm-field__control value="Evidence for key-mgmt-roles."
+            details .pkimm-requirement-card__links #20
+              summary "Workspace links — none yet"
+              div .pkimm-requirement-card__links-body #21
+                label "Point of contact— none —Dana Lee (PKI Architect)" .pkimm-field.pkimm-requirement-card__link-field #22
+                  span "Point of contact" .pkimm-field__label
+                  select "Point of contact" .pkimm-field__control value="— none —" options=2
+                    option "— none —"
+                    option "Dana Lee (PKI Architect)"
+                label "Interview date" .pkimm-field.pkimm-requirement-card__link-field
+                  span "Interview date" .pkimm-field__label
+                  input:date "Interview date" .pkimm-field__control value=""
+                div .pkimm-requirement-card__artifacts #23
+                  span "Artifacts" .pkimm-requirement-card__artifacts-label
+                  div .pkimm-artifact-chips
+                    button "Add artifact" .pkimm-btn.pkimm-btn--ghost.pkimm-btn--sm expanded=false
+                      span .pkimm-btn__icon
+                  div .pkimm-artifact-picker
+          div .level-2.pkimm-requirement-card #24
+            div "Inventory of cryptographic keys is docum…" .pkimm-requirement-card__title
+            div .pkimm-requirement-card__meta = #15 5a192e69
+            details "Inventory of cryptographic keys is impor…" .pkimm-requirement-card__disclosure open
+              summary "Guidance"
+            details "- Documented inventory of cryptographic …" .pkimm-requirement-card__disclosure open
+              summary "Assessment criteria"
+            details .pkimm-category-references #25
+              summary "References (2)"
+              li = #17 01c53a91
+              li = #17 e9875932
+            div .pkimm-requirement-card__applicability-row = #18 e13673ea
+            div .pkimm-requirement-card__level-header
+              span "Level"
+              button "Help on rating levels" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            radiogroup "Inventory of cryptographic keys is docum…" .pkimm-requirement-card__levels = #19 74cbbac3
+            label "Rationale / NotesRationale for key-inventory." .pkimm-requirement-card__field
+              span "Rationale / Notes"
+              textarea "Rationale / Notes" .pkimm-field__control value="Rationale for key-inventory."
+            label "EvidenceEvidence for key-inventory." .pkimm-requirement-card__field
+              span "Evidence"
+              textarea "Evidence" .pkimm-field__control value="Evidence for key-inventory."
+            details .pkimm-requirement-card__links = #20 b60bdce4
+          div .level-3.pkimm-requirement-card = #24 140cb00b
+          div .level-4.pkimm-requirement-card = #24 dab0e936
+          div .level-5.pkimm-requirement-card = #14 1f95e2a9
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card.pkimm-category-card--full #26
+        div .pkimm-category-header = #9 4d24338d
+        div "Certificate management is the set of tec…" .pkimm-category-description
+        div .level-2.pkimm-category-sticky-level = #11 4e8f8069
+        div .pkimm-requirement-list #27
+          div .level-1.pkimm-requirement-card #28
+            div "Certificate profiles are documented" .pkimm-requirement-card__title
+            div .pkimm-requirement-card__meta = #15 f22419f8
+            details "Certificate profiles specify the content…" .pkimm-requirement-card__disclosure open
+              summary "Guidance"
+            details "- Documented scope of applicability - Do…" .pkimm-requirement-card__disclosure open
+              summary "Assessment criteria"
+            details .pkimm-category-references #29
+              summary "References (7)"
+              li = #17 ea8b046b
+              … ×24 more like it 628685cd
+            div .pkimm-requirement-card__applicability-row = #18 9707f242
+            div .pkimm-requirement-card__level-header
+              span "Level"
+              button "Help on rating levels" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            radiogroup "Certificate profiles are documented matu…" .pkimm-requirement-card__levels = #19 59294e50
+            label "Rationale / NotesRationale for cert-profiles." .pkimm-requirement-card__field
+              span "Rationale / Notes"
+              textarea "Rationale / Notes" .pkimm-field__control value="Rationale for cert-profiles."
+            label "EvidenceEvidence for cert-profiles." .pkimm-requirement-card__field
+              span "Evidence"
+              textarea "Evidence" .pkimm-field__control value="Evidence for cert-profiles."
+            details .pkimm-requirement-card__links = #20 b60bdce4
+          div .level-2.pkimm-requirement-card #30
+            div "Certificate lifecycle management is docu…" .pkimm-requirement-card__title
+            div .pkimm-requirement-card__meta = #15 c869f792
+            details "Issuance of certificates follow specific…" .pkimm-requirement-card__disclosure open
+              summary "Guidance"
+            details "- Documented application and validation …" .pkimm-requirement-card__disclosure open
+              summary "Assessment criteria"
+            details .pkimm-category-references #31
+              summary "References (4)"
+              li = #17 8c230ef0
+              li = #17 fd342bb4
+              li = #17 92da7204
+              li = #17 c1093cc5
+            div .pkimm-requirement-card__applicability-row = #18 88c5e3ef
+            div .pkimm-requirement-card__level-header
+              span "Level"
+              button "Help on rating levels" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            radiogroup "Certificate lifecycle management is docu…" .pkimm-requirement-card__levels = #19 3d7f5eb0
+            label "Rationale / NotesRationale for cert-lifecycle." .pkimm-requirement-card__field
+              span "Rationale / Notes"
+              textarea "Rationale / Notes" .pkimm-field__control value="Rationale for cert-lifecycle."
+            label "EvidenceEvidence for cert-lifecycle." .pkimm-requirement-card__field
+              span "Evidence"
+              textarea "Evidence" .pkimm-field__control value="Evidence for cert-lifecycle."
+            details .pkimm-requirement-card__links = #20 b60bdce4
+          div .level-3.pkimm-requirement-card = #24 9ad00055
+          div .level-4.pkimm-requirement-card #32
+            div "Certificate discovery process is documen…" .pkimm-requirement-card__title
+            div .pkimm-requirement-card__meta = #15 226b530e
+            details "Certificate discovery process protects a…" .pkimm-requirement-card__disclosure open
+              summary "Guidance"
+            details "- Documented certificate discovery requi…" .pkimm-requirement-card__disclosure open
+              summary "Assessment criteria"
+            div .pkimm-requirement-card__applicability-row = #18 45ebed08
+            div .pkimm-requirement-card__level-header
+              span "Level"
+              button "Help on rating levels" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            radiogroup "Certificate discovery process is documen…" .pkimm-requirement-card__levels = #19 8915e5b3
+            label "Rationale / NotesRationale for cert-discovery." .pkimm-requirement-card__field
+              span "Rationale / Notes"
+              textarea "Rationale / Notes" .pkimm-field__control value="Rationale for cert-discovery."
+            label "EvidenceEvidence for cert-discovery." .pkimm-requirement-card__field
+              span "Evidence"
+              textarea "Evidence" .pkimm-field__control value="Evidence for cert-discovery."
+            details .pkimm-requirement-card__links = #20 b60bdce4
+          div .level-5.pkimm-requirement-card = #14 7888732d
+          div .level-1.pkimm-requirement-card = #32 bf707abb
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card.pkimm-category-card--full #33
+        div .pkimm-category-header = #9 32948b79
+        div "The PKI implementation is a combination …" .pkimm-category-description
+        div .level-2.pkimm-category-sticky-level = #11 03144d38
+        div .pkimm-requirement-list #34
+          div .level-2.pkimm-requirement-card #35
+            div "Network and deployment infrastructure is…" .pkimm-requirement-card__title
+            div .pkimm-requirement-card__meta = #15 0fd0c071
+            details "The network and deployment documentation…" .pkimm-requirement-card__disclosure open
+              summary "Guidance"
+            details "The following is sample evidence that ca…" .pkimm-requirement-card__disclosure open
+              summary "Assessment criteria"
+            details .pkimm-category-references #36
+              summary "References (3)"
+              li = #17 99e08fad
+              li = #17 278115c9
+              li = #17 63d063d6
+            div .pkimm-requirement-card__applicability-row = #18 75535188
+            div .pkimm-requirement-card__level-header
+              span "Level"
+              button "Help on rating levels" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            radiogroup "Network and deployment infrastructure is…" .pkimm-requirement-card__levels = #19 70f0b115
+            label "Rationale / NotesRationale for infra-documentation." .pkimm-requirement-card__field
+              span "Rationale / Notes"
+              textarea "Rationale / Notes" .pkimm-field__control value="Rationale for infra-documentation."
+            label "EvidenceEvidence for infra-documentation." .pkimm-requirement-card__field
+              span "Evidence"
+              textarea "Evidence" .pkimm-field__control value="Evidence for infra-documentation."
+            details .pkimm-requirement-card__links = #20 b60bdce4
+          div .level-3.pkimm-requirement-card = #24 4b1d303f
+          div .level-4.pkimm-requirement-card = #35 33ead34c
+          div .level-5.pkimm-requirement-card = #24 3d3cd3b9
+          div .level-1.pkimm-requirement-card = #24 8ee9e146
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card.pkimm-category-card--full #37
+        div .pkimm-category-header = #9 196ac81e
+        div "Change management and agility is importa…" .pkimm-category-description
+        div .level-3.pkimm-category-sticky-level = #11 3af06df2
+        div .pkimm-requirement-list #38
+          div .level-2.pkimm-requirement-card = #35 71772bb0
+          div .level-3.pkimm-requirement-card = #35 f7420f2c
+          div .level-4.pkimm-requirement-card = #35 dbf680d1
+          div .level-5.pkimm-requirement-card = #35 d43fdd98
+          div .level-1.pkimm-requirement-card = #35 640cc710
+    div .pkimm-continue-cta
+      button "Continue to Operations" .pkimm-btn.pkimm-btn--md.pkimm-btn--primary
+        span .pkimm-btn__icon
+cards: pkimm-card ×4, pkimm-category-card ×4, pkimm-requirement-card ×21
+
+## full / Operations
+shell (difference from this mode's first view):
+  - button "Overview" .active
+  - button "Operations"
+  + button "Overview"
+  + button "Operations" .active
+panel:
+  div .pkimm-categories-container #1
+    div .pkimm-module #2
+      div "Includes day to day business as usual ac…" .pkimm-module-description
+      p "Rate each requirement on how well your P…" .pkimm-module__intro
+      div .pkimm-requirement-finder #3
+        div .pkimm-requirement-finder__controls #4
+          searchbox "Search requirements" .pkimm-requirement-finder__search value=""
+          div .pkimm-requirement-finder__chips #5
+            button "Not Assessed" .pkimm-requirement-finder__chip pressed=false
+            button "1" .pkimm-requirement-finder__chip pressed=false
+            button "2" .pkimm-requirement-finder__chip pressed=false
+            button "3" .pkimm-requirement-finder__chip pressed=false
+            button "4" .pkimm-requirement-finder__chip pressed=false
+            button "5" .pkimm-requirement-finder__chip pressed=false
+            button "N-A" .pkimm-requirement-finder__chip pressed=false
+            button "Completed" .pkimm-requirement-finder__chip pressed=false
+            button "Flagged" .pkimm-requirement-finder__chip pressed=false
+        ul "matching requirements" .pkimm-requirement-finder__list #6
+          li .pkimm-requirement-finder__item #7
+            button "ResilienceRisk assessment and business impact analysis" .pkimm-requirement-finder__row
+              span "Resilience" .pkimm-requirement-finder__category
+              span "Risk assessment and business impact anal…" .pkimm-requirement-finder__description
+          … ×68 more like it 2a09cc81
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card.pkimm-category-card--full #8
+        div .pkimm-category-header #9
+          div .pkimm-category-text #10
+            label .pkimm-toggle-switch
+              input:checkbox "Resilience applicable" checked
+              span .pkimm-slider
+            button "Help on category applicability" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            strong "Resilience"
+        div "Resilience is the key for any organizati…" .pkimm-category-description
+        div .level-2.pkimm-category-sticky-level #11
+          div .pkimm-category-sticky-level__live live=polite
+            span "2 - Foundational" .pkimm-category-sticky-level__label
+            span "6 of 6 assessed" .pkimm-category-sticky-level__count
+          div .pkimm-category-sticky-level__actions #12
+            button "Next unassessed" .pkimm-btn.pkimm-btn--secondary.pkimm-btn--sm
+              span .pkimm-btn__icon
+            button "Show calculation" .pkimm-btn.pkimm-btn--secondary.pkimm-btn--sm
+              span .pkimm-btn__icon
+            div .pkimm-menu
+              button "More actions" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--md expanded=false haspopup=menu
+        div .pkimm-requirement-list #13
+          div .level-2.pkimm-requirement-card #14
+            div "Risk assessment and business impact anal…" .pkimm-requirement-card__title
+            div .pkimm-requirement-card__meta #15
+              span "weight 6" .pkimm-requirement-card__weight
+              span "2 - Foundational" .level-2.pkimm-status-chip.pkimm-status-chip--completed
+              button "Flag requirement" .pkimm-btn.pkimm-btn--ghost.pkimm-btn--md.pkimm-flag-toggle pressed=false
+              button "Completed" .active.pkimm-btn.pkimm-btn--ghost.pkimm-btn--md.pkimm-completed-toggle pressed=true
+            details "Proper risk assessment provides robust u…" .pkimm-requirement-card__disclosure open
+              summary "Guidance"
+            details "The following is sample evidence that ca…" .pkimm-requirement-card__disclosure open
+              summary "Assessment criteria"
+            details .pkimm-category-references #16
+              summary "References (3)"
+              li #17
+                link "ISO/IEC 27005 - Guidance on managing information security risks" href="https://www.iso.org/standard/80585.html"
+                span "— ISO/IEC" .pkimm-category-references__authority
+                span "GLOBAL" .pkimm-category-references__region
+              li = #17 678e07f5
+              li = #17 4eedf081
+            div .pkimm-requirement-card__applicability-row #18
+              div .pkimm-requirement-card__applicability
+                button "Risk assessment and business impact analysis in scope" .pkimm-inscope-toggle pressed=true
+              button "Help on applicability" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            div .pkimm-requirement-card__level-header
+              span "Level"
+              button "Help on rating levels" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            radiogroup "Risk assessment and business impact anal…" .pkimm-requirement-card__levels #19
+              radio "Not Assessed" .level-0.pkimm-requirement-card__level-option checked=false
+              radio "level 1" .level-1.pkimm-requirement-card__level-option checked=false
+              radio "level 2" .level-2.pkimm-requirement-card__level-option.selected checked=true
+              radio "level 3" .level-3.pkimm-requirement-card__level-option checked=false
+              radio "level 4" .level-4.pkimm-requirement-card__level-option checked=false
+              radio "level 5" .level-5.pkimm-requirement-card__level-option checked=false
+            label "Rationale / NotesRationale for risk-assessment." .pkimm-requirement-card__field
+              span "Rationale / Notes"
+              textarea "Rationale / Notes" .pkimm-field__control value="Rationale for risk-assessment."
+            label "EvidenceEvidence for risk-assessment." .pkimm-requirement-card__field
+              span "Evidence"
+              textarea "Evidence" .pkimm-field__control value="Evidence for risk-assessment."
+            details .pkimm-requirement-card__links #20
+              summary "Workspace links — none yet"
+              div .pkimm-requirement-card__links-body #21
+                label "Point of contact— none —Dana Lee (PKI Architect)" .pkimm-field.pkimm-requirement-card__link-field #22
+                  span "Point of contact" .pkimm-field__label
+                  select "Point of contact" .pkimm-field__control value="— none —" options=2
+                    option "— none —"
+                    option "Dana Lee (PKI Architect)"
+                label "Interview date" .pkimm-field.pkimm-requirement-card__link-field
+                  span "Interview date" .pkimm-field__label
+                  input:date "Interview date" .pkimm-field__control value=""
+                div .pkimm-requirement-card__artifacts #23
+                  span "Artifacts" .pkimm-requirement-card__artifacts-label
+                  div .pkimm-artifact-chips
+                    button "Add artifact" .pkimm-btn.pkimm-btn--ghost.pkimm-btn--sm expanded=false
+                      span .pkimm-btn__icon
+                  div .pkimm-artifact-picker
+          div .level-3.pkimm-requirement-card #24
+            div "Cyber-security management and incident p…" .pkimm-requirement-card__title
+            div .pkimm-requirement-card__meta = #15 972adc2a
+            details "Cyber-security management covers activit…" .pkimm-requirement-card__disclosure open
+              summary "Guidance"
+            details "The following is sample evidence that ca…" .pkimm-requirement-card__disclosure open
+              summary "Assessment criteria"
+            details .pkimm-category-references #25
+              summary "References (4)"
+              li = #17 278115c9
+              li = #17 29d87cba
+              li = #17 0e4cfc61
+              li = #17 34abd655
+            div .pkimm-requirement-card__applicability-row = #18 977480d2
+            div .pkimm-requirement-card__level-header
+              span "Level"
+              button "Help on rating levels" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            radiogroup "Cyber-security management and incident p…" .pkimm-requirement-card__levels = #19 f835e719
+            label "Rationale / NotesRationale for incident-planning." .pkimm-requirement-card__field
+              span "Rationale / Notes"
+              textarea "Rationale / Notes" .pkimm-field__control value="Rationale for incident-planning."
+            label "EvidenceEvidence for incident-planning." .pkimm-requirement-card__field
+              span "Evidence"
+              textarea "Evidence" .pkimm-field__control value="Evidence for incident-planning."
+            details .pkimm-requirement-card__links = #20 b60bdce4
+          div .level-4.pkimm-requirement-card #26
+            div "Business continuity planning and disaste…" .pkimm-requirement-card__title
+            div .pkimm-requirement-card__meta = #15 4e341961
+            details "The business continuity planning and dis…" .pkimm-requirement-card__disclosure open
+              summary "Guidance"
+            details "The following is sample evidence that ca…" .pkimm-requirement-card__disclosure open
+              summary "Assessment criteria"
+            details .pkimm-category-references #27
+              summary "References (2)"
+              li = #17 f723c9ae
+              li = #17 aaa3bdb3
+            div .pkimm-requirement-card__applicability-row = #18 a235e3d6
+            div .pkimm-requirement-card__level-header
+              span "Level"
+              button "Help on rating levels" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            radiogroup "Business continuity planning and disaste…" .pkimm-requirement-card__levels = #19 46543fdc
+            label "Rationale / NotesRationale for business-continuity." .pkimm-requirement-card__field
+              span "Rationale / Notes"
+              textarea "Rationale / Notes" .pkimm-field__control value="Rationale for business-continuity."
+            label "EvidenceEvidence for business-continuity." .pkimm-requirement-card__field
+              span "Evidence"
+              textarea "Evidence" .pkimm-field__control value="Evidence for business-continuity."
+            details .pkimm-requirement-card__links = #20 b60bdce4
+          div .level-5.pkimm-requirement-card = #26 022362aa
+          div .level-1.pkimm-requirement-card #28
+            div "Competence and information sharing" .pkimm-requirement-card__title
+            div .pkimm-requirement-card__meta = #15 9d4bc8e5
+            details "Organization environments may change ove…" .pkimm-requirement-card__disclosure open
+              summary "Guidance"
+            details "The following is sample evidence that ca…" .pkimm-requirement-card__disclosure open
+              summary "Assessment criteria"
+            details .pkimm-category-references #29
+              summary "References (1)"
+              li = #17 eb23a0b2
+            div .pkimm-requirement-card__applicability-row = #18 65babb40
+            div .pkimm-requirement-card__level-header
+              span "Level"
+              button "Help on rating levels" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            radiogroup "Competence and information sharing matur…" .pkimm-requirement-card__levels = #19 22b073bd
+            label "Rationale / NotesRationale for competence-sharing." .pkimm-requirement-card__field
+              span "Rationale / Notes"
+              textarea "Rationale / Notes" .pkimm-field__control value="Rationale for competence-sharing."
+            label "EvidenceEvidence for competence-sharing." .pkimm-requirement-card__field
+              span "Evidence"
+              textarea "Evidence" .pkimm-field__control value="Evidence for competence-sharing."
+            details .pkimm-requirement-card__links = #20 b60bdce4
+          div .level-2.pkimm-requirement-card = #26 5c3ef3bc
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card.pkimm-category-card--full #30
+        div .pkimm-category-header = #9 929b18cf
+        div "Automation of certificate management is …" .pkimm-category-description
+        div .level-3.pkimm-category-sticky-level = #11 f56044a7
+        div .pkimm-requirement-list #31
+          div .level-3.pkimm-requirement-card #32
+            div "Process automation description" .pkimm-requirement-card__title
+            div .pkimm-requirement-card__meta = #15 be7f2ec8
+            details "Every automated certificate management p…" .pkimm-requirement-card__disclosure open
+              summary "Guidance"
+            details "The following is sample evidence that ca…" .pkimm-requirement-card__disclosure open
+              summary "Assessment criteria"
+            div .pkimm-requirement-card__applicability-row = #18 6445bece
+            div .pkimm-requirement-card__level-header
+              span "Level"
+              button "Help on rating levels" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            radiogroup "Process automation description maturity …" .pkimm-requirement-card__levels = #19 bca0e920
+            label "Rationale / NotesRationale for automation-description." .pkimm-requirement-card__field
+              span "Rationale / Notes"
+              textarea "Rationale / Notes" .pkimm-field__control value="Rationale for automation-description."
+            label "EvidenceEvidence for automation-description." .pkimm-requirement-card__field
+              span "Evidence"
+              textarea "Evidence" .pkimm-field__control value="Evidence for automation-description."
+            details .pkimm-requirement-card__links = #20 b60bdce4
+          div .level-4.pkimm-requirement-card = #32 e87a3eba
+          div .level-5.pkimm-requirement-card = #32 3353af32
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card.pkimm-category-card--full #33
+        div .pkimm-category-header = #9 63ebe18a
+        div "Interoperability means the ability of tw…" .pkimm-category-description
+        div .level-2.pkimm-category-sticky-level = #11 eae7f187
+        div .pkimm-requirement-list #34
+          div .level-1.pkimm-requirement-card = #28 df8cbe83
+          div .level-2.pkimm-requirement-card = #28 0efb3f6e
+          div .level-3.pkimm-requirement-card #35
+            div "Adoption and application of open standar…" .pkimm-requirement-card__title
+            div .pkimm-requirement-card__meta = #15 71ed9492
+            details "Open standards are publicly available st…" .pkimm-requirement-card__disclosure open
+              summary "Guidance"
+            details "The following evidence should be availab…" .pkimm-requirement-card__disclosure open
+              summary "Assessment criteria"
+            details .pkimm-category-references #36
+              summary "References (7)"
+              li = #17 77ca99c3
+              … ×24 more like it 636b9c1e
+            div .pkimm-requirement-card__applicability-row = #18 7d22908c
+            div .pkimm-requirement-card__level-header
+              span "Level"
+              button "Help on rating levels" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            radiogroup "Adoption and application of open standar…" .pkimm-requirement-card__levels = #19 bfe79024
+            label "Rationale / NotesRationale for open-standards." .pkimm-requirement-card__field
+              span "Rationale / Notes"
+              textarea "Rationale / Notes" .pkimm-field__control value="Rationale for open-standards."
+            label "EvidenceEvidence for open-standards." .pkimm-requirement-card__field
+              span "Evidence"
+              textarea "Evidence" .pkimm-field__control value="Evidence for open-standards."
+            details .pkimm-requirement-card__links = #20 b60bdce4
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card.pkimm-category-card--full #37
+        div .pkimm-category-header = #9 247d8c82
+        div "Monitoring and auditing establish the ne…" .pkimm-category-description
+        div .level-2.pkimm-category-sticky-level = #11 4e8f8069
+        div .pkimm-requirement-list #38
+          div .level-4.pkimm-requirement-card = #14 e12934c0
+          div .level-5.pkimm-requirement-card = #24 e4e934f1
+          div .level-1.pkimm-requirement-card = #24 473be23f
+          div .level-2.pkimm-requirement-card = #14 58f00e77
+          div .level-3.pkimm-requirement-card = #14 2a412230
+          div .level-4.pkimm-requirement-card = #24 75ba842b
+    div .pkimm-continue-cta
+      button "Continue to Resources" .pkimm-btn.pkimm-btn--md.pkimm-btn--primary
+        span .pkimm-btn__icon
+cards: pkimm-card ×4, pkimm-category-card ×4, pkimm-requirement-card ×18
+
+## full / Resources
+shell (difference from this mode's first view):
+  - button "Overview" .active
+  - button "Resources"
+  + button "Overview"
+  + button "Resources" .active
+panel:
+  div .pkimm-categories-container #1
+    div .pkimm-module #2
+      div "Ensures that the activities related to t…" .pkimm-module-description
+      p "Rate each requirement on how well your P…" .pkimm-module__intro
+      div .pkimm-requirement-finder #3
+        div .pkimm-requirement-finder__controls #4
+          searchbox "Search requirements" .pkimm-requirement-finder__search value=""
+          div .pkimm-requirement-finder__chips #5
+            button "Not Assessed" .pkimm-requirement-finder__chip pressed=false
+            button "1" .pkimm-requirement-finder__chip pressed=false
+            button "2" .pkimm-requirement-finder__chip pressed=false
+            button "3" .pkimm-requirement-finder__chip pressed=false
+            button "4" .pkimm-requirement-finder__chip pressed=false
+            button "5" .pkimm-requirement-finder__chip pressed=false
+            button "N-A" .pkimm-requirement-finder__chip pressed=false
+            button "Completed" .pkimm-requirement-finder__chip pressed=false
+            button "Flagged" .pkimm-requirement-finder__chip pressed=false
+        ul "matching requirements" .pkimm-requirement-finder__list #6
+          li .pkimm-requirement-finder__item #7
+            button "SourcingResources are identified and documented" .pkimm-requirement-finder__row
+              span "Sourcing" .pkimm-requirement-finder__category
+              span "Resources are identified and documented" .pkimm-requirement-finder__description
+          … ×48 more like it 7441bb1c
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card.pkimm-category-card--full #8
+        div .pkimm-category-header #9
+          div .pkimm-category-text #10
+            label .pkimm-toggle-switch
+              input:checkbox "Sourcing applicable" checked
+              span .pkimm-slider
+            button "Help on category applicability" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            strong "Sourcing"
+        div "PKI is a complex system that requires a …" .pkimm-category-description
+        div .level-3.pkimm-category-sticky-level #11
+          div .pkimm-category-sticky-level__live live=polite
+            span "3 - Advanced" .pkimm-category-sticky-level__label
+            span "4 of 4 assessed" .pkimm-category-sticky-level__count
+          div .pkimm-category-sticky-level__actions #12
+            button "Next unassessed" .pkimm-btn.pkimm-btn--secondary.pkimm-btn--sm
+              span .pkimm-btn__icon
+            button "Show calculation" .pkimm-btn.pkimm-btn--secondary.pkimm-btn--sm
+              span .pkimm-btn__icon
+            div .pkimm-menu
+              button "More actions" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--md expanded=false haspopup=menu
+        div .pkimm-requirement-list #13
+          div .level-5.pkimm-requirement-card #14
+            div "Resources are identified and documented" .pkimm-requirement-card__title
+            div .pkimm-requirement-card__meta #15
+              span "weight 5" .pkimm-requirement-card__weight
+              span "5 - Optimized" .level-5.pkimm-status-chip.pkimm-status-chip--completed
+              button "Flag requirement" .pkimm-btn.pkimm-btn--ghost.pkimm-btn--md.pkimm-flag-toggle pressed=false
+              button "Completed" .active.pkimm-btn.pkimm-btn--ghost.pkimm-btn--md.pkimm-completed-toggle pressed=true
+            details "Resources needed for proper management o…" .pkimm-requirement-card__disclosure open
+              summary "Guidance"
+            details "The following is sample evidence that ca…" .pkimm-requirement-card__disclosure open
+              summary "Assessment criteria"
+            div .pkimm-requirement-card__applicability-row #16
+              div .pkimm-requirement-card__applicability
+                button "Resources are identified and documented in scope" .pkimm-inscope-toggle pressed=true
+              button "Help on applicability" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            div .pkimm-requirement-card__level-header
+              span "Level"
+              button "Help on rating levels" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            radiogroup "Resources are identified and documented …" .pkimm-requirement-card__levels #17
+              radio "Not Assessed" .level-0.pkimm-requirement-card__level-option checked=false
+              radio "level 1" .level-1.pkimm-requirement-card__level-option checked=false
+              radio "level 2" .level-2.pkimm-requirement-card__level-option checked=false
+              radio "level 3" .level-3.pkimm-requirement-card__level-option checked=false
+              radio "level 4" .level-4.pkimm-requirement-card__level-option checked=false
+              radio "level 5" .level-5.pkimm-requirement-card__level-option.selected checked=true
+            label "Rationale / NotesRationale for resource-identification." .pkimm-requirement-card__field
+              span "Rationale / Notes"
+              textarea "Rationale / Notes" .pkimm-field__control value="Rationale for resource-identification."
+            label "EvidenceEvidence for resource-identification." .pkimm-requirement-card__field
+              span "Evidence"
+              textarea "Evidence" .pkimm-field__control value="Evidence for resource-identification."
+            details .pkimm-requirement-card__links #18
+              summary "Workspace links — none yet"
+              div .pkimm-requirement-card__links-body #19
+                label "Point of contact— none —Dana Lee (PKI Architect)" .pkimm-field.pkimm-requirement-card__link-field #20
+                  span "Point of contact" .pkimm-field__label
+                  select "Point of contact" .pkimm-field__control value="— none —" options=2
+                    option "— none —"
+                    option "Dana Lee (PKI Architect)"
+                label "Interview date" .pkimm-field.pkimm-requirement-card__link-field
+                  span "Interview date" .pkimm-field__label
+                  input:date "Interview date" .pkimm-field__control value=""
+                div .pkimm-requirement-card__artifacts #21
+                  span "Artifacts" .pkimm-requirement-card__artifacts-label
+                  div .pkimm-artifact-chips
+                    button "Add artifact" .pkimm-btn.pkimm-btn--ghost.pkimm-btn--sm expanded=false
+                      span .pkimm-btn__icon
+                  div .pkimm-artifact-picker
+          div .level-1.pkimm-requirement-card #22
+            div "Resources are clearly defined" .pkimm-requirement-card__title
+            div .pkimm-requirement-card__meta = #15 9d4bc8e5
+            details "Identified resources should be properly …" .pkimm-requirement-card__disclosure open
+              summary "Guidance"
+            details "The following is a sample evidence that …" .pkimm-requirement-card__disclosure open
+              summary "Assessment criteria"
+            details .pkimm-category-references #23
+              summary "References (1)"
+              li #24
+                link "ISO/IEC 20000 and related standards" href="https://www.iso.org/standard/70636.html"
+                span "— ISO/IEC" .pkimm-category-references__authority
+                span "GLOBAL" .pkimm-category-references__region
+            div .pkimm-requirement-card__applicability-row = #16 1d3651f5
+            div .pkimm-requirement-card__level-header
+              span "Level"
+              button "Help on rating levels" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            radiogroup "Resources are clearly defined maturity l…" .pkimm-requirement-card__levels = #17 ca8b9b43
+            label "Rationale / NotesRationale for resource-definition." .pkimm-requirement-card__field
+              span "Rationale / Notes"
+              textarea "Rationale / Notes" .pkimm-field__control value="Rationale for resource-definition."
+            label "EvidenceEvidence for resource-definition." .pkimm-requirement-card__field
+              span "Evidence"
+              textarea "Evidence" .pkimm-field__control value="Evidence for resource-definition."
+            details .pkimm-requirement-card__links = #18 b60bdce4
+          div .level-2.pkimm-requirement-card = #22 0936319b
+          div .level-3.pkimm-requirement-card = #14 cda0f8c8
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card.pkimm-category-card--full #25
+        div .pkimm-category-header = #9 5d31cd3e
+        div "The purpose of this category is to ensur…" .pkimm-category-description
+        div .level-3.pkimm-category-sticky-level = #11 3af06df2
+        div .pkimm-requirement-list #26
+          div .level-4.pkimm-requirement-card #27
+            div "Establish training plan" .pkimm-requirement-card__title
+            div .pkimm-requirement-card__meta = #15 b033bec7
+            details "The training plan should be established …" .pkimm-requirement-card__disclosure open
+              summary "Guidance"
+            details "- Documented training plan - Training pl…" .pkimm-requirement-card__disclosure open
+              summary "Assessment criteria"
+            details .pkimm-category-references #28
+              summary "References (2)"
+              li = #24 da3115e8
+              li = #24 270d3529
+            div .pkimm-requirement-card__applicability-row = #16 e0b6443d
+            div .pkimm-requirement-card__level-header
+              span "Level"
+              button "Help on rating levels" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            radiogroup "Establish training plan maturity level" .pkimm-requirement-card__levels = #17 17605f44
+            label "Rationale / NotesRationale for training-plan." .pkimm-requirement-card__field
+              span "Rationale / Notes"
+              textarea "Rationale / Notes" .pkimm-field__control value="Rationale for training-plan."
+            label "EvidenceEvidence for training-plan." .pkimm-requirement-card__field
+              span "Evidence"
+              textarea "Evidence" .pkimm-field__control value="Evidence for training-plan."
+            details .pkimm-requirement-card__links = #18 b60bdce4
+          div .level-5.pkimm-requirement-card = #27 e8dd60fe
+          div .level-1.pkimm-requirement-card #29
+            div "Perform security awareness training" .pkimm-requirement-card__title
+            div .pkimm-requirement-card__meta = #15 ce3364db
+            details "Security awareness education is an ongoi…" .pkimm-requirement-card__disclosure open
+              summary "Guidance"
+            details "- Examine security awareness program - I…" .pkimm-requirement-card__disclosure open
+              summary "Assessment criteria"
+            details .pkimm-category-references #30
+              summary "References (3)"
+              li = #24 da3115e8
+              li = #24 a1f763f9
+              li = #24 da03a09f
+            div .pkimm-requirement-card__applicability-row = #16 6d8c4ae5
+            div .pkimm-requirement-card__level-header
+              span "Level"
+              button "Help on rating levels" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            radiogroup "Perform security awareness training matu…" .pkimm-requirement-card__levels = #17 e9e990a2
+            label "Rationale / NotesRationale for security-awareness-training." .pkimm-requirement-card__field
+              span "Rationale / Notes"
+              textarea "Rationale / Notes" .pkimm-field__control value="Rationale for security-awareness-trainin…"
+            label "EvidenceEvidence for security-awareness-training." .pkimm-requirement-card__field
+              span "Evidence"
+              textarea "Evidence" .pkimm-field__control value="Evidence for security-awareness-training…"
+            details .pkimm-requirement-card__links = #18 b60bdce4
+          div .level-2.pkimm-requirement-card = #27 8ecc94cf
+          div .level-3.pkimm-requirement-card = #27 70eddff7
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card.pkimm-category-card--full #31
+        div .pkimm-category-header = #9 8cc48603
+        div "Providing awareness about the PKI and it…" .pkimm-category-description
+        div .level-3.pkimm-category-sticky-level = #11 b749a1bd
+        div .pkimm-requirement-list #32
+          div .level-4.pkimm-requirement-card = #27 5fb3c4ea
+          div .level-5.pkimm-requirement-card = #27 1b821210
+          div .level-1.pkimm-requirement-card = #27 a9981125
+          div .level-2.pkimm-requirement-card = #27 87d87cc4
+    div .pkimm-continue-cta
+      button "Continue to Action plans" .pkimm-btn.pkimm-btn--md.pkimm-btn--primary
+        span .pkimm-btn__icon
+cards: pkimm-card ×3, pkimm-category-card ×3, pkimm-requirement-card ×13
+
+## full / Action plans
+shell (difference from this mode's first view):
+  - button "Overview" .active
+  - button "Action plans"
+  + button "Overview"
+  + button "Action plans" .active
+panel:
+  div .pkimm-categories-container #1
+    div .pkimm-action-plans #2
+      p "Plan how you'll raise categories to a ta…" .pkimm-action-plans__intro
+      div .pkimm-action-plans__add-row #3
+        label "Add a plan for:Select a category…ComplianceProcesses and proceduresCry…" .pkimm-action-plans__add-field.pkimm-field #4
+          span "Add a plan for:" .pkimm-field__label
+          select "Add a plan for" .pkimm-field__control value="Select a category…" options=15
+            option "Select a category…"
+            … ×14 more like it e1ff283a
+        button "Add plan" .pkimm-btn.pkimm-btn--md.pkimm-btn--primary disabled
+      div .pkimm-action-plans__overview #5
+        div .pkimm-action-plans__pills
+          button "Strategy and vision · 2 - Foundational→5 - Optimized" .pkimm-action-plans__pill
+          button "Policies and documentation · 3 - Advanced→4 - Managed" .pkimm-action-plans__pill
+        button "Expand all" .pkimm-btn.pkimm-btn--ghost.pkimm-btn--sm
+      div .pkimm-action-plans__card.pkimm-card.pkimm-card--pad-md #6
+        div .pkimm-action-plans__card-header #7
+          button "Strategy and vision2 - Foundational→5 - Optimized0 of 1 tasks2026-06-0…" .pkimm-action-plans__disclosure expanded=false #8
+            span .pkimm-action-plans__card-main #9
+              span .pkimm-action-plans__card-row #10
+                span "Strategy and vision" .pkimm-action-plans__card-name
+                span .pkimm-action-plans__card-badges #11
+                  span "2 - Foundational" .pkimm-level-badge.pkimm-level-badge--2.pkimm-level-badge--soft
+                  span "→" .pkimm-action-plans__badge-arrow
+                  span "5 - Optimized" .pkimm-level-badge.pkimm-level-badge--5.pkimm-level-badge--soft
+                span "0 of 1 tasks" .pkimm-action-plans__card-hint
+              span .pkimm-action-plans__meta
+                span "2026-06-01" .pkimm-action-plans__meta-item
+                span "Dana Lee" .pkimm-action-plans__meta-item
+          button "Remove plan for Strategy and vision" .pkimm-icon-btn.pkimm-icon-btn--danger.pkimm-icon-btn--sm
+      div .pkimm-action-plans__card.pkimm-card.pkimm-card--pad-md #12
+        div .pkimm-action-plans__card-header #13
+          button "Policies and documentation3 - Advanced→4 - ManagedTo reach Managed" .pkimm-action-plans__disclosure expanded=false #14
+            span .pkimm-action-plans__card-main #15
+              span .pkimm-action-plans__card-row = #10 ad616da6
+          button "Remove plan for Policies and documentation" .pkimm-icon-btn.pkimm-icon-btn--danger.pkimm-icon-btn--sm
+    div .pkimm-continue-cta
+      button "Continue to Evaluation" .pkimm-btn.pkimm-btn--md.pkimm-btn--primary
+        span .pkimm-btn__icon
+cards: pkimm-action-plans__card ×2, pkimm-card ×2
+
+## full / Evaluation
+shell (difference from this mode's first view):
+  - button "Overview" .active
+  - button "Evaluation"
+  + button "Overview"
+  + button "Evaluation" .active
+panel:
+  div .pkimm-categories-container #1
+    div .pkimm-evaluation #2
+      p "A read-only summary of your results — no…" .pkimm-evaluation__intro
+      section "Maturity summary" .pkimm-card.pkimm-card--pad-md.pkimm-evaluation__section #3
+        h2 "Maturity summary"
+        div .pkimm-evaluation-hero #4
+          span "2" .pkimm-evaluation-hero__num
+          span .pkimm-evaluation-hero__meta
+            span "Overall maturity" .pkimm-evaluation-hero__cap
+            span "2 - Foundational" .pkimm-evaluation-hero__name
+        div .pkimm-evaluation-bars #5
+          div .pkimm-evaluation-bar #6
+            span "Governance" .pkimm-evaluation-bar__name
+            span .pkimm-evaluation-bar__track
+              span .pkimm-evaluation-bar__fill
+            span "2 - Foundational" .pkimm-evaluation-bar__lvl
+          div .pkimm-evaluation-bar = #6 206520b1
+          div .pkimm-evaluation-bar = #6 adbde7e6
+          div .pkimm-evaluation-bar = #6 bac195fd
+      section "Completeness and coverage" .pkimm-card.pkimm-card--pad-md.pkimm-evaluation__section #7
+        h2 "Completeness and coverage"
+        div .pkimm-evaluation-tiles #8
+          div .pkimm-evaluation-tile #9
+            div .pkimm-evaluation-tile__body #10
+              span "Categories assessed" .pkimm-evaluation-tile__label
+              span "16" .pkimm-evaluation-tile__num
+                small "/ 16"
+              span "100 %" .pkimm-evaluation-tile__pct
+          div .pkimm-evaluation-tile = #9 aebeb191
+          div .pkimm-evaluation-tile = #9 f8b875bd
+          div .pkimm-evaluation-tile = #9 014544a7
+        div .pkimm-evaluation-bars.pkimm-evaluation-bars--mini = #5 48e2ff0d
+      section "Level distribution" .pkimm-card.pkimm-card--pad-md.pkimm-evaluation__section #11
+        h2 "Level distribution"
+        div .pkimm-evaluation-stack #12
+          div .pkimm-evaluation-stack__row #13
+            span "Governance" .pkimm-evaluation-stack__name
+            span .pkimm-evaluation-stack__bar #14
+              span "Governance : 5 Level 1, 5 Level 2, 5 Lev…" .pkimm-visually-hidden
+              span .pkimm-evaluation-stack__seg.pkimm-evaluation-stack__seg--l1
+              span .pkimm-evaluation-stack__seg.pkimm-evaluation-stack__seg--l2
+              span .pkimm-evaluation-stack__seg.pkimm-evaluation-stack__seg--l3
+              span .pkimm-evaluation-stack__seg.pkimm-evaluation-stack__seg--l4
+              span .pkimm-evaluation-stack__seg.pkimm-evaluation-stack__seg--l5
+          div .pkimm-evaluation-stack__row = #13 ffc00e70
+          div .pkimm-evaluation-stack__row = #13 a1ad90b7
+          div .pkimm-evaluation-stack__row = #13 5012831a
+          div .pkimm-evaluation-stack__legend #15
+            span "N/A"
+              span .pkimm-evaluation-stack__dot.pkimm-evaluation-stack__seg--na
+            span "Not assessed"
+              span .pkimm-evaluation-stack__dot.pkimm-evaluation-stack__seg--not-assessed
+            span "L 1"
+              span .pkimm-evaluation-stack__dot
+            span "L 2"
+              span .pkimm-evaluation-stack__dot
+            span "L 3"
+              span .pkimm-evaluation-stack__dot
+            span "L 4"
+              span .pkimm-evaluation-stack__dot
+            span "L 5"
+              span .pkimm-evaluation-stack__dot
+        div .pkimm-level-distribution #16
+          table cols="Category|N/A|Not Assessed|1|2|3|4|5|Total applicable|G — Governance|Strategy and vision|Policies and documentation|Compliance|Processes and procedures|Cryptography|Subtotal|M — Management|Key management|Certificate management|Infrastructure management|Change management and agility|Subtotal|O — Operations|Resilience|Automation|Interoperability|Monitoring and auditing|Subtotal|R — Resources|Sourcing|Knowledge and training|Awareness|Subtotal|Total" rows=24 #17
+            tr #18
+              th "Category"
+              th "N/A"
+              th "Not Assessed"
+              th "1" .pkimm-level-distribution__level-header.pkimm-level-distribution__level-header--1
+              th "2" .pkimm-level-distribution__level-header.pkimm-level-distribution__level-header--2
+              th "3" .pkimm-level-distribution__level-header.pkimm-level-distribution__level-header--3
+              th "4" .pkimm-level-distribution__level-header.pkimm-level-distribution__level-header--4
+              th "5" .pkimm-level-distribution__level-header.pkimm-level-distribution__level-header--5
+              th "Total applicable"
+            tr .pkimm-level-distribution__module-row
+              th "G — Governance"
+            tr #19
+              th "Strategy and vision"
+              td "0"
+              … ×7 more like it 7b02b4dd
+            tr = #19 e2570dd4
+            tr = #19 9f4ac86b
+            tr = #19 11376f46
+            tr = #19 403f2d73
+            tr .pkimm-level-distribution__subtotal-row = #19 7d43011b
+            tr .pkimm-level-distribution__module-row
+              th "M — Management"
+            tr = #19 ac984c49
+            tr = #19 6e02776d
+            tr = #19 22687f52
+            tr = #19 8488e2ed
+            tr .pkimm-level-distribution__subtotal-row = #19 13a87560
+            tr .pkimm-level-distribution__module-row
+              th "O — Operations"
+            tr = #19 7cddb365
+            tr = #19 e2b647e2
+            tr = #19 8c1ec3a6
+            tr = #19 4bbf28fb
+            tr .pkimm-level-distribution__subtotal-row = #19 42916e5d
+            tr .pkimm-level-distribution__module-row
+              th "R — Resources"
+            tr = #19 82cb59be
+            tr = #19 f839071f
+            tr = #19 f7ac2ecc
+            tr .pkimm-level-distribution__subtotal-row = #19 6fa6cf18
+            tr .pkimm-level-distribution__total-row = #19 0021070b
+      section "Gap to next level" .pkimm-card.pkimm-card--pad-md.pkimm-evaluation__gap.pkimm-evaluation__section #20
+        h2 "Gap to next level"
+        p "For each requirement-assessed category b…" .pkimm-evaluation__gap-intro
+        ul .pkimm-evaluation__gap-list #21
+          li .pkimm-evaluation__gap-item #22
+            p "Governance · Strategy and vision — to re…" .pkimm-evaluation__gap-category
+            p "There is a responsible sponsor of the PK…" .pkimm-evaluation__gap-criteria
+            div .pkimm-evaluation__gap-group #23
+              p "Requirements currently capping this leve…" .pkimm-evaluation__gap-group-label
+                span "Raise" .pkimm-evaluation__gap-chip.pkimm-evaluation__gap-chip--raise
+              ul .pkimm-evaluation__gap-group-list
+                li "Organizational sponsor and support — at …"
+                li "Formal assignment of responsible leaders…"
+          li .pkimm-evaluation__gap-item #24
+            p "Governance · Policies and documentation …" .pkimm-evaluation__gap-category
+            p "Disclosure of information contains all r…" .pkimm-evaluation__gap-criteria
+            div .pkimm-evaluation__gap-group #25
+              p "Requirements currently capping this leve…" .pkimm-evaluation__gap-group-label
+                span "Raise" .pkimm-evaluation__gap-chip.pkimm-evaluation__gap-chip--raise
+              ul .pkimm-evaluation__gap-group-list #26
+                li "Certificate policy is documented and pub…"
+                li "Certification practice statement is docu…"
+                li "Disclosure statement is documented and p…"
+          li .pkimm-evaluation__gap-item = #22 c056a42f
+          li .pkimm-evaluation__gap-item = #22 55648170
+          li .pkimm-evaluation__gap-item = #24 b76e4b9f
+          li .pkimm-evaluation__gap-item = #24 611935ce
+          li .pkimm-evaluation__gap-item = #24 d6f1f511
+          li .pkimm-evaluation__gap-item = #22 3f66c500
+          li .pkimm-evaluation__gap-item = #24 9d9f03ad
+          li .pkimm-evaluation__gap-item = #24 970d6781
+          li .pkimm-evaluation__gap-item #27
+            p "Operations · Automation — to reach Manag…" .pkimm-evaluation__gap-category
+            p "Automation is used for all tasks, where …" .pkimm-evaluation__gap-criteria
+            div .pkimm-evaluation__gap-group #28
+              p "Requirements currently capping this leve…" .pkimm-evaluation__gap-group-label
+                span "Raise" .pkimm-evaluation__gap-chip.pkimm-evaluation__gap-chip--raise
+              ul .pkimm-evaluation__gap-group-list
+                li "Process automation description — at 3 - …"
+          li .pkimm-evaluation__gap-item = #22 9c397bbf
+          li .pkimm-evaluation__gap-item = #22 fefa8e1e
+          li .pkimm-evaluation__gap-item = #24 c2b846e7
+          li .pkimm-evaluation__gap-item = #24 11317d4e
+          li .pkimm-evaluation__gap-item = #22 7ab3e02c
+    section "Baseline comparison" .pkimm-card.pkimm-card--pad-md.pkimm-comparison #29
+      h2 "Baseline comparison"
+      div .pkimm-comparison__controls #30
+        label "Compare toSelect an assessment…" .pkimm-comparison__picker.pkimm-field #31
+          span "Compare to" .pkimm-field__label
+          select "Compare to" .pkimm-field__control value="Select an assessment…" options=1
+            option "Select an assessment…"
+        label "Compare to a file" .pkimm-comparison__file-field.pkimm-field
+          span "Compare to a file" .pkimm-field__label
+          input:file "Compare to a file" .pkimm-field__control accept=".yaml,.yml"
+      p "Select a saved assessment or a file to c…"
+    div .pkimm-continue-cta
+      button "Continue to Report" .pkimm-btn.pkimm-btn--md.pkimm-btn--primary
+        span .pkimm-btn__icon
+cards: pkimm-card ×5
+
+## full / Report
+shell (difference from this mode's first view):
+  - button "Overview" .active
+  - button "Report"
+  + button "Overview"
+  + button "Report" .active
+panel:
+  div .pkimm-categories-container #1
+    div .pkimm-card.pkimm-card--pad-lg.pkimm-report #2
+      h1 "PKI Maturity Report"
+      div .pkimm-user-inputs #3
+        label "Assessment Name:" .pkimm-field
+          span "Assessment Name:" .pkimm-field__label
+          input:text "Assessment Name:" .pkimm-field__control value="Full assessment 2026"
+        label "Assessor Name:" .pkimm-field
+          span "Assessor Name:" .pkimm-field__label
+          input:text "Assessor Name:" .pkimm-field__control value="J. Reviewer"
+        label "Description of the Use Case:Annual PKI maturity review." .pkimm-field
+          span "Description of the Use Case:" .pkimm-field__label
+          textarea "Description of the Use Case:" .pkimm-field__control value="Annual PKI maturity review."
+        h3 "Organization & assessor" .pkimm-user-inputs__subheading
+        label "Assessed organization:The organization whose PKI is being assessed." .pkimm-field #4
+          span "Assessed organization:" .pkimm-field__label
+          input:text "Assessed organization:" .pkimm-field__control value="Acme Root CA"
+          span "The organization whose PKI is being asse…" .pkimm-field__hint
+        label "Assessor's company:Your organization, or the external auditor." .pkimm-field = #4 db095745
+        label "Assessor position:—internalexternal" .pkimm-field #5
+          span "Assessor position:" .pkimm-field__label
+          select "Assessor position:" .pkimm-field__control value="external" options=3 #6
+            option "—"
+            option "internal"
+            option "external"
+        p "Shown on the report header." .pkimm-user-inputs__help
+        label "Assessment type:—Self-assessedFormalThird-party" .pkimm-field #7
+          span "Assessment type:" .pkimm-field__label
+          select "Assessment type:" .pkimm-field__control value="Formal" options=4 #8
+            option "—"
+            option "Self-assessed"
+            option "Formal"
+            option "Third-party"
+        p "Sets the report's assessment type and at…" .pkimm-user-inputs__help
+        h3 "Timing" .pkimm-user-inputs__subheading
+        label "Start date:When you began this assessment." .pkimm-field #9
+          span "Start date:" .pkimm-field__label
+          input:date "Start date:" .pkimm-field__control value="2026-01-01"
+          span "When you began this assessment." .pkimm-field__hint
+        label "Target date:When you're aiming to finish — drives the countdown chip." .pkimm-field = #9 f7dfe448
+        label "Finish date:When the assessment was completed — drives the duration ch…" .pkimm-field = #9 6bf1041a
+        h3 "PKI environment" .pkimm-user-inputs__subheading
+        label "Components:Root CA, two policy CAs, RA/registration portal, OCSP respo…" .pkimm-field
+          span "Components:" .pkimm-field__label
+          textarea "Components:" .pkimm-field__control value="Root CA, two policy CAs, RA/registration…"
+        label "Out-of-scope considerations:Legacy self-signed device certificates are…" .pkimm-field
+          span "Out-of-scope considerations:" .pkimm-field__label
+          textarea "Out-of-scope considerations:" .pkimm-field__control value="Legacy self-signed device certificates a…"
+        label "High-level design:The production PKI environment spans three tiers: an…" .pkimm-field
+          span "High-level design:" .pkimm-field__label
+          textarea "High-level design:" .pkimm-field__control value="The production PKI environment spans thr…"
+        label "Points of interaction:Corporate IdP, internal ticketing system, HSM va…" .pkimm-field
+          span "Points of interaction:" .pkimm-field__label
+          textarea "Points of interaction:" .pkimm-field__control value="Corporate IdP, internal ticketing system…"
+      div .pkimm-module-widgets
+        div "Overall PKI Maturity Level 2 - Foundatio…" .level-2.pkimm-maturity-widget.undefined
+      details .pkimm-metrics-help #10
+        summary "About these metrics"
+        dt "Overall PKI Maturity Level"
+        dd "Weighted average of all assessed core ca…"
+      h3 "Module Weighted Maturity Levels"
+      div .pkimm-module-widgets.pkimm-module-widgets--with-progress #11
+        div .pkimm-module-progress-card #12
+          div "Governance 2 - Foundational" .level-2.pkimm-maturity-widget.pkimm-module-maturity-widget
+          div .pkimm-module-progress.pkimm-module-progress--level-2 #13
+            progressbar "Governance completion" .pkimm-module-progress__bar
+              div .pkimm-module-progress__fill
+            span "5 / 5" .pkimm-module-progress__count
+        div .pkimm-module-progress-card = #12 c8816438
+        div .pkimm-module-progress-card = #12 e3a17c2c
+        div .pkimm-module-progress-card = #12 556d1913
+      h3 "Assessment Details"
+      div .pkimm-report-content #14
+        table cols="Module|Category|Weight|Maturity Level" rows=16 #15
+          tr #16
+            th "Module"
+            th "Category"
+            th "Weight"
+            th "Maturity Level"
+          tr #17
+            td "Governance"
+            td "Strategy and vision"
+            td "5"
+            span "2 - Foundational" .pkimm-level-badge.pkimm-level-badge--2.pkimm-level-badge--soft
+          tr = #17 8c385008
+          tr = #17 341eedc5
+          tr = #17 3c8773ae
+          tr = #17 f12e0c96
+          tr = #17 e182d113
+          tr = #17 f8a009aa
+          tr = #17 7263d9f5
+          tr = #17 cead91aa
+          tr = #17 71377d64
+          tr = #17 097385fa
+          tr = #17 ee19b69c
+          tr = #17 24241dfb
+          tr = #17 762194b3
+          tr = #17 a3767955
+          tr = #17 9774126b
+      div .pkimm-report-tier #18
+        label "Report type:AssessmentDetailedAttestationCustom" .pkimm-field = #7 d3349fa3
+      div .pkimm-actions-container #19
+        button "Download assessment" .pkimm-btn.pkimm-btn--md.pkimm-btn--secondary
+        button "Export to PDF" .pkimm-btn.pkimm-btn--md.pkimm-btn--primary
+        button "Reset" .pkimm-btn.pkimm-btn--md.pkimm-btn--secondary
+cards: pkimm-card ×1, pkimm-module-progress-card ×4
+
+## full / Extensions
+shell (difference from this mode's first view):
+  - button "Overview" .active
+  - button "Extensions"
+  + button "Overview"
+  + button "Extensions" .active
+panel:
+  div .pkimm-categories-container #1
+    div .pkimm-extensions-tab #2
+      h2 "Extensions"
+      p "Assess your PKI through an added lens. E…" .pkimm-extensions-tab__intro
+      p "Select which extensions are enabled. Ena…" .description
+      div .pkimm-extensions-tab__upload-row #3
+        button "Upload extension" .pkimm-btn.pkimm-btn--md.pkimm-btn--secondary
+          span .pkimm-btn__icon
+        input:file accept=".yaml,.yml"
+        button "Help with extensions" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+      p "No extensions yet. Upload a extension to…" .pkimm-extensions-tab__empty
+        code ".yaml"
+      div .extensions-list
+cards: none
+
+## full / Assessments
+shell (difference from this mode's first view):
+  - button "Overview" .active
+  - button "Assessments"
+  + button "Overview"
+  + button "Assessments" .active
+panel:
+  div .pkimm-categories-container #1
+    section .pkimm-assessment-manager.pkimm-card.pkimm-card--pad-lg #2
+      header .pkimm-assessment-manager__header #3
+        h2 "Saved assessments"
+        div .pkimm-assessment-manager__primary-actions #4
+          button "New assessment" .pkimm-btn.pkimm-btn--md.pkimm-btn--primary
+            span .pkimm-btn__icon
+          button "Import file" .pkimm-btn.pkimm-btn--md.pkimm-btn--secondary
+            span .pkimm-btn__icon
+          input:file accept=".yaml,.yml"
+      ul .pkimm-assessment-manager__list #5
+        li #6
+          article .pkimm-assessment-card.pkimm-card.pkimm-card--elevated.pkimm-card--pad-md #7
+            div .pkimm-assessment-card__headline #8
+              span "Active" .pkimm-assessment-card__active-badge
+              span "Full assessment 2026" .pkimm-assessment-card__name
+              span "Full" .pkimm-assessment-card__mode-pill
+            div .pkimm-assessment-card__maturity #9
+              span "2 - Foundational" .pkimm-level-badge.pkimm-level-badge--2.pkimm-level-badge--soft
+              div .pkimm-assessment-card__bar.pkimm-assessment-card__bar--level-2
+                div .pkimm-assessment-card__bar-fill
+              span "16 of 16 assessed" .pkimm-assessment-card__assessed
+            div .pkimm-assessment-card__footer #10
+              div "Formal · v 2.0.0 · updated just now" .pkimm-assessment-card__meta
+              div .pkimm-assessment-card__actions #11
+                button "Open" .pkimm-btn.pkimm-btn--secondary.pkimm-btn--sm disabled
+                  span .pkimm-btn__icon
+                div .pkimm-menu
+                  button "More actions for Full assessment 2026" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--md expanded=false haspopup=menu
+cards: pkimm-assessment-card ×1, pkimm-card ×2

@@ -1,4 +1,8 @@
-import { getContentTabs, getNextContentTab } from "./contentTabs";
+import { getContentTabs, getMetaTabs, getNextContentTab } from "./contentTabs";
+import {
+  DEFAULT_SHELL_CAPABILITIES,
+  shellCapabilities,
+} from "../../assessment-engine/capabilities";
 
 const MODULES = [
   { id: "G", name: "Governance" },
@@ -122,5 +126,60 @@ describe("getNextContentTab", () => {
   it("empty modules full: Overview → Scope, Workspace → Action plans", () => {
     expect(getNextContentTab("overview", [], true)?.id).toBe("scope");
     expect(getNextContentTab("workspace", [], true)?.id).toBe("action-plans");
+  });
+});
+
+describe("capabilities and methodology sections", () => {
+  const GATED = shellCapabilities({ strategy: "cumulative-gates" });
+  const SECTIONS = [
+    { id: "subject", name: "Subject" },
+    {
+      id: "level-0",
+      name: "0 Baseline",
+      state: { kind: "established" as const, label: "established" },
+    },
+    { id: "level-1", name: "1 Initial" },
+  ];
+
+  it("gives a profile that says nothing every shell tab", () => {
+    expect(shellCapabilities({ strategy: "weighted-average" })).toEqual(
+      DEFAULT_SHELL_CAPABILITIES,
+    );
+    expect(getContentTabs(MODULES, true, DEFAULT_SHELL_CAPABILITIES)).toEqual(
+      getContentTabs(MODULES, true),
+    );
+    expect(getMetaTabs().map((t) => t.id)).toEqual([
+      "extensions",
+      "assessments",
+    ]);
+  });
+
+  it("builds the strip from the sections when the shell tabs are off", () => {
+    expect(getContentTabs(SECTIONS, true, GATED).map((t) => t.id)).toEqual([
+      "subject",
+      "level-0",
+      "level-1",
+      "report",
+    ]);
+    expect(getMetaTabs(GATED).map((t) => t.id)).toEqual(["assessments"]);
+  });
+
+  it("carries a section's state mark and adds none of its own", () => {
+    const tabs = getContentTabs(SECTIONS, false, GATED);
+    expect(tabs[1].state).toEqual({
+      kind: "established",
+      label: "established",
+    });
+    expect(tabs[0]).toEqual({ id: "subject", label: "Subject" });
+  });
+
+  it("continues through the sections to the report", () => {
+    expect(getNextContentTab("subject", SECTIONS, true, GATED)?.id).toBe(
+      "level-0",
+    );
+    expect(getNextContentTab("level-1", SECTIONS, true, GATED)?.id).toBe(
+      "report",
+    );
+    expect(getNextContentTab("assessments", SECTIONS, true, GATED)).toBeNull();
   });
 });

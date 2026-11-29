@@ -118,10 +118,20 @@ const validateAssurancePolicy = (profile: AssessmentProfileData): void => {
 };
 
 const validateWeightedExperience = (profile: AssessmentProfileData): void => {
-  if (profile.runtime.experience !== "weighted-maturity") return;
-  if (profile.runtime.methodology.strategy !== "weighted-average") {
+  // Keyed on the strategy as well as the experience: the strategy is what
+  // selects the component that mounts, so every profile that can mount the
+  // weighted assessment passes these checks.
+  const experience = profile.runtime.experience === "weighted-maturity";
+  const strategy = profile.runtime.methodology.strategy === "weighted-average";
+  if (!experience && !strategy) return;
+  if (!strategy) {
     throw new Error(
       "The weighted-maturity experience requires the weighted-average strategy.",
+    );
+  }
+  if (!experience) {
+    throw new Error(
+      "The weighted-average strategy requires the weighted-maturity experience.",
     );
   }
   const parameters = profile.runtime.methodology.parameters;
@@ -185,10 +195,18 @@ const validateEvidencePolicy = (profile: AssessmentProfileData): void => {
 };
 
 const validateGatedExperience = (profile: AssessmentProfileData): void => {
-  if (profile.runtime.experience !== "evidence-gated-maturity") return;
-  if (profile.runtime.methodology.strategy !== "cumulative-gates") {
+  // Keyed on the strategy as well as the experience, as above.
+  const experience = profile.runtime.experience === "evidence-gated-maturity";
+  const strategy = profile.runtime.methodology.strategy === "cumulative-gates";
+  if (!experience && !strategy) return;
+  if (!strategy) {
     throw new Error(
       "The evidence-gated-maturity experience requires the cumulative-gates strategy.",
+    );
+  }
+  if (!experience) {
+    throw new Error(
+      "The cumulative-gates strategy requires the evidence-gated-maturity experience.",
     );
   }
   const criterion = profile.runtime.criterion;

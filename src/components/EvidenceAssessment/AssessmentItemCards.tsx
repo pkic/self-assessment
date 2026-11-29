@@ -6,7 +6,7 @@ import type { GatedCriterionResult } from "../../assessment-engine/methodologies
 import { questionFindingsExplicit } from "./assessmentView";
 import { ChoiceGroup } from "./ChoiceGroup";
 import type { AssessmentProfileData } from "../../assessment-engine/types";
-import { Button, Card, TextArea } from "../ui";
+import { Card, TextArea } from "../ui";
 import { criterionLabel } from "./criterionLabel";
 import { EvidenceAttachments } from "./EvidenceAttachments";
 import { QuestionResponseFields } from "./QuestionResponseFields";
@@ -235,28 +235,6 @@ export const CriterionCard: React.FC<CriterionCardProps> = ({
   );
 };
 
-/** Stands in for a question whose form is shown under an earlier criterion. */
-export const QuestionReference: React.FC<{
-  questionId: string;
-  criterionId: string;
-  /** Scrolls to the question and focuses it, without touching the URL. */
-  onOpen: () => void;
-}> = ({ questionId, criterionId, onOpen }) => (
-  <li className="evidence-question">
-    Question {questionId} is answered under criterion {criterionId}.{" "}
-    <a
-      href={`#question-${questionId}`}
-      onClick={(event) => {
-        // The widget lives in a host page; its URL fragment is not ours.
-        event.preventDefault();
-        onOpen();
-      }}
-    >
-      Go to question {questionId}
-    </a>
-  </li>
-);
-
 interface QuestionCardProps {
   question: EvidenceQuestion;
   kind: EvidenceQuestionGroup["kind"];
@@ -277,10 +255,12 @@ interface QuestionCardProps {
   onRemoveEvidence: (id: string) => void;
   /**
    * "step": a numbered item inside its criterion's support section (an
-   * <li>). "panel": just the form, for a side panel that shows the question
-   * itself. "card": a card of its own.
+   * <li>). "panel": just the form, where the question text is shown by what
+   * surrounds it. "card": a card of its own.
    */
   layout?: "card" | "step" | "panel";
+  /** A criterion depends on this answer. Defaults to true for a step. */
+  decides?: boolean;
 }
 
 const QuestionStatus: React.FC<{
@@ -316,6 +296,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   onPickEvidence,
   onRemoveEvidence,
   layout = "card",
+  decides = layout === "step",
 }) => {
   const progress = savedProgress ?? emptyQuestionProgress();
   const definition = responseDefinition(question, kind, profile);
@@ -334,7 +315,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   // Only a question linked to a criterion (a step) can hold one back, and
   // only when findings are derived from the answers.
   const unsupported =
-    layout === "step" && !questionFindingsExplicit(profile)
+    decides && !questionFindingsExplicit(profile)
       ? nonSupportingAnswers(question, savedProgress)
       : [];
   const evidenceLimits = {
@@ -452,39 +433,5 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
       {header}
       {body}
     </Card>
-  );
-};
-
-interface LevelNavigationProps {
-  previous?: number;
-  next?: number;
-  onSelect: (level: number) => void;
-}
-
-/** Back and Continue buttons at the end of a level. */
-export const LevelNavigation: React.FC<LevelNavigationProps> = ({
-  previous,
-  next,
-  onSelect,
-}) => {
-  if (previous === undefined && next === undefined) return null;
-  return (
-    <nav
-      className="evidence-assessment-level-nav"
-      aria-label="Move between levels"
-    >
-      {previous === undefined ? (
-        <span />
-      ) : (
-        <Button onClick={() => onSelect(previous)}>
-          Back to Level {previous}
-        </Button>
-      )}
-      {next === undefined ? null : (
-        <Button variant="primary" onClick={() => onSelect(next)}>
-          Continue to Level {next}
-        </Button>
-      )}
-    </nav>
   );
 };

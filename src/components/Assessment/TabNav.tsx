@@ -1,20 +1,43 @@
 import React, { useEffect, useRef } from "react";
 import { IconButton } from "../ui";
 import { useTabScroll } from "./hooks/useTabScroll";
-import { getContentTabs } from "./contentTabs";
+import "./TabNav.module.scss";
+import {
+  getContentTabs,
+  getMetaTabs,
+  type ContentTab,
+  type SectionTab,
+} from "./contentTabs";
+import type { ShellCapabilities } from "../../assessment-engine/capabilities";
 
 export interface TabNavProps {
-  modules: { id: string; name: string }[];
+  /** The methodology's own tabs: modules, or a subject form and levels. */
+  modules: SectionTab[];
   currentTab: string | null;
   fullMode: boolean;
   onSelect: (tab: string) => void;
+  /** Which shell tabs the profile enables; all of them when omitted. */
+  capabilities?: ShellCapabilities;
 }
+
+const TabState: React.FC<{ state: NonNullable<ContentTab["state"]> }> = ({
+  state,
+}) => (
+  <>
+    <span className="pkimm-visually-hidden">, {state.label}</span>
+    <span
+      className={`pkimm-tabs__state pkimm-tabs__state--${state.kind}`}
+      aria-hidden="true"
+    />
+  </>
+);
 
 export const TabNav: React.FC<TabNavProps> = ({
   modules,
   currentTab,
   fullMode,
   onSelect,
+  capabilities,
 }) => {
   const tabScroll = useTabScroll();
   const activeTabRef = useRef<HTMLButtonElement>(null);
@@ -49,7 +72,20 @@ export const TabNav: React.FC<TabNavProps> = ({
         aria-label="Assessment sections"
       >
         <div className="pkimm-tabs__group pkimm-tabs__group--content">
-          {getContentTabs(modules, fullMode).map((tab) => (
+          {getContentTabs(modules, fullMode, capabilities).map((tab) => (
+            <button
+              key={tab.id}
+              ref={tabRef(tab.id)}
+              className={currentTab === tab.id ? "active" : ""}
+              onClick={() => onSelect(tab.id)}
+            >
+              {tab.label}
+              {tab.state ? <TabState state={tab.state} /> : null}
+            </button>
+          ))}
+        </div>
+        <div className="pkimm-tabs__group pkimm-tabs__group--meta">
+          {getMetaTabs(capabilities).map((tab) => (
             <button
               key={tab.id}
               ref={tabRef(tab.id)}
@@ -59,22 +95,6 @@ export const TabNav: React.FC<TabNavProps> = ({
               {tab.label}
             </button>
           ))}
-        </div>
-        <div className="pkimm-tabs__group pkimm-tabs__group--meta">
-          <button
-            ref={tabRef("extensions")}
-            className={currentTab === "extensions" ? "active" : ""}
-            onClick={() => onSelect("extensions")}
-          >
-            Extensions
-          </button>
-          <button
-            ref={tabRef("assessments")}
-            className={currentTab === "assessments" ? "active" : ""}
-            onClick={() => onSelect("assessments")}
-          >
-            Assessments
-          </button>
         </div>
       </nav>
       {tabScroll.canScrollRight && (

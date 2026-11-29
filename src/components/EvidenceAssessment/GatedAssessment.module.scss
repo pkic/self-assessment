@@ -1,0 +1,154 @@
+// Layout of the gated assessment's tabs inside the shared shell. Chrome
+// (cards, buttons, fields) comes from the ui primitives; these rules only
+// place and space them.
+
+.pkimm-gated-level,
+.pkimm-gated-tab {
+  display: grid;
+  gap: var(--pkimm-space-md);
+
+  h2,
+  h3 {
+    margin: 0 0 var(--pkimm-space-xs);
+  }
+}
+
+.pkimm-gated-eyebrow {
+  margin: 0 0 var(--pkimm-space-2xs);
+  font-size: 0.85rem;
+  font-weight: 700;
+
+  span {
+    font-weight: 400;
+    color: var(--pkimm-text-color-muted);
+  }
+}
+
+.pkimm-gated-muted {
+  margin: 0 0 var(--pkimm-space-sm);
+  color: var(--pkimm-text-color-muted);
+}
+
+.pkimm-gated-copy {
+  margin-top: var(--pkimm-space-sm);
+
+  ul {
+    padding-left: var(--pkimm-space-lg);
+  }
+}
+
+.pkimm-gated-group {
+  display: grid;
+  gap: var(--pkimm-space-sm);
+
+  > h3 {
+    margin: var(--pkimm-space-sm) 0 0;
+    font-size: 1.05rem;
+  }
+}
+
+// A question no criterion depends on: folded in place, opens in place.
+.pkimm-gated-detail {
+  border: 1px solid var(--pkimm-border-color);
+  border-radius: var(--pkimm-border-radius-md);
+  background: var(--pkimm-surface-color);
+
+  > summary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--pkimm-space-xs) var(--pkimm-space-md);
+    padding: var(--pkimm-space-sm) var(--pkimm-space-md);
+    cursor: pointer;
+  }
+}
+
+.pkimm-gated-detail__text {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.pkimm-gated-detail__note {
+  color: var(--pkimm-text-color-muted);
+  font-size: 0.85rem;
+}
+
+.pkimm-gated-detail__body {
+  padding: 0 var(--pkimm-space-md) var(--pkimm-space-md);
+}
+
+.pkimm-gated-baseline__list {
+  display: grid;
+  gap: var(--pkimm-space-md);
+  margin: 0;
+  padding-left: var(--pkimm-space-lg);
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--pkimm-space-xs) var(--pkimm-space-md);
+    align-items: start;
+  }
+}
+
+.pkimm-gated-baseline__text p {
+  margin: 0;
+}
+
+.pkimm-gated-baseline__input {
+  grid-column: 1 / -1;
+
+  p {
+    margin: 0 0 var(--pkimm-space-xs);
+  }
+}
+
+.pkimm-gated-baseline__result {
+  margin: var(--pkimm-space-md) 0 0;
+  font-weight: 700;
+}
+
+.pkimm-gated-state {
+  padding: var(--pkimm-space-3xs) var(--pkimm-space-xs);
+  border: 1px solid var(--pkimm-border-color);
+  border-radius: var(--pkimm-border-radius-pill);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.pkimm-gated-state--done {
+  border-color: var(--pkimm-success-border);
+  background: var(--pkimm-success-bg);
+  color: var(--pkimm-success-fg);
+}
+
+.pkimm-gated-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pkimm-space-sm);
+  margin-top: var(--pkimm-space-md);
+}
+
+.pkimm-gated-saved {
+  display: grid;
+  gap: var(--pkimm-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pkimm-space-xs) var(--pkimm-space-md);
+    padding: var(--pkimm-space-sm) var(--pkimm-space-md);
+    border: 1px solid var(--pkimm-border-color);
+    border-radius: var(--pkimm-border-radius-md);
+  }
+
+  small {
+    display: block;
+    color: var(--pkimm-text-color-muted);
+  }
+}

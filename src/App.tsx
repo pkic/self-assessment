@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Assessment } from "./components/Assessment/Assessment";
-import { EvidenceAssessment } from "./components/EvidenceAssessment/EvidenceAssessment";
+import { assessmentViewFor } from "./components/Assessment/methodologyViews";
 import { parseAssessmentProfile } from "./assessment-engine/profile";
 import type { AssessmentProfileData } from "./assessment-engine/types";
 import {
@@ -70,29 +69,25 @@ const App: React.FC<AppProps> = ({
   if (error) return <div role="alert">{error}</div>;
   if (!profile) return <output>Loading assessment profile…</output>;
 
-  const experiences: Record<string, React.ReactNode> = {
-    "weighted-maturity": (
-      <Assessment
-        src={dataUrl}
-        references={referencesUrl}
-        modes={modes}
-        profile={profile}
-        modelVersion={modelVersion}
-      />
-    ),
-    "evidence-gated-maturity": (
-      <EvidenceAssessment src={dataUrl} profile={profile} />
-    ),
-  };
-  const experience = experiences[profile.runtime.experience];
-  if (!experience) {
+  // One shell for every model: the methodology decides what fills it.
+  const View = assessmentViewFor(profile.runtime.methodology);
+  if (!View) {
     return (
       <div role="alert">
-        Unsupported assessment experience: {profile.runtime.experience}
+        Unsupported assessment methodology:{" "}
+        {profile.runtime.methodology.strategy}
       </div>
     );
   }
-  return experience;
+  return (
+    <View
+      src={dataUrl}
+      references={referencesUrl}
+      modes={modes}
+      profile={profile}
+      modelVersion={modelVersion}
+    />
+  );
 };
 
 export default App;

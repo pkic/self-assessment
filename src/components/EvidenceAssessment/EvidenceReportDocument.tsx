@@ -2,6 +2,7 @@ import React from "react";
 import { Document } from "@react-pdf/renderer";
 import type { GatedMaturityScore } from "../../assessment-engine/methodologies/cumulativeGates";
 import type { AssessmentProfileData } from "../../assessment-engine/types";
+import { baselineReport } from "./baseline";
 import { EvidenceApprovalPage } from "./EvidenceApprovalPage";
 import { EvidenceLevelPage } from "./EvidenceLevelPage";
 import { EvidenceManifestPage } from "./EvidenceManifestPage";
@@ -28,6 +29,7 @@ export const EvidenceReportDocument: React.FC<Props> = ({
   score,
   machine,
 }) => {
+  const baseline = baselineReport(model, profile, record);
   const subjectName =
     profile.runtime.subjectFields
       .map((field) => record.subject[field.key])
@@ -71,6 +73,7 @@ export const EvidenceReportDocument: React.FC<Props> = ({
           level={level}
           profile={profile}
           record={record}
+          baseline={baseline?.level === level.number ? baseline : null}
         />
       ))}
       {profile.report.includeEvidenceManifest ? (

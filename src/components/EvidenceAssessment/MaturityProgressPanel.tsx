@@ -6,7 +6,7 @@ import {
 } from "../../assessment-engine/visualizations/maturityGates";
 import { Button } from "../ui";
 import "./MaturityProgressPanel.module.scss";
-import { criterionLabel, plainText } from "./criterionLabel";
+import type { OpenItem } from "./walkthrough";
 
 export interface ProgressOption {
   value: string;
@@ -16,20 +16,16 @@ export interface ProgressOption {
 interface Props {
   levels: { number: number; name: string }[];
   score: GatedMaturityScore;
-  /** Criterion text by id, used to name what is still outstanding. */
-  criterionText: Map<string, string>;
-  statuses: ProgressOption[];
   findings: ProgressOption[];
+  /** The levels' states, when the caller adjusts them; else from the score. */
+  visualization?: MaturityGateLevel[];
+  /** Everything still open before the next level is established. */
+  openItems: OpenItem[];
+  onOpenItem: (item: OpenItem) => void;
   scoringRule: string;
-  selectedLevel: number;
+  selectedLevel: number | null;
   onSelectLevel: (level: number) => void;
 }
-
-const MAX_OUTSTANDING = 3;
-// The engine's reason for a criterion nobody has rated yet. It is the common
-// case, so it is not repeated under every outstanding criterion; only reasons
-// that say what to fix (missing evidence, unsupported questions) are shown.
-const NOT_ASSESSED = "not-assessed";
 
 const maturityToken = (slot: number): string =>
   `var(--pkimm-maturity-level-${slot})`;
@@ -85,45 +81,66 @@ export const useGateVisualization = (
 export const MaturityProgressPanel: React.FC<Props> = ({
   levels,
   score,
-  criterionText,
-  statuses,
   findings,
+  visualization: given,
+  openItems,
+  onOpenItem,
   scoringRule,
   selectedLevel,
   onSelectLevel,
 }) => {
-  const visualization = useGateVisualization(score, levels);
+  const fromScore = useGateVisualization(score, levels);
+  const visualization = given ?? fromScore;
   const claimed = visualization.find(
     (level) => level.level === score.achievedLevel,
   );
   const next = visualization.find((level) => level.level === score.nextLevel);
   const selected = visualization.find((level) => level.level === selectedLevel);
-  const reasonLabel = (reason: string): string => {
-    const label =
-      statuses.find((status) => status.value === reason)?.label ?? reason;
-    return label.charAt(0).toUpperCase() + label.slice(1);
-  };
   const findingTotal = findings.reduce(
     (sum, finding) => sum + (score.questionFindingCounts[finding.value] ?? 0),
     0,
   );
 
+  const openLabel = next
+    ? `Open before Level ${next.level} is established`
+    : "Open items";
+  const openList = (
+    <details className="pkimm-staircase__open">
+      <summary>
+        {openItems.length === 0
+          ? "Nothing is open"
+          : `Open items: ${openItems.length}`}
+      </summary>
+      {openItems.length > 0 ? (
+        <ol aria-label={openLabel}>
+          {openItems.map((item) => (
+            <li key={`${item.criterionId}-${item.kind}-${item.label}`}>
+              <button type="button" onClick={() => onOpenItem(item)}>
+                Level {item.level}, criterion {item.criterionId}: {item.label}
+              </button>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+    </details>
+  );
+
   return (
     <section
-      className="evidence-progress"
-      aria-labelledby="evidence-progress-heading"
+      className="pkimm-staircase"
+      aria-labelledby="pkimm-staircase-heading"
     >
       <div
-        className="evidence-progress__claim"
+        className="pkimm-staircase__claim"
         style={levelStyleVars(claimed?.colorIndex ?? 0)}
         aria-live="polite"
       >
-        <span className="evidence-progress__badge" aria-hidden="true">
+        <span className="pkimm-staircase__badge" aria-hidden="true">
           {claimed ? claimed.level : "–"}
         </span>
         <div>
-          <span className="evidence-progress__eyebrow">Claimed level</span>
-          <h3 id="evidence-progress-heading">
+          <span className="pkimm-staircase__eyebrow">Level reached</span>
+          <h3 id="pkimm-staircase-heading">
             {claimed
               ? `Level ${claimed.level} · ${claimed.name}`
               : "No level established"}
@@ -131,16 +148,16 @@ export const MaturityProgressPanel: React.FC<Props> = ({
           <p>
             {claimed
               ? "Highest level with every criterion met, including all lower levels."
-              : "Complete the baseline criteria to establish a level."}
+              : "Report the baseline to establish a level."}
           </p>
         </div>
       </div>
 
-      <ol className="evidence-progress__stairs" aria-label="Maturity levels">
+      <ol className="pkimm-staircase__stairs" aria-label="Maturity levels">
         {visualization.map((level, index) => (
           <li
             key={level.level}
-            className={`evidence-progress__step evidence-progress__step--${level.status}`}
+            className={`pkimm-staircase__step pkimm-staircase__step--${level.status}`}
             style={levelStyle(level, index, visualization.length)}
           >
             <button
@@ -150,10 +167,10 @@ export const MaturityProgressPanel: React.FC<Props> = ({
               title={`Level ${level.level} · ${level.name}`}
               onClick={() => onSelectLevel(level.level)}
             >
-              <span className="evidence-progress__bar" aria-hidden="true">
-                <span className="evidence-progress__fill" />
+              <span className="pkimm-staircase__bar" aria-hidden="true">
+                <span className="pkimm-staircase__fill" />
               </span>
-              <span className="evidence-progress__number" aria-hidden="true">
+              <span className="pkimm-staircase__number" aria-hidden="true">
                 {level.level}
               </span>
             </button>
@@ -161,7 +178,7 @@ export const MaturityProgressPanel: React.FC<Props> = ({
         ))}
       </ol>
       {selected ? (
-        <p className="evidence-progress__selection" aria-hidden="true">
+        <p className="pkimm-staircase__selection" aria-hidden="true">
           <span>Showing </span>
           <strong>
             Level {selected.level} · {selected.name}
@@ -169,18 +186,18 @@ export const MaturityProgressPanel: React.FC<Props> = ({
           <span> · {selected.statusLabel.toLowerCase()}</span>
         </p>
       ) : null}
-      <ul className="evidence-progress__legend" aria-hidden="true">
-        <li className="evidence-progress__legend--established">Established</li>
-        <li className="evidence-progress__legend--progress">In progress</li>
-        <li className="evidence-progress__legend--open">Not started</li>
+      <ul className="pkimm-staircase__legend" aria-hidden="true">
+        <li className="pkimm-staircase__legend--established">Established</li>
+        <li className="pkimm-staircase__legend--progress">In progress</li>
+        <li className="pkimm-staircase__legend--open">Not started</li>
       </ul>
 
       {next ? (
         <div
-          className="evidence-progress__next"
+          className="pkimm-staircase__next"
           style={levelStyleVars(next.colorIndex)}
         >
-          <div className="evidence-progress__next-heading">
+          <div className="pkimm-staircase__next-heading">
             <strong>
               Next: Level {next.level} · {next.name}
             </strong>
@@ -189,40 +206,13 @@ export const MaturityProgressPanel: React.FC<Props> = ({
             </span>
           </div>
           <progress
-            className="evidence-progress__meter"
+            className="pkimm-staircase__meter"
             aria-label={`Level ${next.level} ${next.name} criteria completion`}
             aria-valuetext={`${next.criteriaMet} of ${next.criteriaTotal} criteria met`}
             max={100}
             value={next.completionPercentage}
           />
-          {next.outstanding.length > 0 ? (
-            <>
-              <p className="evidence-progress__subheading">Still needed</p>
-              <ul className="evidence-progress__outstanding">
-                {next.outstanding.slice(0, MAX_OUTSTANDING).map((item) => (
-                  <li key={item.criterionId}>
-                    <code
-                      title={`Criterion ${item.criterionId}`}
-                      aria-label={`Criterion ${item.criterionId}`}
-                    >
-                      {criterionLabel(item.criterionId)}
-                    </code>
-                    <span>
-                      {plainText(criterionText.get(item.criterionId) ?? "")}
-                    </span>
-                    {item.reason && item.reason !== NOT_ASSESSED ? (
-                      <small>{reasonLabel(item.reason)}</small>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
-              {next.outstanding.length > MAX_OUTSTANDING ? (
-                <p className="evidence-progress__more">
-                  and {next.outstanding.length - MAX_OUTSTANDING} more
-                </p>
-              ) : null}
-            </>
-          ) : null}
+          {openList}
           {selectedLevel !== next.level ? (
             <Button size="sm" onClick={() => onSelectLevel(next.level)}>
               Open Level {next.level}
@@ -230,13 +220,12 @@ export const MaturityProgressPanel: React.FC<Props> = ({
           ) : null}
         </div>
       ) : null}
-      {!next && claimed ? (
-        <p className="evidence-progress__complete">
-          Every level is established.
-        </p>
+      {!next && openItems.length > 0 ? openList : null}
+      {!next && claimed && openItems.length === 0 ? (
+        <p className="pkimm-staircase__complete">Every level is established.</p>
       ) : null}
 
-      <dl className="evidence-progress__stats">
+      <dl className="pkimm-staircase__stats">
         <div>
           <dt>Criteria met</dt>
           <dd>
@@ -256,19 +245,16 @@ export const MaturityProgressPanel: React.FC<Props> = ({
       </dl>
 
       {findings.length > 0 ? (
-        <details className="evidence-progress__findings">
+        <details className="pkimm-staircase__findings">
           <summary>
             <span>Question findings</span>
-            <span
-              className="evidence-progress__findings-bar"
-              aria-hidden="true"
-            >
+            <span className="pkimm-staircase__findings-bar" aria-hidden="true">
               {findings.map((finding, index) => {
                 const count = score.questionFindingCounts[finding.value] ?? 0;
                 return count > 0 ? (
                   <span
                     key={finding.value}
-                    className={`evidence-progress__finding--${index}`}
+                    className={`pkimm-staircase__finding--${index}`}
                     style={{ flexGrow: count }}
                   />
                 ) : null;
@@ -276,11 +262,11 @@ export const MaturityProgressPanel: React.FC<Props> = ({
             </span>
             <span>{findingTotal}</span>
           </summary>
-          <ul className="evidence-progress__finding-list">
+          <ul className="pkimm-staircase__finding-list">
             {findings.map((finding, index) => (
               <li key={finding.value}>
                 <span
-                  className={`evidence-progress__swatch evidence-progress__finding--${index}`}
+                  className={`pkimm-staircase__swatch pkimm-staircase__finding--${index}`}
                   aria-hidden="true"
                 />
                 <span>{finding.label}</span>
@@ -293,56 +279,10 @@ export const MaturityProgressPanel: React.FC<Props> = ({
         </details>
       ) : null}
 
-      <details className="evidence-progress__rule">
+      <details className="pkimm-staircase__rule">
         <summary>How the level is calculated</summary>
         <p>{scoringRule}</p>
       </details>
     </section>
-  );
-};
-
-interface StripProps {
-  levels: { number: number; name: string }[];
-  score: GatedMaturityScore;
-  selectedLevel: number;
-  onSelectLevel: (level: number) => void;
-}
-
-/** Compact level switcher that stays in view on narrow screens. */
-export const MaturityLevelStrip: React.FC<StripProps> = ({
-  levels,
-  score,
-  selectedLevel,
-  onSelectLevel,
-}) => {
-  const visualization = useGateVisualization(score, levels);
-  const selected = visualization.find((level) => level.level === selectedLevel);
-  return (
-    <nav className="evidence-level-strip" aria-label="Choose a maturity level">
-      <span className="evidence-level-strip__label">
-        {selected ? `Level ${selected.level} · ${selected.name}` : "Levels"}
-      </span>
-      <ol>
-        {visualization.map((level, index) => (
-          <li
-            key={level.level}
-            className={`evidence-progress__step--${level.status}`}
-            style={levelStyle(level, index, visualization.length)}
-          >
-            <button
-              type="button"
-              aria-current={selectedLevel === level.level ? "step" : undefined}
-              aria-label={stepDescription(level)}
-              onClick={() => onSelectLevel(level.level)}
-            >
-              <span className="evidence-level-strip__fill" aria-hidden="true" />
-              <span className="evidence-level-strip__number">
-                {level.level}
-              </span>
-            </button>
-          </li>
-        ))}
-      </ol>
-    </nav>
   );
 };
