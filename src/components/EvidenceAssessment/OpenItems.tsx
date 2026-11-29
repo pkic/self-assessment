@@ -1,4 +1,3 @@
-import React from "react";
 import type { OpenItem } from "./walkthrough";
 
 const CONTROLS = "input:not([type='file']), select, textarea, button";
@@ -25,7 +24,7 @@ export const openItemControl = (
     return card.querySelector(`${radios}:checked, ${radios}`);
   }
   if (item.kind === "criterion-evidence") {
-    return card.querySelector(".evidence-criterion__evidence textarea");
+    return card.querySelector("textarea");
   }
   if (item.kind === "file") {
     return card.querySelector("button[aria-label^='Attach files']");
@@ -37,40 +36,3 @@ export const openItemControl = (
     : undefined;
   return (labelled ?? card).querySelector(CONTROLS);
 };
-
-interface Props {
-  level: number;
-  items: OpenItem[];
-  onOpen: (item: OpenItem) => void;
-}
-
-/**
- * Everything still open before the shown level is established, the levels
- * below it included. Each entry leads to the control that closes it.
- */
-export const OpenItemsList: React.FC<Props> = ({ level, items, onOpen }) => (
-  <details className="evidence-assessment-methodology">
-    <summary>
-      {items.length === 0
-        ? `Nothing is open for Level ${level}`
-        : `Open before Level ${level} is established: ${items.length}`}
-    </summary>
-    {items.length > 0 ? (
-      <ol>
-        {items.map((item) => (
-          <li key={`${item.criterionId}-${item.kind}-${item.label}`}>
-            <a
-              href={`#${item.questionId ? "question" : "criterion"}-${item.questionId ?? item.criterionId}`}
-              onClick={(event) => {
-                event.preventDefault();
-                onOpen(item);
-              }}
-            >
-              Level {item.level}, criterion {item.criterionId}: {item.label}
-            </a>
-          </li>
-        ))}
-      </ol>
-    ) : null}
-  </details>
-);

@@ -1,0 +1,16 @@
+// State mark on a tab the methodology supplies (a level that is established
+// or in progress). Tabs without a state render no mark.
+.pkimm-tabs__state {
+  display: inline-block;
+  width: var(--pkimm-space-xs);
+  height: var(--pkimm-space-xs);
+  margin-left: var(--pkimm-space-2xs);
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+.pkimm-tabs__state--established {
+  background: currentColor;
+}

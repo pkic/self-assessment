@@ -1,11 +1,13 @@
 23a09c7602b98b4b    6971 bytes   47 rules  src/components/ActionPlans/ActionPlans.module.scss
 7c20ed4cdc45925b   14136 bytes   93 rules  src/components/Assessment/Assessment.module.scss
+48d6b5c00086f6d2     324 bytes    2 rules  src/components/Assessment/TabNav.module.scss
 c12479b6107d2536    4569 bytes   36 rules  src/components/AssessmentManager/AssessmentManager.module.scss
 e2e91fd591fda079   28762 bytes  179 rules  src/components/Category/Category.module.scss
 c3b8699ce9b23a5d    7792 bytes   61 rules  src/components/Comparison/Comparison.module.scss
 483d7e388ca7fbfa    9568 bytes   72 rules  src/components/Evaluation/Evaluation.module.scss
-361bdc7a890323ce   27068 bytes  198 rules  src/components/EvidenceAssessment/EvidenceAssessment.module.scss
-4772c9bc68c7b1cd   11838 bytes   81 rules  src/components/EvidenceAssessment/MaturityProgressPanel.module.scss
+d87e4aa253654f42   15021 bytes  111 rules  src/components/EvidenceAssessment/EvidenceAssessment.module.scss
+71d8cc90a8ad5154    3017 bytes   26 rules  src/components/EvidenceAssessment/GatedAssessment.module.scss
+7ad52fb8d0d8c989    9029 bytes   65 rules  src/components/EvidenceAssessment/MaturityProgressPanel.module.scss
 d0d3add403f3405a    4426 bytes   27 rules  src/components/Extensions/Extensions.module.scss
 77a064fbe99eea27    1380 bytes    8 rules  src/components/ForwardCompatRefusal/ForwardCompatRefusal.module.scss
 c1b29c9c04c940fd    4054 bytes   30 rules  src/components/Help/HelpPanel.module.scss

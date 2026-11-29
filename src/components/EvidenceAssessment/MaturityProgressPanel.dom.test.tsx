@@ -1,7 +1,9 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { axe } from "jest-axe";
 import { MaturityProgressPanel } from "./MaturityProgressPanel";
 import type { GatedMaturityScore } from "../../assessment-engine/methodologies/cumulativeGates";
+import type { OpenItem } from "./walkthrough";
 
 const score: GatedMaturityScore = {
   achievedLevel: 0,
@@ -19,44 +21,61 @@ const score: GatedMaturityScore = {
       met: false,
       criteriaMet: 0,
       criteriaTotal: 3,
-      blockers: [
-        "1.1.1: not-assessed",
-        "1.1.2: evidence is required",
-        "1.1.3: partial",
-      ],
+      blockers: ["1.1.1: not-assessed", "1.1.2: evidence is required"],
     },
   ],
 };
+const openItems: OpenItem[] = [
+  { level: 1, criterionId: "1.1.1", kind: "conclusion", label: "Conclusion" },
+  {
+    level: 1,
+    criterionId: "1.1.2",
+    kind: "criterion-evidence",
+    label: "Evidence statement or file",
+  },
+];
 
 describe("MaturityProgressPanel", () => {
-  it("lists outstanding criteria by position and only explains actionable reasons", () => {
-    render(
+  it("shows the staircase, the level reached and what is open for the next", async () => {
+    const onSelectLevel = jest.fn();
+    const onOpenItem = jest.fn();
+    const { container } = render(
       <MaturityProgressPanel
         levels={[
-          { number: 0, name: "None" },
+          { number: 0, name: "Baseline" },
           { number: 1, name: "Initial" },
         ]}
         score={score}
-        criterionText={
-          new Map([
-            ["1.1.1", "First criterion"],
-            ["1.1.2", "Second criterion"],
-            ["1.1.3", "Third criterion"],
-          ])
-        }
-        statuses={[
-          { value: "not-assessed", label: "Not assessed" },
-          { value: "partial", label: "Partial" },
-        ]}
         findings={[]}
         scoringRule="Cumulative."
-        selectedLevel={0}
-        onSelectLevel={() => undefined}
+        selectedLevel={null}
+        onSelectLevel={onSelectLevel}
+        openItems={openItems}
+        onOpenItem={onOpenItem}
       />,
     );
-    expect(screen.getByLabelText("Criterion 1.1.2")).toHaveTextContent("2");
-    expect(screen.queryByText("Not assessed")).not.toBeInTheDocument();
-    expect(screen.getByText("Evidence is required")).toBeInTheDocument();
-    expect(screen.getByText("Partial")).toBeInTheDocument();
+    expect(container.querySelector(".pkimm-staircase")).not.toBeNull();
+    expect(container.querySelector("[class*='evidence-']")).toBeNull();
+    expect(
+      screen.getByRole("heading", { name: "Level 0 · Baseline" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Next: Level 1 · Initial")).toBeInTheDocument();
+    expect(screen.getByText("Open items: 2")).toBeInTheDocument();
+    const list = screen.getByRole("list", {
+      name: "Open before Level 1 is established",
+    });
+    fireEvent.click(
+      within(list).getByRole("button", {
+        name: "Level 1, criterion 1.1.2: Evidence statement or file",
+      }),
+    );
+    expect(onOpenItem).toHaveBeenCalledWith(openItems[1]);
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: /^Level 1 Initial: .*Show this level\.$/,
+      }),
+    );
+    expect(onSelectLevel).toHaveBeenCalledWith(1);
+    expect(await axe(container)).toHaveNoViolations();
   });
 });
