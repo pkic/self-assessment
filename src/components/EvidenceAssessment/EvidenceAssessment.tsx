@@ -40,6 +40,7 @@ import { attachEvidenceFiles, type OpenItem } from "./walkthrough";
 import {
   baselineReport,
   openItemsForLevel,
+  withBaselineState,
   withReportedBaseline,
 } from "./baseline";
 import { loadActiveAssessment, loadEvidenceModel } from "./loadAssessment";
@@ -78,7 +79,10 @@ const tabLevel = (tab: string): number | null =>
 export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
   const cryptographyAvailable = secureCryptographyAvailable();
   const [model, setModel] = useState<EvidenceModelData | null>(null);
-  const [record, setRecord] = useState<EvidenceAssessmentRecord | null>(null);
+  // The record as stored. What the screen, the score, the package and the
+  // PDF use is `record` below, where the reported baseline is applied;
+  // storage is only written with it after an edit.
+  const [stored, setRecord] = useState<EvidenceAssessmentRecord | null>(null);
   const [assessments, setAssessments] = useState<EvidenceAssessmentRecord[]>(
     [],
   );
@@ -105,7 +109,7 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
           profile,
         );
         if (cancelled) return;
-        setRecord(withReportedBaseline(parsed, profile, current));
+        setRecord(current);
         setAssessments(stored);
       } catch (error_) {
         if (!cancelled) setError(errorMessage(error_));
@@ -119,7 +123,8 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
   }, [profile, src]);
 
   useEffect(() => {
-    if (!record) return;
+    if (!stored) return;
+    const record = stored;
     setSaving(true);
     const timeout = window.setTimeout(() => {
       void saveEvidenceAssessment(record).then(async () => {
@@ -133,7 +138,13 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
       });
     }, 400);
     return () => window.clearTimeout(timeout);
-  }, [record]);
+  }, [stored]);
+
+  const record = useMemo(
+    () =>
+      model && stored ? withReportedBaseline(model, profile, stored) : stored,
+    [model, profile, stored],
+  );
 
   // After a tab switch the panel takes focus, so a screen reader announces
   // the new content, as in every assessment the shell hosts.
@@ -175,8 +186,18 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
     window.requestAnimationFrame(() => {
       const panel = panelRef.current;
       if (!panel) return;
+      const subjectLabel = profile.runtime.subjectFields.find(
+        (field) => field.key === item.fieldKey,
+      )?.label;
       const control = onSubject
-        ? panel.querySelector<HTMLElement>("input, select, textarea")
+        ? (Array.from(panel.querySelectorAll("label"))
+            .find(
+              (label) =>
+                subjectLabel !== undefined &&
+                label.textContent?.trim().startsWith(subjectLabel),
+            )
+            ?.querySelector<HTMLElement>("input, select, textarea") ??
+          panel.querySelector<HTMLElement>("input, select, textarea"))
         : openItemControl(panel, item, fieldLabel);
       control?.scrollIntoView?.({ block: "center" });
       (control ?? panel).focus();
@@ -195,9 +216,9 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
         : current,
     );
 
-  // A record from storage or a file: its baseline follows what it reports.
+  // A record from storage or a file is shown, and left stored, as it is.
   const show = (next: EvidenceAssessmentRecord) => {
-    setRecord(model ? withReportedBaseline(model, profile, next) : next);
+    setRecord(next);
     setCurrentTab(SUBJECT_TAB);
   };
 
@@ -394,13 +415,19 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
 
   if (error && (!model || !record)) {
     return (
-      <Banner tone="danger" title="The assessment could not be loaded">
-        {error}
-      </Banner>
+      <ShellFrame>
+        <Banner tone="danger" title="The assessment could not be loaded">
+          {error}
+        </Banner>
+      </ShellFrame>
     );
   }
   if (!model || !record || !score) {
-    return <output className="pkimm-gated-muted">Loading assessment…</output>;
+    return (
+      <ShellFrame>
+        <output className="pkimm-gated-muted">Loading assessment…</output>
+      </ShellFrame>
+    );
   }
 
   const subjectIssues = assessmentSubjectIssues(profile, record.subject);
@@ -411,7 +438,12 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
   );
   const subject = scopeSummary(profile, record.subject);
   const report = baselineReport(model, profile, record);
-  const visualization = buildMaturityGateVisualization(score, model.levels);
+  // One source for every level's state on screen: the score, with the
+  // baseline step following what has been reported.
+  const visualization = withBaselineState(
+    buildMaturityGateVisualization(score, model.levels),
+    report,
+  );
   const claimed = visualization.find(
     (entry) => entry.level === score.achievedLevel,
   );
@@ -446,10 +478,14 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
     fullMode: true,
     capabilities,
   };
+  // The one open-items list: what is open before the next level, headed by
+  // the baseline inputs that are still missing, whatever level is next.
+  const railTarget =
+    score.nextLevel ?? (report && !report.established ? report.level : null);
   const railItems =
-    score.nextLevel === null
+    railTarget === null
       ? []
-      : openItemsForLevel(model, record, profile, score.nextLevel);
+      : openItemsForLevel(model, record, profile, railTarget);
   const findingOptions = questionFindingsExplicit(profile)
     ? (profile.runtime.questions?.findings.filter(
         ({ value }) => value !== "not-assessed",
@@ -584,8 +620,11 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
                   {claimed
                     ? `Level reached: Level ${claimed.level} · ${claimed.name}.`
                     : "No level is established yet."}{" "}
-                  {railItems.length > 0 && score.nextLevel !== null
-                    ? `${railItems.length} open before Level ${score.nextLevel}.`
+                  {report && !report.established
+                    ? `Level ${report.level} is not reported yet. `
+                    : ""}
+                  {railItems.length > 0 && railTarget !== null
+                    ? `${railItems.length} open before Level ${railTarget}.`
                     : ""}
                 </p>
                 {blockedReason ? (
@@ -684,6 +723,7 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
             scoringRule={model.scoring.rule}
             selectedLevel={selectedLevel}
             onSelectLevel={(number) => selectTab(levelTab(number))}
+            visualization={visualization}
             openItems={railItems}
             onOpenItem={goToOpenItem}
           />

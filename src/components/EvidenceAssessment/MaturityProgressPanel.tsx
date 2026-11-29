@@ -17,6 +17,8 @@ interface Props {
   levels: { number: number; name: string }[];
   score: GatedMaturityScore;
   findings: ProgressOption[];
+  /** The levels' states, when the caller adjusts them; else from the score. */
+  visualization?: MaturityGateLevel[];
   /** Everything still open before the next level is established. */
   openItems: OpenItem[];
   onOpenItem: (item: OpenItem) => void;
@@ -80,13 +82,15 @@ export const MaturityProgressPanel: React.FC<Props> = ({
   levels,
   score,
   findings,
+  visualization: given,
   openItems,
   onOpenItem,
   scoringRule,
   selectedLevel,
   onSelectLevel,
 }) => {
-  const visualization = useGateVisualization(score, levels);
+  const fromScore = useGateVisualization(score, levels);
+  const visualization = given ?? fromScore;
   const claimed = visualization.find(
     (level) => level.level === score.achievedLevel,
   );
@@ -95,6 +99,30 @@ export const MaturityProgressPanel: React.FC<Props> = ({
   const findingTotal = findings.reduce(
     (sum, finding) => sum + (score.questionFindingCounts[finding.value] ?? 0),
     0,
+  );
+
+  const openLabel = next
+    ? `Open before Level ${next.level} is established`
+    : "Open items";
+  const openList = (
+    <details className="pkimm-staircase__open">
+      <summary>
+        {openItems.length === 0
+          ? "Nothing is open"
+          : `Open items: ${openItems.length}`}
+      </summary>
+      {openItems.length > 0 ? (
+        <ol aria-label={openLabel}>
+          {openItems.map((item) => (
+            <li key={`${item.criterionId}-${item.kind}-${item.label}`}>
+              <button type="button" onClick={() => onOpenItem(item)}>
+                Level {item.level}, criterion {item.criterionId}: {item.label}
+              </button>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+    </details>
   );
 
   return (
@@ -184,25 +212,7 @@ export const MaturityProgressPanel: React.FC<Props> = ({
             max={100}
             value={next.completionPercentage}
           />
-          <details className="pkimm-staircase__open">
-            <summary>
-              {openItems.length === 0
-                ? `Nothing is open for Level ${next.level}`
-                : `Open items: ${openItems.length}`}
-            </summary>
-            {openItems.length > 0 ? (
-              <ol aria-label={`Open before Level ${next.level} is established`}>
-                {openItems.map((item) => (
-                  <li key={`${item.criterionId}-${item.kind}-${item.label}`}>
-                    <button type="button" onClick={() => onOpenItem(item)}>
-                      Level {item.level}, criterion {item.criterionId}:{" "}
-                      {item.label}
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            ) : null}
-          </details>
+          {openList}
           {selectedLevel !== next.level ? (
             <Button size="sm" onClick={() => onSelectLevel(next.level)}>
               Open Level {next.level}
@@ -210,7 +220,8 @@ export const MaturityProgressPanel: React.FC<Props> = ({
           ) : null}
         </div>
       ) : null}
-      {!next && claimed ? (
+      {!next && openItems.length > 0 ? openList : null}
+      {!next && claimed && openItems.length === 0 ? (
         <p className="pkimm-staircase__complete">Every level is established.</p>
       ) : null}
 

@@ -27,6 +27,9 @@ import type {
 } from "./types";
 import "./GatedAssessment.module.scss";
 
+const baselineStateLabel = (report: BaselineReport): string =>
+  report.established ? "Established" : "Not reported yet";
+
 export type EvidenceOwner = {
   kind: "criterion" | "question";
   id: string;
@@ -100,11 +103,22 @@ const BaselineReportCard: React.FC<{
           >
             {item.established ? "Reported" : "Missing"}
           </span>
+          {item.source === "statement" &&
+          item.missing.some((entry) => entry.label.startsWith("Recorded")) ? (
+            <p className="pkimm-gated-baseline__input">
+              {item.missing
+                .filter((entry) => entry.label.startsWith("Recorded"))
+                .map((entry) => entry.label)
+                .join(", ")}{" "}
+              in this record. That conclusion is kept as it is.
+            </p>
+          ) : null}
           {item.source === "subject" ? (
             <div className="pkimm-gated-baseline__input">
               {item.missing.length > 0 ? (
                 <p>
-                  Still missing on the Subject tab: {item.missing.join(", ")}.
+                  Still missing on the Subject tab:{" "}
+                  {item.missing.map((entry) => entry.label).join(", ")}.
                 </p>
               ) : (
                 <p>Reported on the Subject tab.</p>
@@ -141,8 +155,10 @@ const BaselineReportCard: React.FC<{
             .filter((item) => !item.established)
             .map((item) =>
               item.source === "subject"
-                ? `subject (${item.missing.join(", ")})`
-                : `statement for ${item.criterion.id}`,
+                ? `subject (${item.missing.map((entry) => entry.label).join(", ")})`
+                : `${item.criterion.id} (${item.missing
+                    .map((entry) => entry.label.toLowerCase())
+                    .join(", ")})`,
             )
             .join("; ")}.`}
     </p>
@@ -265,7 +281,9 @@ export const GatedLevelTab: React.FC<Props> = ({
           Level {level.number}
           <span>
             {" · "}
-            {levelStatusLabel(score, level.number)}
+            {baseline
+              ? baselineStateLabel(baseline)
+              : levelStatusLabel(score, level.number)}
             {levelResult && !baseline
               ? ` · ${levelResult.criteriaMet} of ${levelResult.criteriaTotal} criteria met`
               : ""}

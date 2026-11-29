@@ -1,6 +1,6 @@
 import "fake-indexeddb/auto";
 import React from "react";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { axe } from "jest-axe";
 import { parseAssessmentProfile } from "../../assessment-engine/profile";
 import { getBundledAssessmentModelYaml } from "../../defaults/assessmentModels";
@@ -8,7 +8,7 @@ import { getBundledAssessmentProfileYaml } from "../../defaults/assessmentProfil
 import App from "../../App";
 import { newEvidenceAssessment } from "./machine";
 import { parseEvidenceModel } from "./model";
-import { saveEvidenceAssessment } from "./storage";
+import { listEvidenceAssessments, saveEvidenceAssessment } from "./storage";
 import { completeLevels, completePqcmmSubject } from "./testFixtures";
 import type { EvidenceAssessmentRecord } from "./types";
 
@@ -329,5 +329,101 @@ describe("PQCMM in the assessment shell", () => {
       screen.getByLabelText("Import PQCMM assessment JSON"),
     ).toHaveAttribute("type", "file");
     await scan();
+  });
+
+  it("keeps the baseline state consistent when a higher level is reached first", async () => {
+    const record = reported(1);
+    record.criterionProgress["0.1.4"].evidenceStatement = "";
+    await mount(record);
+    // The score reaches Level 1; the baseline is not reported.
+    expect(
+      within(rail()).getByRole("heading", { name: "Level 1 · Initial" }),
+    ).toBeInTheDocument();
+    expect(
+      within(tabs()).queryByRole("button", {
+        name: /^0 Baseline ?, established$/,
+      }),
+    ).toBeNull();
+    expect(
+      within(rail()).getByRole("button", {
+        name: /^Level 0 Baseline: Not reported yet, 1 of 2 criteria met/,
+      }),
+    ).toBeInTheDocument();
+    const items = within(
+      within(rail()).getByRole("list", {
+        name: "Open before Level 2 is established",
+      }),
+    ).getAllByRole("button");
+    expect(items[0]).toHaveTextContent("Level 0, criterion 0.1.4: Statement");
+    fireEvent.click(items[0]);
+    await frame();
+    expect(document.activeElement).toBe(
+      screen.getByLabelText("Statement for 0.1.4"),
+    );
+    expect(panel().querySelector(".pkimm-gated-eyebrow")).toHaveTextContent(
+      "Level 0 · Not reported yet",
+    );
+    expect(
+      within(panel()).getByText(
+        /^Level 0 is not established yet: 0\.1\.4 \(statement\)/,
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("moves from a subject open item to the field it names", async () => {
+    await mount(newEvidenceAssessment(model, profile));
+    openTab(/^0 Baseline/);
+    fireEvent.click(
+      within(rail()).getByRole("button", {
+        name: "Level 0, criterion 0.1.3: Subject: Product version or release",
+      }),
+    );
+    await frame();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Subject" }),
+    ).toBeInTheDocument();
+    expect(document.activeElement).toBe(
+      screen.getByLabelText(/^Product version or release/),
+    );
+  });
+
+  it("keeps a recorded conclusion and does not rewrite a record on open", async () => {
+    const record = reported(0);
+    record.criterionProgress["0.1.4"].status = "not-met";
+    const before = structuredClone(record);
+    await mount(record);
+    openTab(/^0 Baseline/);
+    expect(
+      within(rail()).getByRole("heading", { name: "No level established" }),
+    ).toBeInTheDocument();
+    expect(
+      within(panel()).getByText(/^Recorded as Not met in this record/),
+    ).toBeInTheDocument();
+    // Past the save delay, storage holds what it held.
+    await act(() => new Promise((resolve) => setTimeout(resolve, 700)));
+    expect(
+      (await listEvidenceAssessments()).find((item) => item.id === record.id),
+    ).toEqual(before);
+  });
+
+  it("leaves Level 0 of PQCMM 1.0.1 to the assessor's conclusions", async () => {
+    render(<App dataUrl={null} referencesUrl={null} model="pqcmm" />);
+    await screen.findByRole("navigation", { name: "Assessment sections" });
+    expect(document.querySelector(".pkimm-editing-chip")).toHaveTextContent(
+      /^PQCMM 1\.0\.1/,
+    );
+    fireEvent.click(within(tabs()).getAllByRole("button")[1]);
+    expect(
+      screen.queryByRole("heading", { name: "What establishes Level 0" }),
+    ).toBeNull();
+    const card = criterion("0.1.1");
+    expect(within(card).getAllByRole("radio").length).toBeGreaterThan(1);
+    expect(
+      within(card).getByRole("radio", { name: "Not assessed" }),
+    ).toBeChecked();
+    // Filling the subject asserts nothing about the product.
+    expect(
+      within(rail()).getByRole("heading", { name: "No level established" }),
+    ).toBeInTheDocument();
   });
 });
