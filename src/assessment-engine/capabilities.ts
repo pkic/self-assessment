@@ -1,19 +1,26 @@
-// What the assessment shell offers for a methodology. The shell and its
-// shared components read these switches and never ask which model is loaded.
+// Which tabs the assessment shell offers for a methodology. The tab strip
+// and the Continue button read these switches and never ask which model is
+// loaded.
+//
+// They decide the tab list and nothing else. The tab bodies, the target
+// switch, the guards that leave a tab when the view changes and session
+// resume are not gated by them yet: a component that turns one off must not
+// render that tab's content either (the gated assessment does not), and the
+// weighted assessment has them all on.
 
 export interface ShellCapabilities {
-  /** The Overview tab with the model introduction. */
+  /** The Overview tab. */
   overviewTab: boolean;
-  /** The Scope tab, where items are taken out of scoring. */
+  /** The Scope tab. */
   scopeTab: boolean;
-  /** The Workspace tab (contacts, artifacts, checklist, notes). */
+  /** The Workspace tab. */
   workspaceTab: boolean;
   /** The Action plans tab. */
   actionPlansTab: boolean;
-  /** The Evaluation tab with the comparison to a baseline. */
+  /** The Evaluation tab. */
   evaluationTab: boolean;
-  /** Extensions: the meta tab and the target switch. */
-  extensions: boolean;
+  /** The Extensions meta tab. */
+  extensionsTab: boolean;
 }
 
 /** What a profile gets when it says nothing: everything the shell has. */
@@ -23,7 +30,7 @@ export const DEFAULT_SHELL_CAPABILITIES: ShellCapabilities = {
   workspaceTab: true,
   actionPlansTab: true,
   evaluationTab: true,
-  extensions: true,
+  extensionsTab: true,
 };
 
 // METHODOLOGY DEFAULTS. This is the one place where capabilities are derived
@@ -41,7 +48,7 @@ const STRATEGY_DEFAULTS: Record<string, Partial<ShellCapabilities>> = {
     workspaceTab: false,
     actionPlansTab: false,
     evaluationTab: false,
-    extensions: false,
+    extensionsTab: false,
   },
 };
 

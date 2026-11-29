@@ -57,7 +57,7 @@ export function getMetaTabs(
   capabilities: ShellCapabilities = DEFAULT_SHELL_CAPABILITIES,
 ): ContentTab[] {
   const tabs: ContentTab[] = [];
-  if (capabilities.extensions) {
+  if (capabilities.extensionsTab) {
     tabs.push({ id: "extensions", label: "Extensions" });
   }
   tabs.push({ id: "assessments", label: "Assessments" });
