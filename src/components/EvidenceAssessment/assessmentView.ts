@@ -130,15 +130,3 @@ export const questionFindingsExplicit = (
   profile: AssessmentProfileData,
 ): boolean =>
   profile.runtime.methodology.parameters?.questionFindingMode !== "derived";
-
-/**
- * Criterion statuses that open the linked questions. When the profile does
- * not say, the questions are always shown.
- */
-export const statusOpensQuestions = (
-  profile: AssessmentProfileData,
-  status: string,
-): boolean => {
-  const statuses = profile.runtime.criterion?.questionsForStatuses;
-  return statuses === undefined || statuses.includes(status);
-};

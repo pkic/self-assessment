@@ -5,7 +5,10 @@ import { Button, Card, Menu, Select } from "../ui";
 import { evidenceCriterionPolicy } from "../../assessment-engine/profile";
 import type { AssessmentProfileData } from "../../assessment-engine/types";
 import { newAssessmentId } from "../../assessment-engine/id";
-import { secureCryptographyAvailable } from "../../assessment-engine/evidence";
+import {
+  evidenceMediaTypeAllowed,
+  secureCryptographyAvailable,
+} from "../../assessment-engine/evidence";
 import { assessmentSubjectIssues } from "../../assessment-engine/subject-validation";
 import {
   deleteEvidenceAssessment,
@@ -42,7 +45,15 @@ import {
   CriterionCard,
   LevelNavigation,
   QuestionCard,
+  QuestionReference,
 } from "./AssessmentItemCards";
+import { OpenItemsList, openItemControl } from "./OpenItems";
+import {
+  attachEvidenceFiles,
+  criterionQuestionPlan,
+  openItemsThroughLevel,
+  type OpenItem,
+} from "./walkthrough";
 import { loadActiveAssessment, loadEvidenceModel } from "./loadAssessment";
 import { modelPageUrl } from "./model";
 import {
@@ -54,7 +65,6 @@ import {
   passingStatuses,
   questionFindingsExplicit,
   scopeSummary,
-  statusOpensQuestions,
 } from "./assessmentView";
 import { ScopeForm } from "./ScopeForm";
 import { ExtraQuestions } from "./ExtraQuestions";
@@ -179,6 +189,25 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
     );
   };
 
+  // Shows the level an open item belongs to, then moves to its control.
+  const goToOpenItem = (item: OpenItem) => {
+    setSelectedLevel(item.level);
+    const fieldLabel = model?.levels
+      .flatMap((entry) => entry.assessment.groups)
+      .flatMap((group) => group.questions)
+      .find((question) => question.id === item.questionId)
+      ?.response?.fields.find((field) => field.key === item.fieldKey)?.label;
+    window.requestAnimationFrame(() => {
+      const control = openItemControl(
+        levelPanelRef.current ?? document,
+        item,
+        fieldLabel,
+      );
+      control?.scrollIntoView?.({ block: "center" });
+      control?.focus();
+    });
+  };
+
   const mutate = (
     updater: (current: EvidenceAssessmentRecord) => EvidenceAssessmentRecord,
   ) =>
@@ -235,78 +264,56 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
       };
     });
 
+  const assertRoomFor = (owner: EvidenceOwner, count: number) => {
+    const existingOwnerCount =
+      owner.kind === "question"
+        ? (record?.questionProgress[owner.id]?.evidenceIds.length ?? 0)
+        : (record?.criterionProgress[owner.id]?.evidenceIds.length ?? 0);
+    if (
+      owner.maxFiles !== undefined &&
+      existingOwnerCount + count > owner.maxFiles
+    ) {
+      throw new Error(
+        `This evidence request accepts at most ${owner.maxFiles} file${owner.maxFiles === 1 ? "" : "s"}.`,
+      );
+    }
+  };
+
+  // Attaches a file that is already stored, under the checks an upload of
+  // the same file would pass, and through the same record update.
+  const pickEvidence = (owner: EvidenceOwner, evidenceId: string) => {
+    const file = record?.evidenceFiles.find((item) => item.id === evidenceId);
+    if (!file) return;
+    try {
+      assertRoomFor(owner, 1);
+      const accepted =
+        owner.acceptedMediaTypes ??
+        criterionPolicy?.evidence.acceptedMediaTypes;
+      if (!evidenceMediaTypeAllowed(file.mediaType, accepted)) {
+        throw new Error(
+          `Evidence media type is not accepted: ${file.mediaType}`,
+        );
+      }
+      mutate((current) => attachEvidenceFiles(current, owner, [file]));
+      setError(null);
+    } catch (error_) {
+      setError(errorMessage(error_));
+    }
+  };
+
   const addEvidence = async (owner: EvidenceOwner, files: FileList) => {
     if (!record) return;
     try {
-      const existingOwnerCount =
-        owner.kind === "question"
-          ? (record.questionProgress[owner.id]?.evidenceIds.length ?? 0)
-          : (record.criterionProgress[owner.id]?.evidenceIds.length ?? 0);
-      if (
-        owner.maxFiles !== undefined &&
-        existingOwnerCount + files.length > owner.maxFiles
-      ) {
-        throw new Error(
-          `This evidence request accepts at most ${owner.maxFiles} file${owner.maxFiles === 1 ? "" : "s"}.`,
-        );
-      }
+      assertRoomFor(owner, files.length);
       const added = await evidenceFromFiles(
         Array.from(files),
         record.evidenceFiles,
         profile,
         owner.acceptedMediaTypes,
       );
-      mutate((current) => {
-        // The same file attached in several places is stored once: later
-        // attachments point at the copy already in the assessment.
-        const known = new Map(
-          current.evidenceFiles.map((file) => [file.sha256, file.id]),
-        );
-        const fresh: typeof added = [];
-        const ids: string[] = [];
-        for (const file of added) {
-          const existing = known.get(file.sha256);
-          if (existing) {
-            ids.push(existing);
-          } else {
-            known.set(file.sha256, file.id);
-            fresh.push(file);
-            ids.push(file.id);
-          }
-        }
-        const appendIds = (current_: string[]) => [
-          ...current_,
-          ...ids.filter((id) => !current_.includes(id)),
-        ];
-        if (owner.kind === "criterion") {
-          const progress =
-            current.criterionProgress[owner.id] ?? emptyCriterionProgress();
-          return {
-            ...current,
-            evidenceFiles: [...current.evidenceFiles, ...fresh],
-            criterionProgress: {
-              ...current.criterionProgress,
-              [owner.id]: {
-                ...progress,
-                evidenceIds: appendIds(progress.evidenceIds),
-              },
-            },
-          };
-        }
-        const progress =
-          current.questionProgress[owner.id] ?? emptyQuestionProgress();
-        return {
-          ...current,
-          evidenceFiles: [...current.evidenceFiles, ...fresh],
-          questionProgress: {
-            ...current.questionProgress,
-            [owner.id]: {
-              ...progress,
-              evidenceIds: appendIds(progress.evidenceIds),
-            },
-          },
-        };
-      });
+      // The same file attached in several places is stored once: later
+      // attachments point at the copy already in the assessment.
+      mutate((current) => attachEvidenceFiles(current, owner, added));
       setError(null);
     } catch (error_) {
       setError(errorMessage(error_));
@@ -434,13 +441,8 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
   );
   const levelStatus = levelStatusLabel(score, level.number);
   const evidenceFromLevel = evidenceRequiredFromLevel(profile);
-  const questionsById = new Map(
-    level.assessment.groups.flatMap((group) =>
-      group.questions.map(
-        (question) => [question.id, { question, kind: group.kind }] as const,
-      ),
-    ),
-  );
+  const questionPlan = criterionQuestionPlan(level);
+  const openItems = openItemsThroughLevel(model, record, profile, level.number);
   const linkedQuestionIds = new Set(
     level.criteria.items.flatMap(
       (criterion) => criterion.assessmentQuestionIds ?? [],
@@ -475,6 +477,9 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
       onUpdate={(update) => updateQuestion(question.id, update)}
       onAddEvidence={(owner, files) =>
         addEvidence({ kind: "question", id: question.id, ...owner }, files)
+      }
+      onPickEvidence={(owner, id) =>
+        pickEvidence({ kind: "question", id: question.id, ...owner }, id)
       }
       onRemoveEvidence={(id) =>
         removeEvidence({ kind: "question", id: question.id }, id)
@@ -716,6 +721,12 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
               </div>
             </div>
 
+            <OpenItemsList
+              level={level.number}
+              items={openItems}
+              onOpen={goToOpenItem}
+            />
+
             <div className="evidence-assessment-model-copy">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>
                 {level.criteria.introduction}
@@ -726,17 +737,16 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
                 const criterionProgress =
                   record.criterionProgress[criterion.id] ??
                   emptyCriterionProgress();
-                const linked = (criterion.assessmentQuestionIds ?? [])
-                  .map((id) => questionsById.get(id))
-                  .filter((entry) => entry !== undefined);
+                // The walkthrough always shows the linked questions; the
+                // profile's questionsForStatuses no longer hides them.
+                const linked = questionPlan[criterion.id];
                 return (
                   <CriterionCard
                     key={criterion.id}
                     criterion={criterion}
                     progress={criterionProgress}
-                    supportOpen={statusOpensQuestions(
-                      profile,
-                      criterionProgress.status,
+                    openItems={openItems.filter(
+                      (item) => item.criterionId === criterion.id,
                     )}
                     result={levelResult?.criteria?.find(
                       (entry) => entry.id === criterion.id,
@@ -752,6 +762,9 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
                         files,
                       )
                     }
+                    onPickEvidence={(id) =>
+                      pickEvidence({ kind: "criterion", id: criterion.id }, id)
+                    }
                     onRemoveEvidence={(id) =>
                       removeEvidence(
                         { kind: "criterion", id: criterion.id },
@@ -760,8 +773,25 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
                     }
                   >
                     {linked.length > 0
-                      ? linked.map(({ question, kind }) =>
-                          renderQuestion(question, kind, "step"),
+                      ? linked.map(({ question, kind, shownUnder }) =>
+                          shownUnder === criterion.id ? (
+                            renderQuestion(question, kind, "step")
+                          ) : (
+                            <QuestionReference
+                              key={question.id}
+                              questionId={question.id}
+                              criterionId={shownUnder}
+                              onOpen={() =>
+                                goToOpenItem({
+                                  level: level.number,
+                                  criterionId: shownUnder,
+                                  kind: "answer",
+                                  questionId: question.id,
+                                  label: question.id,
+                                })
+                              }
+                            />
+                          ),
                         )
                       : undefined}
                   </CriterionCard>

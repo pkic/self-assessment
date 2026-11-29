@@ -160,7 +160,7 @@ describe("EvidenceAssessment", () => {
     expect(screen.queryByText(/Date \(YYYY-MM-DD\)/)).not.toBeInTheDocument();
   });
 
-  it("shows each criterion's questions inside it and the rest after", async () => {
+  it("shows each criterion's questions before its conclusion and the rest after", async () => {
     render(
       <EvidenceAssessment
         src={null}
@@ -178,17 +178,17 @@ describe("EvidenceAssessment", () => {
     const first = within(screen.getByRole("main")).getByRole("article", {
       name: /^Criterion 1\.1\.1:/,
     });
-    // Nothing but the statement and the decision until a conclusion is set.
-    expect(within(first).queryByText(/Which quantum-safe/)).toBeNull();
-    expect(within(first).queryByLabelText(/Notes and gaps/)).toBeNull();
-
-    fireEvent.click(within(first).getByRole("radio", { name: "Met" }));
+    // The questions are there before any conclusion, and the conclusion
+    // comes after them.
+    const question = within(first).getByText(/Which quantum-safe/);
+    const met = within(first).getByRole("radio", { name: "Met" });
+    expect(met).not.toBeChecked();
     expect(
-      within(first).getByText(
-        "This counts as Met once it has 3 more answers and evidence.",
-      ),
-    ).toBeInTheDocument();
-    expect(within(first).getByText(/Which quantum-safe/)).toBeInTheDocument();
+      question.compareDocumentPosition(met) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(within(first).getByLabelText(/Notes and gaps/)).toBeInTheDocument();
+
+    fireEvent.click(met);
     expect(
       within(first).getByText("Met, not yet supported"),
     ).toBeInTheDocument();
@@ -196,11 +196,9 @@ describe("EvidenceAssessment", () => {
     // Self-assessment derives findings from complete answers.
     expect(within(first).queryByText("Assessment finding")).toBeNull();
 
+    // No conclusion hides the questions.
     fireEvent.click(within(first).getByRole("radio", { name: "Not met" }));
-    expect(within(first).queryByText(/Which quantum-safe/)).toBeNull();
-    expect(
-      within(first).getByLabelText("What is missing?"),
-    ).toBeInTheDocument();
+    expect(within(first).getByText(/Which quantum-safe/)).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: "More detail for the report" }),
     ).toBeInTheDocument();
