@@ -41,6 +41,7 @@ export const ShellHeader: React.FC<
 export const PrivacyChip: React.FC = () => (
   <span
     className="pkimm-privacy-chip"
+    role="img"
     title="Stored in this browser only. All assessment data stays in this browser. Nothing is sent anywhere."
     aria-label="Stored in this browser only. All assessment data stays in this browser. Nothing is sent anywhere."
   >

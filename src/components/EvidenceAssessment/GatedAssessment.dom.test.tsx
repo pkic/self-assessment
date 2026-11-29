@@ -52,13 +52,11 @@ const criterion = (id: string) =>
   within(panel()).getByRole("article", {
     name: new RegExp(`^Criterion ${id.replace(/\./g, "\\.")}:`),
   });
-// The header's privacy chip (shared with the weighted assessment, whose
-// markup is pinned) carries an aria-label on a plain span, so the scan
-// covers the tab strip, the panel and the rail.
+// Scans the whole widget: header, tab strip, panel and rail.
 const scan = async () => {
-  for (const part of [tabs(), panel(), rail()]) {
-    expect(await axe(part)).toHaveNoViolations();
-  }
+  expect(
+    await axe(document.querySelector(".pkimm-assessment-container")!),
+  ).toHaveNoViolations();
 };
 const frame = () =>
   new Promise((resolve) => window.requestAnimationFrame(resolve));

@@ -8,7 +8,7 @@ shell:
           tablist "Assessment view mode" .pkimm-view-mode-switch
             tab "Self" .active.pkimm-view-mode-switch__option pressed=true
             tab "Full" .pkimm-view-mode-switch__option pressed=false
-          span "Stored in this browser only. All assessm…" .pkimm-privacy-chip
+          img "Stored in this browser only. All assessm…" .pkimm-privacy-chip
             span "🔒"
           status .pkimm-save-status live=polite
           button "Help" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--md
@@ -540,7 +540,7 @@ shell:
           tablist "Assessment view mode" .pkimm-view-mode-switch
             tab "Self" .pkimm-view-mode-switch__option pressed=false
             tab "Full" .active.pkimm-view-mode-switch__option pressed=true
-          span "Stored in this browser only. All assessm…" .pkimm-privacy-chip
+          img "Stored in this browser only. All assessm…" .pkimm-privacy-chip
             span "🔒"
           status .pkimm-save-status live=polite
           button "Help" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--md
