@@ -1,0 +1,1095 @@
+# file: full-assessment-2026.yaml
+stateSchemaVersion: 2
+dataVersion: 2.0.0
+name: Full assessment 2026
+id: fixture-full
+progress:
+  G.strategy-and-vision:
+    level: 1
+    result: 1 - Level 1
+    description: ''
+    applicability: true
+    notes: Notes for Strategy and vision.
+  G.policies-and-documentation:
+    level: 2
+    result: 2 - Level 2
+    description: ''
+    applicability: true
+    notes: Notes for Policies and documentation.
+  G.compliance:
+    level: 3
+    result: 3 - Level 3
+    description: ''
+    applicability: true
+    notes: Notes for Compliance.
+  G.processes-and-procedures:
+    level: 4
+    result: 4 - Level 4
+    description: ''
+    applicability: true
+    notes: Notes for Processes and procedures.
+  G.cryptography:
+    level: 5
+    result: 5 - Level 5
+    description: ''
+    applicability: true
+    notes: Notes for Cryptography.
+  M.key-management:
+    level: 1
+    result: 1 - Level 1
+    description: ''
+    applicability: true
+    notes: Notes for Key management.
+  M.certificate-management:
+    level: 2
+    result: 2 - Level 2
+    description: ''
+    applicability: true
+    notes: Notes for Certificate management.
+  M.infrastructure-management:
+    level: 3
+    result: 3 - Level 3
+    description: ''
+    applicability: true
+    notes: Notes for Infrastructure management.
+  M.change-management-and-agility:
+    level: 4
+    result: 4 - Level 4
+    description: ''
+    applicability: true
+    notes: Notes for Change management and agility.
+  O.resilience:
+    level: 5
+    result: 5 - Level 5
+    description: ''
+    applicability: true
+    notes: Notes for Resilience.
+  O.automation:
+    level: 1
+    result: 1 - Level 1
+    description: ''
+    applicability: true
+    notes: Notes for Automation.
+  O.interoperability:
+    level: 2
+    result: 2 - Level 2
+    description: ''
+    applicability: true
+    notes: Notes for Interoperability.
+  O.monitoring-and-auditing:
+    level: 3
+    result: 3 - Level 3
+    description: ''
+    applicability: true
+    notes: Notes for Monitoring and auditing.
+  R.sourcing:
+    level: 4
+    result: 4 - Level 4
+    description: ''
+    applicability: true
+    notes: Notes for Sourcing.
+  R.knowledge-and-training:
+    level: 5
+    result: 5 - Level 5
+    description: ''
+    applicability: true
+    notes: Notes for Knowledge and training.
+  R.awareness:
+    level: 1
+    result: 1 - Level 1
+    description: ''
+    applicability: true
+    notes: Notes for Awareness.
+enabledExtensions: []
+assessmentName: Full assessment 2026
+assessorName: J. Reviewer
+useCaseDescription: Annual PKI maturity review.
+sourceStructure:
+  byKey:
+    G.strategy-and-vision:
+      moduleId: G
+      categoryName: Strategy and vision
+    G.strategy-and-vision.sponsor-support:
+      moduleId: G
+      categoryName: Strategy and vision
+      requirementName: Organizational sponsor and support
+    G.strategy-and-vision.responsible-leadership:
+      moduleId: G
+      categoryName: Strategy and vision
+      requirementName: Formal assignment of responsible leadership
+    G.strategy-and-vision.scope-and-drivers:
+      moduleId: G
+      categoryName: Strategy and vision
+      requirementName: Scope and business drivers for PKI
+    G.strategy-and-vision.architecture:
+      moduleId: G
+      categoryName: Strategy and vision
+      requirementName: Architecture and design of the PKI
+    G.policies-and-documentation:
+      moduleId: G
+      categoryName: Policies and documentation
+    G.policies-and-documentation.policy-scope:
+      moduleId: G
+      categoryName: Policies and documentation
+      requirementName: The scope of policies is defined and documented
+    G.policies-and-documentation.certificate-policy:
+      moduleId: G
+      categoryName: Policies and documentation
+      requirementName: Certificate policy is documented and published
+    G.policies-and-documentation.practice-statement:
+      moduleId: G
+      categoryName: Policies and documentation
+      requirementName: Certification practice statement is documented and published
+    G.policies-and-documentation.disclosure-statement:
+      moduleId: G
+      categoryName: Policies and documentation
+      requirementName: Disclosure statement is documented and published
+    G.policies-and-documentation.policy-review:
+      moduleId: G
+      categoryName: Policies and documentation
+      requirementName: Policies are periodically reviewed and updated
+    G.policies-and-documentation.validation-requirements:
+      moduleId: G
+      categoryName: Policies and documentation
+      requirementName: >-
+        Certificate validation requirements are documented, implemented, and
+        verified
+    G.compliance:
+      moduleId: G
+      categoryName: Compliance
+    G.compliance.compliance-policies:
+      moduleId: G
+      categoryName: Compliance
+      requirementName: Compliance policies are defined, implemented, and communicated
+    G.compliance.compliance-monitoring:
+      moduleId: G
+      categoryName: Compliance
+      requirementName: A program to monitor compliance with the policies is established
+    G.compliance.compliance-responsibilities:
+      moduleId: G
+      categoryName: Compliance
+      requirementName: Responsibilities for the compliance are formally defined and assigned
+    G.compliance.regulatory-inventory:
+      moduleId: G
+      categoryName: Compliance
+      requirementName: >-
+        List of relevant laws, regulations, and standards, exist and is
+        maintained
+    G.processes-and-procedures:
+      moduleId: G
+      categoryName: Processes and procedures
+    G.processes-and-procedures.process-scope:
+      moduleId: G
+      categoryName: Processes and procedures
+      requirementName: Scope of processes and procedure is aligned with policies
+    G.processes-and-procedures.process-documentation:
+      moduleId: G
+      categoryName: Processes and procedures
+      requirementName: Processes and procedures are formally documented and followed
+    G.processes-and-procedures.bau-execution:
+      moduleId: G
+      categoryName: Processes and procedures
+      requirementName: Recurring activities are executed on time
+    G.processes-and-procedures.process-evidence:
+      moduleId: G
+      categoryName: Processes and procedures
+      requirementName: Evidence from procedures is collected and maintained
+    G.processes-and-procedures.process-improvement:
+      moduleId: G
+      categoryName: Processes and procedures
+      requirementName: Processes and procedures are reviewed and updated
+    G.cryptography:
+      moduleId: G
+      categoryName: Cryptography
+    G.cryptography.crypto-terminology:
+      moduleId: G
+      categoryName: Cryptography
+      requirementName: Cryptographic terminology and scope are defined and documented
+    G.cryptography.crypto-algorithms:
+      moduleId: G
+      categoryName: Cryptography
+      requirementName: Cryptographic algorithms and parameters are documented and approved
+    G.cryptography.crypto-protocols:
+      moduleId: G
+      categoryName: Cryptography
+      requirementName: Cryptographic protocols and versions are documented and approved
+    G.cryptography.crypto-visibility:
+      moduleId: G
+      categoryName: Cryptography
+      requirementName: Visibility into cryptographic usage is established and maintained
+    G.cryptography.crypto-lifecycle:
+      moduleId: G
+      categoryName: Cryptography
+      requirementName: Cryptographic lifecycle and deprecation rules are defined
+    G.cryptography.crypto-agility:
+      moduleId: G
+      categoryName: Cryptography
+      requirementName: Cryptographic agility is defined and governed
+    M.key-management:
+      moduleId: M
+      categoryName: Key management
+    M.key-management.key-mgmt-roles:
+      moduleId: M
+      categoryName: Key management
+      requirementName: >-
+        Key management roles and responsibilities are documented and formally
+        assigned
+    M.key-management.key-inventory:
+      moduleId: M
+      categoryName: Key management
+      requirementName: Inventory of cryptographic keys is documented and maintained
+    M.key-management.device-inventory:
+      moduleId: M
+      categoryName: Key management
+      requirementName: Inventory of cryptographic devices is documented and maintained
+    M.key-management.key-lifecycle:
+      moduleId: M
+      categoryName: Key management
+      requirementName: >-
+        Each cryptographic key is defined and has documented lifecycle
+        procedures
+    M.key-management.key-mgmt-review:
+      moduleId: M
+      categoryName: Key management
+      requirementName: Key management is periodically reviewed and updated
+    M.certificate-management:
+      moduleId: M
+      categoryName: Certificate management
+    M.certificate-management.cert-profiles:
+      moduleId: M
+      categoryName: Certificate management
+      requirementName: Certificate profiles are documented
+    M.certificate-management.cert-lifecycle:
+      moduleId: M
+      categoryName: Certificate management
+      requirementName: Certificate lifecycle management is documented
+    M.certificate-management.cert-inventory:
+      moduleId: M
+      categoryName: Certificate management
+      requirementName: Inventory of certificates is documented
+    M.certificate-management.cert-discovery:
+      moduleId: M
+      categoryName: Certificate management
+      requirementName: Certificate discovery process is documented
+    M.certificate-management.cert-mgmt-review:
+      moduleId: M
+      categoryName: Certificate management
+      requirementName: Certificate management is periodically reviewed and updated
+    M.certificate-management.pki-governance:
+      moduleId: M
+      categoryName: Certificate management
+      requirementName: Organizational PKI governance
+    M.infrastructure-management:
+      moduleId: M
+      categoryName: Infrastructure management
+    M.infrastructure-management.infra-documentation:
+      moduleId: M
+      categoryName: Infrastructure management
+      requirementName: Network and deployment infrastructure is documented
+    M.infrastructure-management.network-segmentation:
+      moduleId: M
+      categoryName: Infrastructure management
+      requirementName: Separation and segmentation principles are applied
+    M.infrastructure-management.vulnerability-management:
+      moduleId: M
+      categoryName: Infrastructure management
+      requirementName: Network vulnerability management is implemented and maintained
+    M.infrastructure-management.recovery-objectives:
+      moduleId: M
+      categoryName: Infrastructure management
+      requirementName: Infrastructure recovery objectives controls
+    M.infrastructure-management.infra-review:
+      moduleId: M
+      categoryName: Infrastructure management
+      requirementName: Infrastructure activities are periodically reviewed
+    M.change-management-and-agility:
+      moduleId: M
+      categoryName: Change management and agility
+    M.change-management-and-agility.change-policy:
+      moduleId: M
+      categoryName: Change management and agility
+      requirementName: The policy for change management and agility is documented
+    M.change-management-and-agility.change-request:
+      moduleId: M
+      categoryName: Change management and agility
+      requirementName: Request for change structure is documented and followed
+    M.change-management-and-agility.change-process:
+      moduleId: M
+      categoryName: Change management and agility
+      requirementName: The change management process is documented and implemented
+    M.change-management-and-agility.agility-requirements:
+      moduleId: M
+      categoryName: Change management and agility
+      requirementName: Requirements for agility are identified
+    M.change-management-and-agility.change-mgmt-review:
+      moduleId: M
+      categoryName: Change management and agility
+      requirementName: Change management and agility is periodically reviewed
+    O.resilience:
+      moduleId: O
+      categoryName: Resilience
+    O.resilience.risk-assessment:
+      moduleId: O
+      categoryName: Resilience
+      requirementName: Risk assessment and business impact analysis
+    O.resilience.incident-planning:
+      moduleId: O
+      categoryName: Resilience
+      requirementName: Cyber-security management and incident planning
+    O.resilience.business-continuity:
+      moduleId: O
+      categoryName: Resilience
+      requirementName: Business continuity planning and disaster recovery
+    O.resilience.future-proofing:
+      moduleId: O
+      categoryName: Resilience
+      requirementName: Technology future proofing
+    O.resilience.competence-sharing:
+      moduleId: O
+      categoryName: Resilience
+      requirementName: Competence and information sharing
+    O.resilience.continual-improvement:
+      moduleId: O
+      categoryName: Resilience
+      requirementName: Continual review and improvement
+    O.automation:
+      moduleId: O
+      categoryName: Automation
+    O.automation.automation-description:
+      moduleId: O
+      categoryName: Automation
+      requirementName: Process automation description
+    O.automation.automation-monitoring:
+      moduleId: O
+      categoryName: Automation
+      requirementName: Monitoring and auditing of automated process
+    O.automation.exception-handling:
+      moduleId: O
+      categoryName: Automation
+      requirementName: Incidents and exceptions handling
+    O.interoperability:
+      moduleId: O
+      categoryName: Interoperability
+    O.interoperability.interop-strategy:
+      moduleId: O
+      categoryName: Interoperability
+      requirementName: Maintain PKI interoperability strategy
+    O.interoperability.integration-guidance:
+      moduleId: O
+      categoryName: Interoperability
+      requirementName: Documented integration guidance
+    O.interoperability.open-standards:
+      moduleId: O
+      categoryName: Interoperability
+      requirementName: Adoption and application of open standards
+    O.monitoring-and-auditing:
+      moduleId: O
+      categoryName: Monitoring and auditing
+    O.monitoring-and-auditing.logging-requirements:
+      moduleId: O
+      categoryName: Monitoring and auditing
+      requirementName: Monitoring events and logging requirements are defined and documented
+    O.monitoring-and-auditing.log-collection:
+      moduleId: O
+      categoryName: Monitoring and auditing
+      requirementName: Event logs from systems are collected
+    O.monitoring-and-auditing.audit-trail:
+      moduleId: O
+      categoryName: Monitoring and auditing
+      requirementName: Audit trail can be reconstructed from audit logs
+    O.monitoring-and-auditing.event-monitoring:
+      moduleId: O
+      categoryName: Monitoring and auditing
+      requirementName: Monitoring of operational and security events is implemented
+    O.monitoring-and-auditing.critical-event-alerting:
+      moduleId: O
+      categoryName: Monitoring and auditing
+      requirementName: >-
+        Critical events are immediately alerted and resolved according to
+        incident response plans
+    O.monitoring-and-auditing.log-review:
+      moduleId: O
+      categoryName: Monitoring and auditing
+      requirementName: Review of events and logs is periodically performed
+    R.sourcing:
+      moduleId: R
+      categoryName: Sourcing
+    R.sourcing.resource-identification:
+      moduleId: R
+      categoryName: Sourcing
+      requirementName: Resources are identified and documented
+    R.sourcing.resource-definition:
+      moduleId: R
+      categoryName: Sourcing
+      requirementName: Resources are clearly defined
+    R.sourcing.resource-availability:
+      moduleId: R
+      categoryName: Sourcing
+      requirementName: Availability of resources
+    R.sourcing.resource-review:
+      moduleId: R
+      categoryName: Sourcing
+      requirementName: Resources are periodically reviewed
+    R.knowledge-and-training:
+      moduleId: R
+      categoryName: Knowledge and training
+    R.knowledge-and-training.training-plan:
+      moduleId: R
+      categoryName: Knowledge and training
+      requirementName: Establish training plan
+    R.knowledge-and-training.personnel-training:
+      moduleId: R
+      categoryName: Knowledge and training
+      requirementName: Responsible personnel receive training
+    R.knowledge-and-training.security-awareness-training:
+      moduleId: R
+      categoryName: Knowledge and training
+      requirementName: Perform security awareness training
+    R.knowledge-and-training.education-plan:
+      moduleId: R
+      categoryName: Knowledge and training
+      requirementName: Establish education plan
+    R.knowledge-and-training.knowledge-review:
+      moduleId: R
+      categoryName: Knowledge and training
+      requirementName: Periodically review knowledge
+    R.awareness:
+      moduleId: R
+      categoryName: Awareness
+    R.awareness.awareness-plan:
+      moduleId: R
+      categoryName: Awareness
+      requirementName: Establish and maintain awareness plan
+    R.awareness.pki-disclosure:
+      moduleId: R
+      categoryName: Awareness
+      requirementName: Disclose PKI information
+    R.awareness.single-point-of-contact:
+      moduleId: R
+      categoryName: Awareness
+      requirementName: Establish single point of contact
+    R.awareness.timely-communication:
+      moduleId: R
+      categoryName: Awareness
+      requirementName: Timely communication of important information
+meta:
+  createdAt: '2026-02-01T08:00:00.000Z'
+  updatedAt: '2026-03-02T09:30:00.000Z'
+exportedAt: '2026-03-02T09:30:00.000Z'
+requirementProgress:
+  G.strategy-and-vision.sponsor-support:
+    level: 1
+    applicability: true
+    notes: Rationale for sponsor-support.
+    evidence: Evidence for sponsor-support.
+    completed: false
+    flagged: true
+    pocId: poc-fixture-1
+    artifactIds:
+      - art-1
+  G.strategy-and-vision.responsible-leadership:
+    level: 2
+    applicability: true
+    notes: Rationale for responsible-leadership.
+    evidence: Evidence for responsible-leadership.
+    completed: true
+    flagged: false
+    interviewDate: '2026-02-10'
+    artifactIds:
+      - art-2
+  G.strategy-and-vision.scope-and-drivers:
+    level: 3
+    applicability: true
+    notes: Rationale for scope-and-drivers.
+    evidence: Evidence for scope-and-drivers.
+    completed: true
+    flagged: false
+  G.strategy-and-vision.architecture:
+    level: 4
+    applicability: true
+    notes: Rationale for architecture.
+    evidence: Evidence for architecture.
+    completed: false
+    flagged: false
+  G.policies-and-documentation.policy-scope:
+    level: 5
+    applicability: true
+    notes: Rationale for policy-scope.
+    evidence: Evidence for policy-scope.
+    completed: true
+    flagged: false
+  G.policies-and-documentation.certificate-policy:
+    level: 1
+    applicability: true
+    notes: Rationale for certificate-policy.
+    evidence: Evidence for certificate-policy.
+    completed: true
+    flagged: false
+  G.policies-and-documentation.practice-statement:
+    level: 2
+    applicability: true
+    notes: Rationale for practice-statement.
+    evidence: Evidence for practice-statement.
+    completed: false
+    flagged: false
+  G.policies-and-documentation.disclosure-statement:
+    level: 3
+    applicability: true
+    notes: Rationale for disclosure-statement.
+    evidence: Evidence for disclosure-statement.
+    completed: true
+    flagged: true
+  G.policies-and-documentation.policy-review:
+    level: 4
+    applicability: true
+    notes: Rationale for policy-review.
+    evidence: Evidence for policy-review.
+    completed: true
+    flagged: false
+  G.policies-and-documentation.validation-requirements:
+    level: 5
+    applicability: true
+    notes: Rationale for validation-requirements.
+    evidence: Evidence for validation-requirements.
+    completed: false
+    flagged: false
+  G.compliance.compliance-policies:
+    level: 1
+    applicability: true
+    notes: Rationale for compliance-policies.
+    evidence: Evidence for compliance-policies.
+    completed: true
+    flagged: false
+  G.compliance.compliance-monitoring:
+    level: 2
+    applicability: true
+    notes: Rationale for compliance-monitoring.
+    evidence: Evidence for compliance-monitoring.
+    completed: true
+    flagged: false
+  G.compliance.compliance-responsibilities:
+    level: 3
+    applicability: true
+    notes: Rationale for compliance-responsibilities.
+    evidence: Evidence for compliance-responsibilities.
+    completed: false
+    flagged: false
+  G.compliance.regulatory-inventory:
+    level: 4
+    applicability: true
+    notes: Rationale for regulatory-inventory.
+    evidence: Evidence for regulatory-inventory.
+    completed: true
+    flagged: false
+  G.processes-and-procedures.process-scope:
+    level: 5
+    applicability: true
+    notes: Rationale for process-scope.
+    evidence: Evidence for process-scope.
+    completed: true
+    flagged: true
+  G.processes-and-procedures.process-documentation:
+    level: 1
+    applicability: true
+    notes: Rationale for process-documentation.
+    evidence: Evidence for process-documentation.
+    completed: false
+    flagged: false
+  G.processes-and-procedures.bau-execution:
+    level: 2
+    applicability: true
+    notes: Rationale for bau-execution.
+    evidence: Evidence for bau-execution.
+    completed: true
+    flagged: false
+  G.processes-and-procedures.process-evidence:
+    level: 3
+    applicability: true
+    notes: Rationale for process-evidence.
+    evidence: Evidence for process-evidence.
+    completed: true
+    flagged: false
+  G.processes-and-procedures.process-improvement:
+    level: 4
+    applicability: true
+    notes: Rationale for process-improvement.
+    evidence: Evidence for process-improvement.
+    completed: false
+    flagged: false
+  G.cryptography.crypto-terminology:
+    level: 5
+    applicability: true
+    notes: Rationale for crypto-terminology.
+    evidence: Evidence for crypto-terminology.
+    completed: true
+    flagged: false
+  G.cryptography.crypto-algorithms:
+    level: 1
+    applicability: true
+    notes: Rationale for crypto-algorithms.
+    evidence: Evidence for crypto-algorithms.
+    completed: true
+    flagged: false
+  G.cryptography.crypto-protocols:
+    level: 2
+    applicability: true
+    notes: Rationale for crypto-protocols.
+    evidence: Evidence for crypto-protocols.
+    completed: false
+    flagged: true
+  G.cryptography.crypto-visibility:
+    level: 3
+    applicability: true
+    notes: Rationale for crypto-visibility.
+    evidence: Evidence for crypto-visibility.
+    completed: true
+    flagged: false
+  G.cryptography.crypto-lifecycle:
+    level: 4
+    applicability: true
+    notes: Rationale for crypto-lifecycle.
+    evidence: Evidence for crypto-lifecycle.
+    completed: true
+    flagged: false
+  G.cryptography.crypto-agility:
+    level: 5
+    applicability: true
+    notes: Rationale for crypto-agility.
+    evidence: Evidence for crypto-agility.
+    completed: false
+    flagged: false
+  M.key-management.key-mgmt-roles:
+    level: 1
+    applicability: true
+    notes: Rationale for key-mgmt-roles.
+    evidence: Evidence for key-mgmt-roles.
+    completed: true
+    flagged: false
+  M.key-management.key-inventory:
+    level: 2
+    applicability: true
+    notes: Rationale for key-inventory.
+    evidence: Evidence for key-inventory.
+    completed: true
+    flagged: false
+  M.key-management.device-inventory:
+    level: 3
+    applicability: true
+    notes: Rationale for device-inventory.
+    evidence: Evidence for device-inventory.
+    completed: false
+    flagged: false
+  M.key-management.key-lifecycle:
+    level: 4
+    applicability: true
+    notes: Rationale for key-lifecycle.
+    evidence: Evidence for key-lifecycle.
+    completed: true
+    flagged: true
+  M.key-management.key-mgmt-review:
+    level: 5
+    applicability: true
+    notes: Rationale for key-mgmt-review.
+    evidence: Evidence for key-mgmt-review.
+    completed: true
+    flagged: false
+  M.certificate-management.cert-profiles:
+    level: 1
+    applicability: true
+    notes: Rationale for cert-profiles.
+    evidence: Evidence for cert-profiles.
+    completed: false
+    flagged: false
+  M.certificate-management.cert-lifecycle:
+    level: 2
+    applicability: true
+    notes: Rationale for cert-lifecycle.
+    evidence: Evidence for cert-lifecycle.
+    completed: true
+    flagged: false
+  M.certificate-management.cert-inventory:
+    level: 3
+    applicability: true
+    notes: Rationale for cert-inventory.
+    evidence: Evidence for cert-inventory.
+    completed: true
+    flagged: false
+  M.certificate-management.cert-discovery:
+    level: 4
+    applicability: true
+    notes: Rationale for cert-discovery.
+    evidence: Evidence for cert-discovery.
+    completed: false
+    flagged: false
+  M.certificate-management.cert-mgmt-review:
+    level: 5
+    applicability: true
+    notes: Rationale for cert-mgmt-review.
+    evidence: Evidence for cert-mgmt-review.
+    completed: true
+    flagged: false
+  M.certificate-management.pki-governance:
+    level: 1
+    applicability: true
+    notes: Rationale for pki-governance.
+    evidence: Evidence for pki-governance.
+    completed: true
+    flagged: true
+  M.infrastructure-management.infra-documentation:
+    level: 2
+    applicability: true
+    notes: Rationale for infra-documentation.
+    evidence: Evidence for infra-documentation.
+    completed: false
+    flagged: false
+  M.infrastructure-management.network-segmentation:
+    level: 3
+    applicability: true
+    notes: Rationale for network-segmentation.
+    evidence: Evidence for network-segmentation.
+    completed: true
+    flagged: false
+  M.infrastructure-management.vulnerability-management:
+    level: 4
+    applicability: true
+    notes: Rationale for vulnerability-management.
+    evidence: Evidence for vulnerability-management.
+    completed: true
+    flagged: false
+  M.infrastructure-management.recovery-objectives:
+    level: 5
+    applicability: true
+    notes: Rationale for recovery-objectives.
+    evidence: Evidence for recovery-objectives.
+    completed: false
+    flagged: false
+  M.infrastructure-management.infra-review:
+    level: 1
+    applicability: true
+    notes: Rationale for infra-review.
+    evidence: Evidence for infra-review.
+    completed: true
+    flagged: false
+  M.change-management-and-agility.change-policy:
+    level: 2
+    applicability: true
+    notes: Rationale for change-policy.
+    evidence: Evidence for change-policy.
+    completed: true
+    flagged: false
+  M.change-management-and-agility.change-request:
+    level: 3
+    applicability: true
+    notes: Rationale for change-request.
+    evidence: Evidence for change-request.
+    completed: false
+    flagged: true
+  M.change-management-and-agility.change-process:
+    level: 4
+    applicability: true
+    notes: Rationale for change-process.
+    evidence: Evidence for change-process.
+    completed: true
+    flagged: false
+  M.change-management-and-agility.agility-requirements:
+    level: 5
+    applicability: true
+    notes: Rationale for agility-requirements.
+    evidence: Evidence for agility-requirements.
+    completed: true
+    flagged: false
+  M.change-management-and-agility.change-mgmt-review:
+    level: 1
+    applicability: true
+    notes: Rationale for change-mgmt-review.
+    evidence: Evidence for change-mgmt-review.
+    completed: false
+    flagged: false
+  O.resilience.risk-assessment:
+    level: 2
+    applicability: true
+    notes: Rationale for risk-assessment.
+    evidence: Evidence for risk-assessment.
+    completed: true
+    flagged: false
+  O.resilience.incident-planning:
+    level: 3
+    applicability: true
+    notes: Rationale for incident-planning.
+    evidence: Evidence for incident-planning.
+    completed: true
+    flagged: false
+  O.resilience.business-continuity:
+    level: 4
+    applicability: true
+    notes: Rationale for business-continuity.
+    evidence: Evidence for business-continuity.
+    completed: false
+    flagged: false
+  O.resilience.future-proofing:
+    level: 5
+    applicability: true
+    notes: Rationale for future-proofing.
+    evidence: Evidence for future-proofing.
+    completed: true
+    flagged: true
+  O.resilience.competence-sharing:
+    level: 1
+    applicability: true
+    notes: Rationale for competence-sharing.
+    evidence: Evidence for competence-sharing.
+    completed: true
+    flagged: false
+  O.resilience.continual-improvement:
+    level: 2
+    applicability: true
+    notes: Rationale for continual-improvement.
+    evidence: Evidence for continual-improvement.
+    completed: false
+    flagged: false
+  O.automation.automation-description:
+    level: 3
+    applicability: true
+    notes: Rationale for automation-description.
+    evidence: Evidence for automation-description.
+    completed: true
+    flagged: false
+  O.automation.automation-monitoring:
+    level: 4
+    applicability: true
+    notes: Rationale for automation-monitoring.
+    evidence: Evidence for automation-monitoring.
+    completed: true
+    flagged: false
+  O.automation.exception-handling:
+    level: 5
+    applicability: true
+    notes: Rationale for exception-handling.
+    evidence: Evidence for exception-handling.
+    completed: false
+    flagged: false
+  O.interoperability.interop-strategy:
+    level: 1
+    applicability: true
+    notes: Rationale for interop-strategy.
+    evidence: Evidence for interop-strategy.
+    completed: true
+    flagged: false
+  O.interoperability.integration-guidance:
+    level: 2
+    applicability: true
+    notes: Rationale for integration-guidance.
+    evidence: Evidence for integration-guidance.
+    completed: true
+    flagged: true
+  O.interoperability.open-standards:
+    level: 3
+    applicability: true
+    notes: Rationale for open-standards.
+    evidence: Evidence for open-standards.
+    completed: false
+    flagged: false
+  O.monitoring-and-auditing.logging-requirements:
+    level: 4
+    applicability: true
+    notes: Rationale for logging-requirements.
+    evidence: Evidence for logging-requirements.
+    completed: true
+    flagged: false
+  O.monitoring-and-auditing.log-collection:
+    level: 5
+    applicability: true
+    notes: Rationale for log-collection.
+    evidence: Evidence for log-collection.
+    completed: true
+    flagged: false
+  O.monitoring-and-auditing.audit-trail:
+    level: 1
+    applicability: true
+    notes: Rationale for audit-trail.
+    evidence: Evidence for audit-trail.
+    completed: false
+    flagged: false
+  O.monitoring-and-auditing.event-monitoring:
+    level: 2
+    applicability: true
+    notes: Rationale for event-monitoring.
+    evidence: Evidence for event-monitoring.
+    completed: true
+    flagged: false
+  O.monitoring-and-auditing.critical-event-alerting:
+    level: 3
+    applicability: true
+    notes: Rationale for critical-event-alerting.
+    evidence: Evidence for critical-event-alerting.
+    completed: true
+    flagged: false
+  O.monitoring-and-auditing.log-review:
+    level: 4
+    applicability: true
+    notes: Rationale for log-review.
+    evidence: Evidence for log-review.
+    completed: false
+    flagged: true
+  R.sourcing.resource-identification:
+    level: 5
+    applicability: true
+    notes: Rationale for resource-identification.
+    evidence: Evidence for resource-identification.
+    completed: true
+    flagged: false
+  R.sourcing.resource-definition:
+    level: 1
+    applicability: true
+    notes: Rationale for resource-definition.
+    evidence: Evidence for resource-definition.
+    completed: true
+    flagged: false
+  R.sourcing.resource-availability:
+    level: 2
+    applicability: true
+    notes: Rationale for resource-availability.
+    evidence: Evidence for resource-availability.
+    completed: false
+    flagged: false
+  R.sourcing.resource-review:
+    level: 3
+    applicability: true
+    notes: Rationale for resource-review.
+    evidence: Evidence for resource-review.
+    completed: true
+    flagged: false
+  R.knowledge-and-training.training-plan:
+    level: 4
+    applicability: true
+    notes: Rationale for training-plan.
+    evidence: Evidence for training-plan.
+    completed: true
+    flagged: false
+  R.knowledge-and-training.personnel-training:
+    level: 5
+    applicability: true
+    notes: Rationale for personnel-training.
+    evidence: Evidence for personnel-training.
+    completed: false
+    flagged: false
+  R.knowledge-and-training.security-awareness-training:
+    level: 1
+    applicability: true
+    notes: Rationale for security-awareness-training.
+    evidence: Evidence for security-awareness-training.
+    completed: true
+    flagged: true
+  R.knowledge-and-training.education-plan:
+    level: 2
+    applicability: true
+    notes: Rationale for education-plan.
+    evidence: Evidence for education-plan.
+    completed: true
+    flagged: false
+  R.knowledge-and-training.knowledge-review:
+    level: 3
+    applicability: true
+    notes: Rationale for knowledge-review.
+    evidence: Evidence for knowledge-review.
+    completed: false
+    flagged: false
+  R.awareness.awareness-plan:
+    level: 4
+    applicability: true
+    notes: Rationale for awareness-plan.
+    evidence: Evidence for awareness-plan.
+    completed: true
+    flagged: false
+  R.awareness.pki-disclosure:
+    level: 5
+    applicability: true
+    notes: Rationale for pki-disclosure.
+    evidence: Evidence for pki-disclosure.
+    completed: true
+    flagged: false
+  R.awareness.single-point-of-contact:
+    level: 1
+    applicability: true
+    notes: Rationale for single-point-of-contact.
+    evidence: Evidence for single-point-of-contact.
+    completed: false
+    flagged: false
+  R.awareness.timely-communication:
+    level: 2
+    applicability: true
+    notes: Rationale for timely-communication.
+    evidence: Evidence for timely-communication.
+    completed: true
+    flagged: false
+organizationName: Acme Root CA
+assessorPosition: external
+assessorCompany: Acme Consulting
+assessmentType: formal
+startDate: '2026-01-01'
+targetDate: '2026-03-01'
+finishDate: '2026-02-20'
+pkiEnvironment:
+  components: Root CA, two policy CAs, RA/registration portal, OCSP responders.
+  outOfScopeConsiderations: Legacy self-signed device certificates are excluded.
+  highLevelDesign: >-
+    The production PKI environment spans three tiers: an offline air-gapped root
+    CA held in a hardware security module inside a controlled vault, an issuing
+    tier of policy CAs dedicated per business line (retail banking, corporate
+    treasury, and internal IT operations), and a set of registration authorities
+    integrated with the corporate identity provider for automated enrollment.
+    Certificates are issued for TLS server authentication, S/MIME email
+    protection, code signing for internally developed applications, and device
+    identity for the internal IoT fleet. Key ceremonies for the root and policy
+    CAs are performed twice a year with an independent witness and recorded on
+    video for audit purposes, and revocation is published via both CRL and OCSP
+    with a four-hour refresh cadence across all issuing tiers.
+  pointsOfInteraction: Corporate IdP, internal ticketing system, HSM vault.
+workspace:
+  intake:
+    - questionId: intake-1
+      question: How many CAs?
+      answer: Three.
+  workingNotes: Interviews scheduled for week 3.
+  artifacts:
+    - id: art-1
+      title: CP/CPS v4
+      locator: dms://policies/cps-v4
+    - id: art-2
+      title: Key ceremony script
+      locator: ''
+      notes: Draft
+  pocs:
+    - id: poc-fixture-1
+      name: Dana Lee
+      role: PKI Architect
+      contact: dana@example.test
+  checklist:
+    - itemId: chk-1
+      label: Kick-off held
+      done: true
+      custom: true
+    - itemId: chk-2
+      label: Evidence collected
+      done: false
+      custom: true
+actionPlans:
+  categories:
+    G.strategy-and-vision:
+      targetLevel: 5
+      objectives:
+        - id: obj-1
+          text: Publish a CP/CPS
+      responsiblePocId: poc-fixture-1
+      targetDate: '2026-06-01'
+      outputs:
+        - id: out-1
+          text: Signed CP/CPS document
+      tasks:
+        - itemId: task-1
+          label: Draft policy
+          done: false
+      resources: Legal counsel, 2 FTE-weeks
+      comments: Coordinate with the compliance team.
+    G.policies-and-documentation:
+      targetLevel: 4

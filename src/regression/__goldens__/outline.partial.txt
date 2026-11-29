@@ -1,0 +1,549 @@
+## self / Overview
+shell:
+  div .pkimm-assessment-container #1
+    header .pkimm-main-header #2
+      div .pkimm-header-top #3
+        img .pkimm-logo
+        div .pkimm-header-actions #4
+          tablist "Assessment view mode" .pkimm-view-mode-switch
+            tab "Self" .active.pkimm-view-mode-switch__option pressed=true
+            tab "Full" .pkimm-view-mode-switch__option pressed=false
+          span "Stored in this browser only. All assessm…" .pkimm-privacy-chip
+            span "🔒"
+          status .pkimm-save-status live=polite
+          button "Help" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--md
+          div .pkimm-target-dropdown-container #5
+            button "Assessing: Original▼" .interactive.pkimm-target-badge #6
+              span .target-dot
+              span "Assessing:" .assessing-label
+              span "▼" .dropdown-arrow
+      div .pkimm-tabs-scroller #7
+        span .pkimm-tabs-fade.pkimm-tabs-fade--left
+        nav "Assessment sections" .pkimm-tabs #8
+          div .pkimm-tabs__group.pkimm-tabs__group--content #9
+            button "Overview" .active
+            button "Governance"
+            button "Management"
+            button "Operations"
+            button "Resources"
+            button "Report"
+          div .pkimm-tabs__group.pkimm-tabs__group--meta
+            button "Extensions"
+            button "Assessments"
+        span .pkimm-tabs-fade.pkimm-tabs-fade--right
+    div .pkimm-content-container #10
+      div .pkimm-chart-container #11
+        p "3 - Advanced"
+        div .pkimm-chart-progress live=polite #12
+          div .pkimm-chart-progress__row.pkimm-chart-progress__row--level-3.pkimm-chart-progress__row--overall #13
+            div .pkimm-chart-progress__header #14
+              span .pkimm-chart-progress__label
+                span "Overall" .pkimm-chart-progress__label-text
+              span "3 - Advanced · 1% → L4" .pkimm-chart-progress__level
+              span "14 / 15" .pkimm-chart-progress__count
+            div .pkimm-chart-progress__bar
+              div .pkimm-chart-progress__fill
+          div .pkimm-chart-progress__row.pkimm-chart-progress__row--level-3 = #13 0ef25d15
+          div .pkimm-chart-progress__row.pkimm-chart-progress__row--level-2 = #13 351eb3dc
+          div .pkimm-chart-progress__row.pkimm-chart-progress__row--level-3 = #13 a3c57101
+          div .pkimm-chart-progress__row.pkimm-chart-progress__row--level-4 = #13 b9bde00d
+        div "Version: {v}" .pkimm-version
+panel:
+  div .pkimm-categories-container #1
+    section .pkimm-card.pkimm-card--pad-lg.pkimm-overview #2
+      div .pkimm-overview__hero
+        h1 "PKI Maturity Model" .pkimm-overview__title
+        span "Self assessment" .pkimm-overview__chip
+      p "Get a quick read on your PKI's maturity …" .pkimm-overview__intro
+      div .pkimm-overview__guide #3
+        h2 "How the quick self-assessment works" .pkimm-overview__guide-heading
+        ol .pkimm-overview__steps #4
+          li .pkimm-overview__step
+            span "Rate categories" .pkimm-overview__step-chip
+              span "1" .pkimm-overview__step-num
+          li .pkimm-overview__step
+            span "Review report" .pkimm-overview__step-chip
+              span "2" .pkimm-overview__step-num
+        div .pkimm-overview__facts #5
+          div .pkimm-overview__fact
+            div "Time" .pkimm-overview__fact-label
+            div "~10–15 minutes." .pkimm-overview__fact-body
+          div .pkimm-overview__fact
+            div "What you'll need" .pkimm-overview__fact-label
+            div "Familiarity with your PKI — no evidence …" .pkimm-overview__fact-body
+          div .pkimm-overview__fact
+            div "Private" .pkimm-overview__fact-label
+            div "Everything stays in this browser — nothi…" .pkimm-overview__fact-body
+        p "This is a starting point. For a rigorous…" .pkimm-overview__note
+        p "Need help on any screen? Open the ? butt…" .pkimm-overview__note
+      h2 "The five maturity levels" .pkimm-overview__section-heading
+      p "Each category is rated on this ladder — …" .pkimm-overview__section-sub
+      ol "The five PKI maturity levels, from Initi…" .pkimm-maturity-ladder #6
+        li .pkimm-maturity-ladder__rung #7
+          div .pkimm-maturity-ladder__bar.pkimm-maturity-ladder__bar--lvl-1
+            span "1" .pkimm-maturity-ladder__badge
+          div .pkimm-maturity-ladder__label
+            span "Initial" .pkimm-maturity-ladder__name
+            span "Unpredictable, poorly controlled, always…" .pkimm-maturity-ladder__desc
+        li .pkimm-maturity-ladder__rung = #7 59b027a8
+        li .pkimm-maturity-ladder__rung = #7 d0f7690f
+        li .pkimm-maturity-ladder__rung = #7 bfd73207
+        li .pkimm-maturity-ladder__rung = #7 656acafb
+      h2 "Resources" .pkimm-overview__section-heading
+      div .pkimm-overview__resources #8
+        link "PKI maturity modelModel definition and assessment process." .pkimm-overview__resource href="https://pkic.org/wg/pkimm/model/"
+          span "PKI maturity model" .pkimm-overview__resource-title
+          span "Model definition and assessment process." .pkimm-overview__resource-desc
+        link "Categories descriptionRequirements, guidance, and references." .pkimm-overview__resource href="https://pkic.org/wg/pkimm/model/categories/"
+          span "Categories description" .pkimm-overview__resource-title
+          span "Requirements, guidance, and references." .pkimm-overview__resource-desc
+        link "Assessment processHow the assessment works." .pkimm-overview__resource href="https://pkic.org/wg/pkimm/model/assessment/"
+          span "Assessment process" .pkimm-overview__resource-title
+          span "How the assessment works." .pkimm-overview__resource-desc
+        link "Extension frameworkAssess through an added lens." .pkimm-overview__resource href="https://pkic.org/wg/pkimm/extensions/"
+          span "Extension framework" .pkimm-overview__resource-title
+          span "Assess through an added lens." .pkimm-overview__resource-desc
+        link "Community discussionIdeas, questions, and feedback." .pkimm-overview__resource href="https://github.com/orgs/pkic/discussions/categories/pki-maturity-model-pkimm"
+          span "Community discussion" .pkimm-overview__resource-title
+          span "Ideas, questions, and feedback." .pkimm-overview__resource-desc
+    div .pkimm-continue-cta
+      button "Continue to Governance" .pkimm-btn.pkimm-btn--md.pkimm-btn--primary
+        span .pkimm-btn__icon
+cards: pkimm-card ×1
+
+## self / Governance
+shell (difference from this mode's first view):
+  - button "Overview" .active
+  - button "Governance"
+  + button "Overview"
+  + button "Governance" .active
+panel:
+  div .pkimm-categories-container #1
+    div .pkimm-module #2
+      div "Consist of the leadership, overall struc…" .pkimm-module-description
+      p "Rate each category from your own knowled…" .pkimm-module__intro
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card #3
+        div .pkimm-category-header #4
+          div .pkimm-category-text #5
+            label .pkimm-toggle-switch
+              input:checkbox "Strategy and vision applicable" checked
+              span .pkimm-slider
+            button "Help on category applicability" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            strong "Strategy and vision"
+          div .level-1.pkimm-category-calculated-badge
+            span "Calculated: 1 - Initial" .pkimm-category-calculated-badge__label
+        div "Trusted and secure PKI must be properly …" .pkimm-category-description
+        div .pkimm-levels #6
+          div .pkimm-level-card.selected
+            div "Initial" .pkimm-level-name
+            div "There are no leadership responsibilities…" .pkimm-level-description
+          div .pkimm-level-card
+            div "Foundational" .pkimm-level-name
+            div "Basic vision has been developed but not …" .pkimm-level-description
+          div .pkimm-level-card
+            div "Advanced" .pkimm-level-name
+            div "There is a responsible sponsor of the PK…" .pkimm-level-description
+          div .pkimm-level-card
+            div "Managed" .pkimm-level-name
+            div "Strategy and vision are followed and reg…" .pkimm-level-description
+          div .pkimm-level-card
+            div "Optimized" .pkimm-level-name
+            div "Strategy and vision are fully in line wi…" .pkimm-level-description
+        label "Notes" .pkimm-category-notes-field
+          span "Notes"
+          textarea "Notes" .pkimm-field__control value=""
+        details .pkimm-category-references #7
+          summary "References (3)"
+          li #8
+            link "ISO/IEC 27001 - Information security management systems - Requirements" href="https://www.iso.org/standard/27001"
+            span "— ISO/IEC" .pkimm-category-references__authority
+            span "GLOBAL" .pkimm-category-references__region
+          li = #8 3cf4bf1f
+          li = #8 cfb17f77
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card #9
+        div .pkimm-category-header #10
+          div .pkimm-category-text = #5 6ba85f01
+        div "Documented policies plays an important r…" .pkimm-category-description
+        div .pkimm-levels = #6 210828bc
+        label "Notes" .pkimm-category-notes-field
+          span "Notes"
+          textarea "Notes" .pkimm-field__control value=""
+        details .pkimm-category-references #11
+          summary "References (10)"
+          li = #8 64e6c510
+          … ×36 more like it 480d6670
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card #12
+        div .pkimm-category-header = #10 c5e34027
+        div "Compliance refers to the ability of an o…" .pkimm-category-description
+        div .pkimm-levels = #6 917d4817
+        label "Notes" .pkimm-category-notes-field
+          span "Notes"
+          textarea "Notes" .pkimm-field__control value=""
+        details .pkimm-category-references #13
+          summary "References (2)"
+          li = #8 a981542c
+          li = #8 678e07f5
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card #14
+        div .pkimm-category-header = #10 d976aea5
+        div "Proper and effective processes and proce…" .pkimm-category-description
+        div .pkimm-levels = #6 a1fc356a
+        label "Notes" .pkimm-category-notes-field
+          span "Notes"
+          textarea "Notes" .pkimm-field__control value=""
+        details .pkimm-category-references = #7 ace07971
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card = #9 8f6a025c
+    div .pkimm-continue-cta
+      button "Continue to Management" .pkimm-btn.pkimm-btn--md.pkimm-btn--primary
+        span .pkimm-btn__icon
+cards: pkimm-card ×5, pkimm-category-card ×5, pkimm-level-card ×25
+
+## self / Management
+shell (difference from this mode's first view):
+  - button "Overview" .active
+  - button "Management"
+  + button "Overview"
+  + button "Management" .active
+panel:
+  div .pkimm-categories-container #1
+    div .pkimm-module #2
+      div "Translates the governance into actions t…" .pkimm-module-description
+      p "Rate each category from your own knowled…" .pkimm-module__intro
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card #3
+        div .pkimm-category-header #4
+          div .pkimm-category-text #5
+            label .pkimm-toggle-switch
+              input:checkbox "Key management applicable" checked
+              span .pkimm-slider
+            button "Help on category applicability" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            strong "Key management"
+        div "Key management is the set of techniques …" .pkimm-category-description
+        div .pkimm-levels #6
+          div .pkimm-level-card.selected
+            div "Initial" .pkimm-level-name
+            div "No key management is defined. There are …" .pkimm-level-description
+          div .pkimm-level-card
+            div "Foundational" .pkimm-level-name
+            div "Responsibilities and roles for key manag…" .pkimm-level-description
+          div .pkimm-level-card
+            div "Advanced" .pkimm-level-name
+            div "Key management and lifecycle is document…" .pkimm-level-description
+          div .pkimm-level-card
+            div "Managed" .pkimm-level-name
+            div "Encryption and key management policies a…" .pkimm-level-description
+          div .pkimm-level-card
+            div "Optimized" .pkimm-level-name
+            div "Key management is periodically reviewed …" .pkimm-level-description
+        label "Notes" .pkimm-category-notes-field
+          span "Notes"
+          textarea "Notes" .pkimm-field__control value=""
+        details .pkimm-category-references #7
+          summary "References (3)"
+          li #8
+            link "ISO/IEC 27000 family - Information security management" href="https://www.iso.org/standard/iso-iec-27000-family"
+            span "— ISO/IEC" .pkimm-category-references__authority
+            span "GLOBAL" .pkimm-category-references__region
+          li = #8 01c53a91
+          li = #8 e9875932
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card #9
+        div .pkimm-category-header = #4 4d24338d
+        div "Certificate management is the set of tec…" .pkimm-category-description
+        div .pkimm-levels = #6 ac909b2b
+        label "Notes" .pkimm-category-notes-field
+          span "Notes"
+          textarea "Notes" .pkimm-field__control value=""
+        details .pkimm-category-references #10
+          summary "References (11)"
+          li = #8 ea8b046b
+          … ×40 more like it f93d92ee
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card #11
+        div .pkimm-category-header = #4 32948b79
+        div "The PKI implementation is a combination …" .pkimm-category-description
+        div .pkimm-levels = #6 2151a546
+        label "Notes" .pkimm-category-notes-field
+          span "Notes"
+          textarea "Notes" .pkimm-field__control value=""
+        details .pkimm-category-references #12
+          summary "References (4)"
+          li = #8 99e08fad
+          li = #8 278115c9
+          li = #8 63d063d6
+          li = #8 2ae068e1
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card = #3 a49df416
+    div .pkimm-continue-cta
+      button "Continue to Operations" .pkimm-btn.pkimm-btn--md.pkimm-btn--primary
+        span .pkimm-btn__icon
+cards: pkimm-card ×4, pkimm-category-card ×4, pkimm-level-card ×20
+
+## self / Operations
+shell (difference from this mode's first view):
+  - button "Overview" .active
+  - button "Operations"
+  + button "Overview"
+  + button "Operations" .active
+panel:
+  div .pkimm-categories-container #1
+    div .pkimm-module #2
+      div "Includes day to day business as usual ac…" .pkimm-module-description
+      p "Rate each category from your own knowled…" .pkimm-module__intro
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card #3
+        div .pkimm-category-header #4
+          div .pkimm-category-text #5
+            label .pkimm-toggle-switch
+              input:checkbox "Resilience applicable" checked
+              span .pkimm-slider
+            button "Help on category applicability" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            strong "Resilience"
+        div "Resilience is the key for any organizati…" .pkimm-category-description
+        div .pkimm-levels #6
+          div .pkimm-level-card
+            div "Initial" .pkimm-level-name
+            div "There is no resilience strategy or requi…" .pkimm-level-description
+          div .pkimm-level-card
+            div "Foundational" .pkimm-level-name
+            div "Risk assessment and business impact anal…" .pkimm-level-description
+          div .pkimm-level-card
+            div "Advanced" .pkimm-level-name
+            div "Resilience strategy is defined and imple…" .pkimm-level-description
+          div .pkimm-level-card
+            div "Managed" .pkimm-level-name
+            div "The infrastructure resilience is often p…" .pkimm-level-description
+          div .pkimm-level-card.selected
+            div "Optimized" .pkimm-level-name
+            div "Analysis and assessment is regularly upd…" .pkimm-level-description
+        label "Notes" .pkimm-category-notes-field
+          span "Notes"
+          textarea "Notes" .pkimm-field__control value=""
+        details .pkimm-category-references #7
+          summary "References (11)"
+          li #8
+            link "ISO/IEC 27005 - Guidance on managing information security risks" href="https://www.iso.org/standard/80585.html"
+            span "— ISO/IEC" .pkimm-category-references__authority
+            span "GLOBAL" .pkimm-category-references__region
+          … ×40 more like it 03c56106
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card #9
+        div .pkimm-category-header = #4 929b18cf
+        div "Automation of certificate management is …" .pkimm-category-description
+        div .pkimm-levels = #6 3de81167
+        label "Notes" .pkimm-category-notes-field
+          span "Notes"
+          textarea "Notes" .pkimm-field__control value=""
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card = #3 1c7ae9df
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card #10
+        div .pkimm-category-header = #4 247d8c82
+        div "Monitoring and auditing establish the ne…" .pkimm-category-description
+        div .pkimm-levels = #6 a36572fe
+        label "Notes" .pkimm-category-notes-field
+          span "Notes"
+          textarea "Notes" .pkimm-field__control value=""
+        details .pkimm-category-references #11
+          summary "References (5)"
+          li = #8 278115c9
+          li = #8 99e08fad
+          li = #8 a5f63e45
+          li = #8 74f9acaa
+          li = #8 64e6c510
+    div .pkimm-continue-cta
+      button "Continue to Resources" .pkimm-btn.pkimm-btn--md.pkimm-btn--primary
+        span .pkimm-btn__icon
+cards: pkimm-card ×4, pkimm-category-card ×4, pkimm-level-card ×20
+
+## self / Resources
+shell (difference from this mode's first view):
+  - button "Overview" .active
+  - button "Resources"
+  + button "Overview"
+  + button "Resources" .active
+panel:
+  div .pkimm-categories-container #1
+    div .pkimm-module #2
+      div "Ensures that the activities related to t…" .pkimm-module-description
+      p "Rate each category from your own knowled…" .pkimm-module__intro
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card #3
+        div .pkimm-category-header #4
+          div .pkimm-category-text #5
+            label .pkimm-toggle-switch
+              input:checkbox "Sourcing applicable" checked
+              span .pkimm-slider
+            button "Help on category applicability" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+            strong "Sourcing"
+        div "PKI is a complex system that requires a …" .pkimm-category-description
+        div .pkimm-levels #6
+          div .pkimm-level-card
+            div "Initial" .pkimm-level-name
+            div "The resources needed for the PKI are not…" .pkimm-level-description
+          div .pkimm-level-card
+            div "Foundational" .pkimm-level-name
+            div "Resource are identified and documented. …" .pkimm-level-description
+          div .pkimm-level-card
+            div "Advanced" .pkimm-level-name
+            div "Resources are identified, documented, an…" .pkimm-level-description
+          div .pkimm-level-card.selected
+            div "Managed" .pkimm-level-name
+            div "Resources are identified, documented, an…" .pkimm-level-description
+          div .pkimm-level-card
+            div "Optimized" .pkimm-level-name
+            div "Resources are periodically reviewed and …" .pkimm-level-description
+        label "Notes" .pkimm-category-notes-field
+          span "Notes"
+          textarea "Notes" .pkimm-field__control value=""
+        details .pkimm-category-references #7
+          summary "References (1)"
+          li #8
+            link "ISO/IEC 20000 and related standards" href="https://www.iso.org/standard/70636.html"
+            span "— ISO/IEC" .pkimm-category-references__authority
+            span "GLOBAL" .pkimm-category-references__region
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card #9
+        div .pkimm-category-header = #4 5d31cd3e
+        div "The purpose of this category is to ensur…" .pkimm-category-description
+        div .pkimm-levels = #6 6ca656c2
+        label "Notes" .pkimm-category-notes-field
+          span "Notes"
+          textarea "Notes" .pkimm-field__control value=""
+        details .pkimm-category-references #10
+          summary "References (4)"
+          li = #8 da3115e8
+          li = #8 270d3529
+          li = #8 a1f763f9
+          li = #8 da03a09f
+      div .pkimm-card.pkimm-card--pad-lg.pkimm-category-card #11
+        div .pkimm-category-header = #4 91cc10dd
+        label "Reason this category is not applicableOut of scope for this review cyc…" .pkimm-category-reason-field
+          span "Reason this category is not applicable"
+          textarea "Reason this category is not applicable" .pkimm-field__control value="Out of scope for this review cycle."
+    div .pkimm-continue-cta
+      button "Continue to Report" .pkimm-btn.pkimm-btn--md.pkimm-btn--primary
+        span .pkimm-btn__icon
+cards: pkimm-card ×3, pkimm-category-card ×3, pkimm-level-card ×10
+
+## self / Report
+shell (difference from this mode's first view):
+  - button "Overview" .active
+  - button "Report"
+  + button "Overview"
+  + button "Report" .active
+panel:
+  div .pkimm-categories-container #1
+    div .pkimm-card.pkimm-card--pad-lg.pkimm-report #2
+      h1 "PKI Maturity Report"
+      div .pkimm-user-inputs #3
+        label "Assessment Name:" .pkimm-field
+          span "Assessment Name:" .pkimm-field__label
+          input:text "Assessment Name:" .pkimm-field__control value="Partial self-review"
+        label "Assessor Name:" .pkimm-field
+          span "Assessor Name:" .pkimm-field__label
+          input:text "Assessor Name:" .pkimm-field__control value="A. Assessor"
+        label "Description of the Use Case:Mid-cycle checkpoint." .pkimm-field
+          span "Description of the Use Case:" .pkimm-field__label
+          textarea "Description of the Use Case:" .pkimm-field__control value="Mid-cycle checkpoint."
+      status .pkimm-banner.pkimm-banner--info
+      div .pkimm-module-widgets
+        div "Overall PKI Maturity Level 3 - Advanced" .level-3.pkimm-maturity-widget.undefined
+      details .pkimm-metrics-help #4
+        summary "About these metrics"
+        dt "Overall PKI Maturity Level"
+        dd "Weighted average of all assessed core ca…"
+      h3 "Module Weighted Maturity Levels"
+      div .pkimm-module-widgets.pkimm-module-widgets--with-progress #5
+        div .pkimm-module-progress-card #6
+          div "Governance 3 - Advanced" .level-3.pkimm-maturity-widget.pkimm-module-maturity-widget
+          div .pkimm-module-progress.pkimm-module-progress--level-3 #7
+            progressbar "Governance completion" .pkimm-module-progress__bar
+              div .pkimm-module-progress__fill
+            span "5 / 5" .pkimm-module-progress__count
+        div .pkimm-module-progress-card = #6 c8816438
+        div .pkimm-module-progress-card = #6 0a49a95d
+        div .pkimm-module-progress-card = #6 a1cd21ce
+      h3 "Assessment Details"
+      div .pkimm-report-content #8
+        table cols="Module|Category|Weight|Maturity Level" rows=16 #9
+          tr #10
+            th "Module"
+            th "Category"
+            th "Weight"
+            th "Maturity Level"
+          tr #11
+            td "Governance"
+            td "Strategy and vision"
+            td "5"
+            span "1 - Initial" .pkimm-level-badge.pkimm-level-badge--1.pkimm-level-badge--soft
+          tr = #11 aeb82460
+          tr = #11 3291f7fc
+          tr = #11 934f7ae9
+          tr = #11 a744e6fb
+          tr = #11 01b28b5d
+          tr = #11 f8a009aa
+          tr = #11 caced2d3
+          tr = #11 7cf4b268
+          tr = #11 64c2f394
+          tr = #11 30964c70
+          tr = #11 ee19b69c
+          tr = #11 492c3ae2
+          tr = #11 100c2e12
+          tr = #11 954de53e
+          tr = #11 5299e28d
+      div .pkimm-actions-container #12
+        button "Share progress" .pkimm-btn.pkimm-btn--md.pkimm-btn--secondary
+        button "Download assessment" .pkimm-btn.pkimm-btn--md.pkimm-btn--secondary
+        button "Export to PDF" .pkimm-btn.pkimm-btn--md.pkimm-btn--primary
+        button "Reset" .pkimm-btn.pkimm-btn--md.pkimm-btn--secondary
+cards: pkimm-card ×1, pkimm-module-progress-card ×4
+
+## self / Extensions
+shell (difference from this mode's first view):
+  - button "Overview" .active
+  - button "Extensions"
+  + button "Overview"
+  + button "Extensions" .active
+panel:
+  div .pkimm-categories-container #1
+    div .pkimm-extensions-tab #2
+      h2 "Extensions"
+      p "Assess your PKI through an added lens. E…" .pkimm-extensions-tab__intro
+      p "Select which extensions are enabled. Ena…" .description
+      div .pkimm-extensions-tab__upload-row #3
+        button "Upload extension" .pkimm-btn.pkimm-btn--md.pkimm-btn--secondary
+          span .pkimm-btn__icon
+        input:file accept=".yaml,.yml"
+        button "Help with extensions" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--sm
+      p "No extensions yet. Upload a extension to…" .pkimm-extensions-tab__empty
+        code ".yaml"
+      div .extensions-list
+cards: none
+
+## self / Assessments
+shell (difference from this mode's first view):
+  - button "Overview" .active
+  - button "Assessments"
+  + button "Overview"
+  + button "Assessments" .active
+panel:
+  div .pkimm-categories-container #1
+    section .pkimm-assessment-manager.pkimm-card.pkimm-card--pad-lg #2
+      header .pkimm-assessment-manager__header #3
+        h2 "Saved assessments"
+        div .pkimm-assessment-manager__primary-actions #4
+          button "New assessment" .pkimm-btn.pkimm-btn--md.pkimm-btn--primary
+            span .pkimm-btn__icon
+          button "Import file" .pkimm-btn.pkimm-btn--md.pkimm-btn--secondary
+            span .pkimm-btn__icon
+          input:file accept=".yaml,.yml"
+      ul .pkimm-assessment-manager__list #5
+        li #6
+          article .pkimm-assessment-card.pkimm-card.pkimm-card--elevated.pkimm-card--pad-md #7
+            div .pkimm-assessment-card__headline #8
+              span "Active" .pkimm-assessment-card__active-badge
+              span "Partial self-review" .pkimm-assessment-card__name
+              span "Full" .pkimm-assessment-card__mode-pill
+            div .pkimm-assessment-card__maturity #9
+              span "3 - Advanced" .pkimm-level-badge.pkimm-level-badge--3.pkimm-level-badge--soft
+              div .pkimm-assessment-card__bar.pkimm-assessment-card__bar--level-3
+                div .pkimm-assessment-card__bar-fill
+              span "14 of 15 assessed" .pkimm-assessment-card__assessed
+            div .pkimm-assessment-card__footer #10
+              div "v 2.0.0 · updated just now" .pkimm-assessment-card__meta
+              div .pkimm-assessment-card__actions #11
+                button "Open" .pkimm-btn.pkimm-btn--secondary.pkimm-btn--sm disabled
+                  span .pkimm-btn__icon
+                div .pkimm-menu
+                  button "More actions for Partial self-review" .pkimm-icon-btn.pkimm-icon-btn--ghost.pkimm-icon-btn--md expanded=false haspopup=menu
+cards: pkimm-assessment-card ×1, pkimm-card ×2

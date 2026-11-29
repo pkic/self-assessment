@@ -1,0 +1,204 @@
+{
+  "assessments": {
+    "indexes": [],
+    "keyPath": "id",
+    "records": [
+      {
+        "key": "fixture-empty",
+        "value": {
+          "fields": "assessmentName assessorName dataVersion enabledExtensions id meta name progress sourceStructure useCaseDescription",
+          "id": "fixture-empty",
+          "meta": {
+            "createdAt": "2026-02-01T08:00:00.000Z",
+            "updatedAt": "2026-03-02T09:30:00.000Z"
+          },
+          "sha256": "b2f03e26059d22ad0ecd1adcd9cef28eb13d081bea22129058b5ff0f75a5ea4d"
+        }
+      },
+      {
+        "key": "fixture-full",
+        "value": {
+          "fields": "actionPlans assessmentName assessmentType assessorCompany assessorName assessorPosition dataVersion enabledExtensions finishDate id meta name organizationName pkiEnvironment progress requirementProgress sourceStructure startDate targetDate useCaseDescription workspace",
+          "id": "fixture-full",
+          "meta": {
+            "createdAt": "2026-02-01T08:00:00.000Z",
+            "updatedAt": "2026-03-02T09:30:00.000Z"
+          },
+          "sha256": "c7ae65a0cc7053c0f2639aeae8569267dcbf138965f76cdc36badc57ba28fb00"
+        }
+      },
+      {
+        "key": "fixture-partial",
+        "value": {
+          "fields": "assessmentName assessorName dataVersion enabledExtensions id meta name progress requirementProgress sourceStructure startDate useCaseDescription",
+          "id": "fixture-partial",
+          "meta": {
+            "createdAt": "2026-02-01T08:00:00.000Z",
+            "updatedAt": "2026-03-02T09:30:00.000Z"
+          },
+          "sha256": "47056d8c1da00bde4f7bd45c39c831f4a82f7aa3b7fdcf1605dbabece9e07f86"
+        }
+      },
+      {
+        "key": "fixture-quick",
+        "value": {
+          "fields": "assessmentName assessorName dataVersion enabledExtensions id meta name progress sourceStructure useCaseDescription",
+          "id": "fixture-quick",
+          "meta": {
+            "createdAt": "2026-02-01T08:00:00.000Z",
+            "updatedAt": "2026-03-02T09:30:00.000Z"
+          },
+          "sha256": "29a80096486ccb60bc893fd0d7101f03c7be086f155c83aca7bf2639d30c497d"
+        }
+      }
+    ]
+  },
+  "meta": {
+    "indexes": [],
+    "keyPath": null,
+    "records": [
+      {
+        "key": "deletions",
+        "value": {}
+      },
+      {
+        "key": "lastExport:fixture-full",
+        "value": "2026-03-02T09:30:00.000Z"
+      },
+      {
+        "key": "scopeTemplates",
+        "value": [
+          {
+            "createdAt": "2026-03-02T09:30:00.000Z",
+            "dataVersion": "2.0.0",
+            "id": "tpl-1",
+            "name": "Issuing CA only",
+            "outOfScopeCategoryKeys": [
+              "R.knowledge-and-training"
+            ],
+            "outOfScopeRequirementKeys": [],
+            "updatedAt": "2026-03-02T09:30:00.000Z"
+          }
+        ]
+      },
+      {
+        "key": "state",
+        "value": {
+          "activeId": "fixture-full",
+          "order": [
+            "fixture-empty",
+            "fixture-quick",
+            "fixture-partial",
+            "fixture-full"
+          ],
+          "stateSchemaVersion": 2
+        }
+      }
+    ]
+  },
+  "name": "pkimm-sa",
+  "revisions": {
+    "indexes": [
+      "byAssessment on assessmentId"
+    ],
+    "keyPath": "revId",
+    "records": [
+      {
+        "key": "00000000-0000-4000-8000-000000000001",
+        "value": {
+          "assessment": {
+            "fields": "assessmentName assessorName dataVersion enabledExtensions id meta name progress sourceStructure useCaseDescription",
+            "id": "fixture-empty",
+            "meta": {
+              "createdAt": "2026-02-01T08:00:00.000Z",
+              "updatedAt": "2026-03-02T09:30:00.000Z"
+            },
+            "sha256": "b2f03e26059d22ad0ecd1adcd9cef28eb13d081bea22129058b5ff0f75a5ea4d"
+          },
+          "assessmentId": "fixture-empty",
+          "createdAt": "2026-03-02T09:30:00.000Z",
+          "reason": "timer",
+          "revId": "00000000-0000-4000-8000-000000000001",
+          "seq": 1
+        }
+      },
+      {
+        "key": "00000000-0000-4000-8000-000000000002",
+        "value": {
+          "assessment": {
+            "fields": "assessmentName assessorName dataVersion enabledExtensions id meta name progress sourceStructure useCaseDescription",
+            "id": "fixture-quick",
+            "meta": {
+              "createdAt": "2026-02-01T08:00:00.000Z",
+              "updatedAt": "2026-03-02T09:30:00.000Z"
+            },
+            "sha256": "29a80096486ccb60bc893fd0d7101f03c7be086f155c83aca7bf2639d30c497d"
+          },
+          "assessmentId": "fixture-quick",
+          "createdAt": "2026-03-02T09:30:00.000Z",
+          "reason": "timer",
+          "revId": "00000000-0000-4000-8000-000000000002",
+          "seq": 1
+        }
+      },
+      {
+        "key": "00000000-0000-4000-8000-000000000003",
+        "value": {
+          "assessment": {
+            "fields": "assessmentName assessorName dataVersion enabledExtensions id meta name progress requirementProgress sourceStructure startDate useCaseDescription",
+            "id": "fixture-partial",
+            "meta": {
+              "createdAt": "2026-02-01T08:00:00.000Z",
+              "updatedAt": "2026-03-02T09:30:00.000Z"
+            },
+            "sha256": "47056d8c1da00bde4f7bd45c39c831f4a82f7aa3b7fdcf1605dbabece9e07f86"
+          },
+          "assessmentId": "fixture-partial",
+          "createdAt": "2026-03-02T09:30:00.000Z",
+          "reason": "timer",
+          "revId": "00000000-0000-4000-8000-000000000003",
+          "seq": 1
+        }
+      },
+      {
+        "key": "00000000-0000-4000-8000-000000000004",
+        "value": {
+          "assessment": {
+            "fields": "actionPlans assessmentName assessmentType assessorCompany assessorName assessorPosition dataVersion enabledExtensions finishDate id meta name organizationName pkiEnvironment progress requirementProgress sourceStructure startDate targetDate useCaseDescription workspace",
+            "id": "fixture-full",
+            "meta": {
+              "createdAt": "2026-02-01T08:00:00.000Z",
+              "updatedAt": "2026-03-02T09:30:00.000Z"
+            },
+            "sha256": "c7ae65a0cc7053c0f2639aeae8569267dcbf138965f76cdc36badc57ba28fb00"
+          },
+          "assessmentId": "fixture-full",
+          "createdAt": "2026-03-02T09:30:00.000Z",
+          "reason": "timer",
+          "revId": "00000000-0000-4000-8000-000000000004",
+          "seq": 1
+        }
+      },
+      {
+        "key": "00000000-0000-4000-8000-000000000005",
+        "value": {
+          "assessment": {
+            "fields": "assessmentName assessorName dataVersion enabledExtensions id meta name progress sourceStructure useCaseDescription",
+            "id": "fixture-quick",
+            "meta": {
+              "createdAt": "2026-02-01T08:00:00.000Z",
+              "updatedAt": "2026-03-02T09:30:00.000Z"
+            },
+            "sha256": "29a80096486ccb60bc893fd0d7101f03c7be086f155c83aca7bf2639d30c497d"
+          },
+          "assessmentId": "fixture-quick",
+          "createdAt": "2026-03-02T09:30:00.000Z",
+          "reason": "pre-import",
+          "revId": "00000000-0000-4000-8000-000000000005",
+          "seq": 2
+        }
+      }
+    ]
+  },
+  "version": 1
+}

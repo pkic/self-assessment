@@ -1,0 +1,4 @@
+empty: assessment-1.yaml  stateSchemaVersion 1  16726 bytes  sha256 c90dfd43859d3444cd98a51bc43b042fa09e3363c952de53ccbf8fd039ab49b7
+quick: partial-self-review.yaml  stateSchemaVersion 1  16826 bytes  sha256 066e9663e2e3bf64a0f016c3ae7182b743499150beb320e1660a8366b7fc7ddb
+partial: partial-self-review.yaml  stateSchemaVersion 2  17419 bytes  sha256 f98fb8cc517f2bd0624706facad68d5c1f88060af00de5ad5b0af974fa09ed4b
+full: full-assessment-2026.yaml  stateSchemaVersion 2  36068 bytes  sha256 534d3bdab6ca65198df50328c6b63d208f06352e141f2523a9bd8d8275987db2

@@ -1,0 +1,41 @@
+## self: 6 pages
+page  1:   3 runs  ad8245f17326bf35
+page  2:  13 runs  e41e66e2efc0c1d7
+page  3:  76 runs  5bf840b0686f92f5
+page  4:  36 runs  c32316adb73acb77
+page  5:  20 runs  68262e2b15067473
+page  6:  46 runs  a940a43c6d1c1ac3
+
+## attestation: 3 pages
+page  1:   2 runs  3b3c06d39e363c99
+page  2:  35 runs  387c2ecbf0225ad5
+page  3:  46 runs  a940a43c6d1c1ac3
+
+## assessment: 6 pages
+page  1:   2 runs  e07f6c1ed93dd197
+page  2:  38 runs  482441e70a6887ff
+page  3: 148 runs  ae6ae67aed71763b
+page  4: 114 runs  4b61d183f276bc15
+page  5:  20 runs  03fcf5653e961b7a
+page  6:  46 runs  a940a43c6d1c1ac3
+
+## detailed: 19 pages
+page  1:   2 runs  e1c1b70d3c1a71be
+page  2:  38 runs  482441e70a6887ff
+page  3: 148 runs  ae6ae67aed71763b
+page  4: 114 runs  4b61d183f276bc15
+page  5:  97 runs  57ba8dd9d5d45de2
+page  6: 100 runs  afd69fc9c5c599dd
+page  7: 101 runs  d76916298432735d
+page  8:  82 runs  b03cbe4d2e42b3ef
+page  9: 121 runs  e22803be3637e11c
+page 10:  63 runs  78be02db234d3d37
+page 11:  54 runs  ce0f3ecabb5c17df
+page 12:  62 runs  baa379268dfd074a
+page 13:  64 runs  3c3fe5d8525d7f50
+page 14:  15 runs  d7e823f7fa14bf2b
+page 15:  22 runs  d1a122395a5c6ef0
+page 16: 127 runs  142787d980107fb5
+page 17:   4 runs  4cc48726179a400f
+page 18:  20 runs  03fcf5653e961b7a
+page 19:  46 runs  a940a43c6d1c1ac3

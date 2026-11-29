@@ -1,0 +1,63 @@
+---- page 1 ----
+PKI Maturity Model
+Attestation Report
+{version}
+{generated}
+---- page 2 ----
+Attestation Statement
+PKI Maturity Level: 2 — 2 - Foundational
+Level 2 — 16 of 16 categories, 77 of 77 requirements in scope; 0 excluded — see detailed report
+Assessment Name Full assessment 2026
+Assessor Name J. Reviewer
+Assessed Organization Acme Root CA
+Assessor's Company Acme Consulting
+Assessor Position External
+Assessment Type Formal · Medium confidence
+Model Reference PKI Maturity Model 2.0.0
+Module maturity
+Governance 2 - Foundational
+Management 2 - Foundational
+Operations 2 - Foundational
+Resources 3 - Advanced
+Timeline
+Started: 2026-01-01
+Target completion: 2026-03-01
+Completed: 2026-02-20
+Duration: 50 days
+2 / 3 {version} {generated}
+---- page 3 ----
+About PKI Maturity Model
+The maturity model is based on the Capability Maturity Model Integration (CMMI) developed by Carnegie Mellon University. It should provide the
+following:
+• Quickly understand the current level of capabilities and performance of the PKI
+• Support comparison of PKI maturity with similar organizations based on size or industry (anonymized)
+• Guidance on how to improve the capabilities of the current PKI
+• Improve overall PKI performance
+The PKI maturity model defines 5 levels of the PKI maturity based on different indicators and associated risks.
+Maturity level Short description
+Initial Unpredictable process with poor control and always reactive
+Foundational Process is characterized by each particular case or project and controls are often reactive
+Advanced Process is characterized by organizational standards and controls are proactive
+Managed Processes are measured and controlled, proactive approach
+Optimized Continuous improvement of the processes and procedures, proactive approach for future technology improvement
+About PKI Consortium
+The PKI Consortium is comprised of leading organizations that are committed to improve, create, and collaborate on generic, industry or use-case
+specific policies, procedures, best practices, standards, and tools that advance trust in assets and communication for everyone and everything
+using Public Key Infrastructure (PKI) as well as the security of the internet in general. By engaging with users, regulators, supervisory bodies and
+other interested or relying parties the consortium can address actual issues.
+Useful Resources
+Resource Description
+PKI Consortium PKI Consortium home page
+PKI maturity model Definition of the PKI maturity model and description of the maturity assessment process and procedures in
+order to rate the current maturity level and to track progress
+Categories description Description of PKI maturity model related categories and associated requirement, guidance, assessment
+tips, and references
+PKI maturity assessment process Description of the assessment process
+Extension framework Overview of the extension framework, including structure, scoring model, and the catalog of available
+extensions
+PKI maturity model community
+discussion
+Ideas, questions, or feedback that you want to share or discuss related to the PKI maturity model.
+PKI Maturity Model content © PKI Consortium, CC BY 4.0, pkic.org/pkimm
+Follow us on:
+3 / 3 {version} {generated}
