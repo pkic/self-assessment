@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import type { AssessmentEvidenceFile } from "./types";
 import { Button, Select } from "../ui";
 import { reusableEvidenceFiles } from "./walkthrough";
@@ -38,6 +38,19 @@ export const EvidenceAttachments: React.FC<Props> = ({
   maxFiles,
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [chosen, setChosen] = useState("");
+  // The stored file just attached from the picker: once it is listed, focus
+  // moves to its Remove button, which exists even when the picker is gone.
+  const [picked, setPicked] = useState<string | null>(null);
+  const pickedListed = picked !== null && evidenceIds.includes(picked);
+  useEffect(() => {
+    if (!pickedListed) return;
+    rootRef.current
+      ?.querySelector<HTMLElement>(`[data-evidence-id="${picked}"] button`)
+      ?.focus();
+    setPicked(null);
+  }, [picked, pickedListed]);
   const files = evidenceIds
     .map((id) => evidenceFiles.find((file) => file.id === id))
     .filter((file): file is AssessmentEvidenceFile => Boolean(file));
@@ -48,7 +61,7 @@ export const EvidenceAttachments: React.FC<Props> = ({
       : [];
 
   return (
-    <div className="evidence-assessment-evidence-attachments">
+    <div className="evidence-assessment-evidence-attachments" ref={rootRef}>
       <div className="evidence-assessment-evidence-attachments__header">
         <span>
           {label}
@@ -82,21 +95,34 @@ export const EvidenceAttachments: React.FC<Props> = ({
         />
       </div>
       {reusable.length > 0 ? (
-        <Select
-          label={`Use a file already attached: ${label} for ${ownerLabel}`}
-          hideLabel
-          value=""
-          onChange={(event) => {
-            if (event.target.value) onPick?.(event.target.value);
-          }}
-        >
-          <option value="">Use a file already attached</option>
-          {reusable.map((file) => (
-            <option key={file.id} value={file.id}>
-              {file.name} ({formatBytes(file.size)})
-            </option>
-          ))}
-        </Select>
+        <div className="evidence-assessment-evidence-attachments__header">
+          <Select
+            label={`Use a file already attached: ${label} for ${ownerLabel}`}
+            hideLabel
+            value={reusable.some((file) => file.id === chosen) ? chosen : ""}
+            onChange={(event) => setChosen(event.target.value)}
+          >
+            <option value="">Use a file already attached</option>
+            {reusable.map((file) => (
+              <option key={file.id} value={file.id}>
+                {file.name} ({formatBytes(file.size)})
+              </option>
+            ))}
+          </Select>
+          <Button
+            size="sm"
+            variant="secondary"
+            disabled={!reusable.some((file) => file.id === chosen)}
+            aria-label={`Attach the chosen file: ${label} for ${ownerLabel}`}
+            onClick={() => {
+              setPicked(chosen);
+              setChosen("");
+              onPick?.(chosen);
+            }}
+          >
+            Attach
+          </Button>
+        </div>
       ) : null}
       {description ? (
         <p className="evidence-assessment-evidence-attachments__description">
@@ -106,7 +132,7 @@ export const EvidenceAttachments: React.FC<Props> = ({
       {files.length === 0 ? null : (
         <ul className="evidence-assessment-evidence-attachments__list">
           {files.map((file) => (
-            <li key={file.id}>
+            <li key={file.id} data-evidence-id={file.id}>
               <span>
                 <strong>{file.name}</strong> ({formatBytes(file.size)})
                 <small>SHA-256 {file.sha256.slice(0, 16)}…</small>

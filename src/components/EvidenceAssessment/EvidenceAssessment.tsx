@@ -737,6 +737,8 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
                 const criterionProgress =
                   record.criterionProgress[criterion.id] ??
                   emptyCriterionProgress();
+                // The walkthrough always shows the linked questions; the
+                // profile's questionsForStatuses no longer hides them.
                 const linked = questionPlan[criterion.id];
                 return (
                   <CriterionCard
@@ -779,6 +781,15 @@ export const EvidenceAssessment: React.FC<Props> = ({ src, profile }) => {
                               key={question.id}
                               questionId={question.id}
                               criterionId={shownUnder}
+                              onOpen={() =>
+                                goToOpenItem({
+                                  level: level.number,
+                                  criterionId: shownUnder,
+                                  kind: "answer",
+                                  questionId: question.id,
+                                  label: question.id,
+                                })
+                              }
                             />
                           ),
                         )

@@ -6,6 +6,7 @@ import { parseAssessmentProfile } from "../../assessment-engine/profile";
 import { getBundledAssessmentModelYaml } from "../../defaults/assessmentModels";
 import { getBundledAssessmentProfileYaml } from "../../defaults/assessmentProfiles";
 import { EvidenceAssessment } from "./EvidenceAssessment";
+import { loadEvidenceModel } from "./loadAssessment";
 import { newEvidenceAssessment } from "./machine";
 import { parseEvidenceModel } from "./model";
 import { listEvidenceAssessments, saveEvidenceAssessment } from "./storage";
@@ -13,6 +14,11 @@ import { completeLevels } from "./testFixtures";
 import type { EvidenceAssessmentRecord } from "./types";
 
 jest.mock("./pdf", () => ({ downloadEvidenceAssessmentPdf: jest.fn() }));
+// The real loader, replaceable for one test that needs a model of its own.
+jest.mock("./loadAssessment", () => {
+  const actual = jest.requireActual("./loadAssessment");
+  return { ...actual, loadEvidenceModel: jest.fn(actual.loadEvidenceModel) };
+});
 
 const model = parseEvidenceModel(
   getBundledAssessmentModelYaml("pqcmm", "1.1.0")!,
@@ -130,16 +136,40 @@ describe("PQCMM walkthrough", () => {
     );
     record.questionProgress["3.4.4"].evidenceIds = [];
     const { container } = await open(record, 3);
-    const picker = within(criterion("3.1.3")).getByLabelText(
-      /^Use a file already attached: .* for question 3\.4\.4$/,
+    const card = criterion("3.1.3");
+    const owner = /for question 3\.4\.4$/;
+    const picker = within(card).getByLabelText(
+      new RegExp(`^Use a file already attached: .* ${owner.source}`),
     );
+    const attach = within(card).getByRole("button", {
+      name: new RegExp(`^Attach the chosen file: .* ${owner.source}`),
+    });
+    expect(attach).toBeDisabled();
     expect(await axe(container)).toHaveNoViolations();
+    // Choosing a file attaches nothing; that takes the button.
     fireEvent.change(picker, { target: { value: "fixture-file" } });
     expect(
+      screen.queryByRole("button", {
+        name: "Remove fixture.json from question 3.4.4",
+      }),
+    ).toBeNull();
+    fireEvent.click(attach);
+    // This request takes one file, so the picker is gone; focus is on the
+    // attached file's Remove button instead of lost.
+    expect(
+      model.levels
+        .flatMap((item) => item.assessment.groups)
+        .flatMap((group) => group.questions)
+        .find(({ id }) => id === "3.4.4")!.response!.evidence!.maxFiles,
+    ).toBe(1);
+    expect(picker).not.toBeInTheDocument();
+    expect(attach).not.toBeInTheDocument();
+    expect(document.activeElement).toBe(
       screen.getByRole("button", {
         name: "Remove fixture.json from question 3.4.4",
       }),
-    ).toBeInTheDocument();
+    );
+    expect(await axe(card)).toHaveNoViolations();
     expect(screen.getByText("Nothing is open for Level 3")).toBeInTheDocument();
     // Stored as one file, referenced from the question.
     await act(
@@ -153,5 +183,77 @@ describe("PQCMM walkthrough", () => {
     expect(stored.questionProgress["3.4.4"].evidenceIds).toEqual([
       "fixture-file",
     ]);
+  });
+
+  it("keeps focus usable where more files can still be attached", async () => {
+    const record = completeLevels(
+      newEvidenceAssessment(model, profile),
+      model,
+      3,
+    );
+    record.evidenceFiles.push({
+      ...record.evidenceFiles[0],
+      id: "second-file",
+      name: "second.json",
+      sha256: "1".repeat(64),
+    });
+    await open(record, 3);
+    const card = criterion("3.1.3");
+    const owner = "for criterion 3.1.3";
+    fireEvent.change(
+      within(card).getByLabelText(
+        new RegExp(`^Use a file already attached: .* ${owner}$`),
+      ),
+      { target: { value: "second-file" } },
+    );
+    fireEvent.click(
+      within(card).getByRole("button", {
+        name: new RegExp(`^Attach the chosen file: .* ${owner}$`),
+      }),
+    );
+    expect(document.activeElement).toBe(
+      screen.getByRole("button", {
+        name: "Remove second.json from criterion 3.1.3",
+      }),
+    );
+    // The other stored file is still on offer, with nothing chosen.
+    expect(
+      within(card).getByLabelText(
+        new RegExp(`^Use a file already attached: .* ${owner}$`),
+      ),
+    ).toHaveValue("");
+  });
+
+  it("refers to a shared question without rewriting the page address", async () => {
+    // No question is shared in the 1.1.0 draft, so link one to two criteria.
+    const shared = structuredClone(model);
+    shared.levels
+      .find((item) => item.number === 1)!
+      .criteria.items.find(({ id }) => id === "1.1.2")!
+      .assessmentQuestionIds!.push("1.2.1");
+    jest.mocked(loadEvidenceModel).mockResolvedValueOnce(shared);
+    const before = window.location.href;
+    await open(newEvidenceAssessment(model, profile), 1);
+    const second = criterion("1.1.2");
+    // The form is shown once, under the first criterion that links it.
+    expect(within(second).queryByText(/Which quantum-safe/)).toBeNull();
+    expect(
+      within(criterion("1.1.1")).getByText(/Which quantum-safe/),
+    ).toBeInTheDocument();
+    expect(
+      within(second).getByText(
+        /Question 1\.2\.1 is answered under criterion 1\.1\.1\./,
+      ),
+    ).toBeInTheDocument();
+    expect(await axe(second)).toHaveNoViolations();
+
+    fireEvent.click(
+      within(second).getByRole("link", { name: "Go to question 1.2.1" }),
+    );
+    await frame();
+    expect(window.location.href).toBe(before);
+    expect(document.activeElement?.closest("li")).toBe(
+      within(criterion("1.1.1")).getByText("1.2.1").closest("li"),
+    );
   });
 });

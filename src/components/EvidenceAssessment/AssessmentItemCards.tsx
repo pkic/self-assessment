@@ -239,10 +239,21 @@ export const CriterionCard: React.FC<CriterionCardProps> = ({
 export const QuestionReference: React.FC<{
   questionId: string;
   criterionId: string;
-}> = ({ questionId, criterionId }) => (
+  /** Scrolls to the question and focuses it, without touching the URL. */
+  onOpen: () => void;
+}> = ({ questionId, criterionId, onOpen }) => (
   <li className="evidence-question">
     Question {questionId} is answered under criterion {criterionId}.{" "}
-    <a href={`#question-${questionId}`}>Go to question {questionId}</a>
+    <a
+      href={`#question-${questionId}`}
+      onClick={(event) => {
+        // The widget lives in a host page; its URL fragment is not ours.
+        event.preventDefault();
+        onOpen();
+      }}
+    >
+      Go to question {questionId}
+    </a>
   </li>
 );
 
