@@ -3,6 +3,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { evidenceCriterionPolicy } from "../../assessment-engine/profile";
 import type { GatedCriterionResult } from "../../assessment-engine/methodologies/cumulativeGates";
+import { questionFindingsExplicit } from "./assessmentView";
 import { ChoiceGroup } from "./ChoiceGroup";
 import type { AssessmentProfileData } from "../../assessment-engine/types";
 import { Button, Card, TextArea } from "../ui";
@@ -14,6 +15,11 @@ import {
   questionResponseIssues,
   responseDefinition,
 } from "./questionResponse";
+import {
+  nonSupportingAnswers,
+  splitGuidance,
+  type OpenItem,
+} from "./walkthrough";
 import type {
   AssessmentEvidenceFile,
   EvidenceCriterion,
@@ -43,57 +49,17 @@ interface CriterionCardProps {
   passingStatuses: string[];
   /** Whether the methodology asks for evidence at this criterion's level. */
   evidenceRequired: boolean;
-  /**
-   * Whether the current status opens the support section (linked questions,
-   * evidence). Statuses that don't only ask what is missing.
-   */
-  supportOpen: boolean;
+  /** What still keeps this criterion from counting, each item named. */
+  openItems: OpenItem[];
   evidenceFiles: AssessmentEvidenceFile[];
   onUpdate: (update: Partial<EvidenceCriterionProgress>) => void;
   onAddEvidence: (files: FileList) => Promise<void>;
+  /** Attaches a file already stored in this assessment. */
+  onPickEvidence: (id: string) => void;
   onRemoveEvidence: (id: string) => void;
   /** The assessment questions linked to this criterion, already rendered. */
   children?: React.ReactNode;
 }
-
-const plural = (count: number, one: string, many: string): string =>
-  `${count} ${count === 1 ? one : many}`;
-
-/**
- * What still stands between a claimed criterion and counting, as one
- * sentence fragment list ("2 more answers", "evidence").
- */
-const outstandingParts = (
-  result: GatedCriterionResult | undefined,
-): string[] => {
-  if (!result?.statusPasses || result.met) return [];
-  const parts: string[] = [];
-  const unanswered =
-    result.questionIds.length - result.supportingQuestionIds.length;
-  if (unanswered > 0) {
-    parts.push(`${plural(unanswered, "more answer", "more answers")}`);
-  }
-  if (result.evidenceRequired && !result.evidencePasses) {
-    parts.push("evidence");
-  }
-  return parts;
-};
-
-/** The line that opens a criterion's support section, if any. */
-const supportIntroText = (
-  passing: boolean,
-  passingLabel: string,
-  outstanding: string[],
-  questionCount: number,
-): string | null => {
-  if (passing && outstanding.length > 0) {
-    return `This counts as ${passingLabel} once it has ${outstanding.join(" and ")}.`;
-  }
-  if (!passing && questionCount > 0) {
-    return "Answer the questions to record what is already in place.";
-  }
-  return null;
-};
 
 const StateChip: React.FC<{
   result?: GatedCriterionResult;
@@ -127,6 +93,7 @@ const CriterionEvidence: React.FC<
     | "evidenceFiles"
     | "onUpdate"
     | "onAddEvidence"
+    | "onPickEvidence"
     | "onRemoveEvidence"
   > & { criterionId: string }
 > = ({
@@ -136,6 +103,7 @@ const CriterionEvidence: React.FC<
   evidenceFiles,
   onUpdate,
   onAddEvidence,
+  onPickEvidence,
   onRemoveEvidence,
 }) => (
   <div className="evidence-criterion__evidence">
@@ -152,7 +120,9 @@ const CriterionEvidence: React.FC<
       evidenceIds={progress.evidenceIds}
       evidenceFiles={evidenceFiles}
       onAdd={onAddEvidence}
+      onPick={onPickEvidence}
       onRemove={onRemoveEvidence}
+      acceptedMediaTypes={policy?.evidence.acceptedMediaTypes}
     />
   </div>
 );
@@ -164,10 +134,11 @@ export const CriterionCard: React.FC<CriterionCardProps> = ({
   policy,
   passingStatuses,
   evidenceRequired,
-  supportOpen,
+  openItems,
   evidenceFiles,
   onUpdate,
   onAddEvidence,
+  onPickEvidence,
   onRemoveEvidence,
   children,
 }) => {
@@ -178,18 +149,10 @@ export const CriterionCard: React.FC<CriterionCardProps> = ({
   const statusLabel = statuses.find(
     (option) => option.value === progress.status,
   )?.label;
-  const decided = progress.status !== "not-assessed";
-  const passing = passingStatuses.includes(progress.status);
-  const outstanding = outstandingParts(result);
-  const questionCount = result?.questionIds.length ?? 0;
   const headingId = `criterion-${criterion.id}`;
-
-  const supportIntro = supportIntroText(
-    passing,
-    passingLabel,
-    outstanding,
-    questionCount,
-  );
+  // Named only once the assessor has concluded; before that the level's
+  // open-items list carries them.
+  const blockers = passingStatuses.includes(progress.status) ? openItems : [];
 
   return (
     <article
@@ -219,6 +182,35 @@ export const CriterionCard: React.FC<CriterionCardProps> = ({
         />
       </header>
 
+      {/* Questions and evidence first; the conclusion is the last action. */}
+      <section
+        className="evidence-criterion__support"
+        aria-label={`Support for criterion ${criterion.id}`}
+      >
+        {children ? (
+          <ol className="evidence-criterion__questions">{children}</ol>
+        ) : null}
+        {evidenceRequired ? (
+          <CriterionEvidence
+            criterionId={criterion.id}
+            policy={policy}
+            progress={progress}
+            evidenceFiles={evidenceFiles}
+            onUpdate={onUpdate}
+            onAddEvidence={onAddEvidence}
+            onPickEvidence={onPickEvidence}
+            onRemoveEvidence={onRemoveEvidence}
+          />
+        ) : null}
+        <TextArea
+          label="Notes and gaps"
+          labelNote="optional"
+          rows={2}
+          value={progress.notes}
+          onChange={(event) => onUpdate({ notes: event.target.value })}
+        />
+      </section>
+
       <div className="evidence-criterion__decision">
         <ChoiceGroup
           legend="Your conclusion"
@@ -228,62 +220,31 @@ export const CriterionCard: React.FC<CriterionCardProps> = ({
           onChange={(status) => onUpdate({ status })}
           passingValues={passingStatuses}
         />
+        {blockers.length > 0 ? (
+          <div className="evidence-question__issues" aria-live="polite">
+            <p>This does not count as {passingLabel} yet. Still open:</p>
+            <ul>
+              {blockers.map((item) => (
+                <li key={`${item.kind}-${item.label}`}>{item.label}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
       </div>
-
-      {decided && supportOpen ? (
-        <section
-          className="evidence-criterion__support"
-          aria-label={`Support for criterion ${criterion.id}`}
-        >
-          {supportIntro ? (
-            <p
-              className={
-                passing
-                  ? "evidence-criterion__intro evidence-criterion__intro--warn"
-                  : "evidence-criterion__intro"
-              }
-            >
-              {supportIntro}
-            </p>
-          ) : null}
-          {children ? (
-            <ol className="evidence-criterion__questions">{children}</ol>
-          ) : null}
-          {evidenceRequired ? (
-            <CriterionEvidence
-              criterionId={criterion.id}
-              policy={policy}
-              progress={progress}
-              evidenceFiles={evidenceFiles}
-              onUpdate={onUpdate}
-              onAddEvidence={onAddEvidence}
-              onRemoveEvidence={onRemoveEvidence}
-            />
-          ) : null}
-          <TextArea
-            label="Notes and gaps"
-            labelNote="optional"
-            rows={2}
-            value={progress.notes}
-            onChange={(event) => onUpdate({ notes: event.target.value })}
-          />
-        </section>
-      ) : null}
-
-      {decided && !supportOpen ? (
-        <div className="evidence-criterion__support evidence-criterion__support--plain">
-          <TextArea
-            label="What is missing?"
-            labelNote="optional"
-            rows={2}
-            value={progress.notes}
-            onChange={(event) => onUpdate({ notes: event.target.value })}
-          />
-        </div>
-      ) : null}
     </article>
   );
 };
+
+/** Stands in for a question whose form is shown under an earlier criterion. */
+export const QuestionReference: React.FC<{
+  questionId: string;
+  criterionId: string;
+}> = ({ questionId, criterionId }) => (
+  <li className="evidence-question">
+    Question {questionId} is answered under criterion {criterionId}.{" "}
+    <a href={`#question-${questionId}`}>Go to question {questionId}</a>
+  </li>
+);
 
 interface QuestionCardProps {
   question: EvidenceQuestion;
@@ -297,6 +258,11 @@ interface QuestionCardProps {
     limits: { acceptedMediaTypes?: string[]; maxFiles?: number },
     files: FileList,
   ) => Promise<void>;
+  /** Attaches a file already stored in this assessment. */
+  onPickEvidence: (
+    limits: { acceptedMediaTypes?: string[]; maxFiles?: number },
+    id: string,
+  ) => void;
   onRemoveEvidence: (id: string) => void;
   /**
    * "step": a numbered item inside its criterion's support section (an
@@ -309,7 +275,11 @@ interface QuestionCardProps {
 const QuestionStatus: React.FC<{
   complete: boolean;
   started: boolean;
-}> = ({ complete, started }) => {
+  unsupported: boolean;
+}> = ({ complete, started, unsupported }) => {
+  if (complete && unsupported) {
+    return <span className="evidence-question__status">Does not support</span>;
+  }
   if (complete) {
     return (
       <span className="evidence-question__status evidence-question__status--ok">
@@ -332,6 +302,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   evidenceFiles,
   onUpdate,
   onAddEvidence,
+  onPickEvidence,
   onRemoveEvidence,
   layout = "card",
 }) => {
@@ -348,14 +319,33 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   const defaults = profile.runtime.questions?.defaults[kind];
   const acceptsEvidence = Boolean(definition.evidence) || kind === "assessment";
   const headingId = `question-${question.id}`;
+  const guidance = splitGuidance(question.guidance ?? "");
+  // Only a question linked to a criterion (a step) can hold one back, and
+  // only when findings are derived from the answers.
+  const unsupported =
+    layout === "step" && !questionFindingsExplicit(profile)
+      ? nonSupportingAnswers(question, savedProgress)
+      : [];
+  const evidenceLimits = {
+    acceptedMediaTypes: definition.evidence?.acceptedMediaTypes,
+    maxFiles: definition.evidence?.maxFiles,
+  };
 
   const body = (
     <>
-      {question.guidance ? (
+      {guidance.lead ? (
         <div className="evidence-question__guidance">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>
-            {question.guidance}
+            {guidance.lead}
           </ReactMarkdown>
+          {guidance.rest ? (
+            <details>
+              <summary>More guidance for question {question.id}</summary>
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                {guidance.rest}
+              </ReactMarkdown>
+            </details>
+          ) : null}
         </div>
       ) : null}
       {/* A profile-defined response form already shows what is expected. */}
@@ -376,15 +366,8 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           ownerLabel={`question ${question.id}`}
           evidenceIds={progress.evidenceIds}
           evidenceFiles={evidenceFiles}
-          onAdd={(files) =>
-            onAddEvidence(
-              {
-                acceptedMediaTypes: definition.evidence?.acceptedMediaTypes,
-                maxFiles: definition.evidence?.maxFiles,
-              },
-              files,
-            )
-          }
+          onAdd={(files) => onAddEvidence(evidenceLimits, files)}
+          onPick={(id) => onPickEvidence(evidenceLimits, id)}
           onRemove={onRemoveEvidence}
           label={definition.evidence?.label ?? defaults?.evidenceLabel}
           description={
@@ -404,6 +387,18 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           </ul>
         </div>
       ) : null}
+      {unsupported.length > 0 ? (
+        <div className="evidence-question__issues">
+          <p>This answer does not support the criterion:</p>
+          <ul>
+            {unsupported.map((entry) => (
+              <li key={entry.fieldKey}>
+                {entry.label}: {entry.answer}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </>
   );
 
@@ -415,7 +410,11 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           {question.question}
         </ReactMarkdown>
       </div>
-      <QuestionStatus complete={issues.length === 0} started={started} />
+      <QuestionStatus
+        complete={issues.length === 0}
+        started={started}
+        unsupported={unsupported.length > 0}
+      />
     </header>
   );
 

@@ -1,12 +1,15 @@
 import React, { useRef } from "react";
 import type { AssessmentEvidenceFile } from "./types";
-import { Button } from "../ui";
+import { Button, Select } from "../ui";
+import { reusableEvidenceFiles } from "./walkthrough";
 
 interface Props {
   ownerLabel: string;
   evidenceIds: string[];
   evidenceFiles: AssessmentEvidenceFile[];
   onAdd: (files: FileList) => Promise<void>;
+  /** Attaches a file already stored in this assessment, by id. */
+  onPick?: (evidenceId: string) => void;
   onRemove: (evidenceId: string) => void;
   disabled?: boolean;
   label?: string;
@@ -26,6 +29,7 @@ export const EvidenceAttachments: React.FC<Props> = ({
   evidenceIds,
   evidenceFiles,
   onAdd,
+  onPick,
   onRemove,
   disabled = false,
   label = "Evidence files",
@@ -37,6 +41,11 @@ export const EvidenceAttachments: React.FC<Props> = ({
   const files = evidenceIds
     .map((id) => evidenceFiles.find((file) => file.id === id))
     .filter((file): file is AssessmentEvidenceFile => Boolean(file));
+  const full = maxFiles !== undefined && files.length >= maxFiles;
+  const reusable =
+    onPick && !disabled && !full
+      ? reusableEvidenceFiles(evidenceFiles, evidenceIds, acceptedMediaTypes)
+      : [];
 
   return (
     <div className="evidence-assessment-evidence-attachments">
@@ -53,9 +62,7 @@ export const EvidenceAttachments: React.FC<Props> = ({
         <Button
           size="sm"
           variant="secondary"
-          disabled={
-            disabled || (maxFiles !== undefined && files.length >= maxFiles)
-          }
+          disabled={disabled || full}
           aria-label={`Attach files: ${label}`}
           onClick={() => inputRef.current?.click()}
         >
@@ -74,6 +81,23 @@ export const EvidenceAttachments: React.FC<Props> = ({
           }}
         />
       </div>
+      {reusable.length > 0 ? (
+        <Select
+          label={`Use a file already attached: ${label} for ${ownerLabel}`}
+          hideLabel
+          value=""
+          onChange={(event) => {
+            if (event.target.value) onPick?.(event.target.value);
+          }}
+        >
+          <option value="">Use a file already attached</option>
+          {reusable.map((file) => (
+            <option key={file.id} value={file.id}>
+              {file.name} ({formatBytes(file.size)})
+            </option>
+          ))}
+        </Select>
+      ) : null}
       {description ? (
         <p className="evidence-assessment-evidence-attachments__description">
           {description}
