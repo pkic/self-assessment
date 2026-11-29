@@ -1,0 +1,27 @@
+{
+  "target": "preview/pr/186",
+  "label": "Pull request #186",
+  "commit": "7ff45acd7b110b478b513879d979b833a02876aa",
+  "builtAt": "2026-11-29T06:05:56.091Z",
+  "custom": true,
+  "models": [
+    {
+      "assessment": "pkimm",
+      "version": "2.0.0",
+      "draft": false,
+      "path": "pkimm/2.0.0"
+    },
+    {
+      "assessment": "pqcmm",
+      "version": "1.0.1",
+      "draft": false,
+      "path": "pqcmm/1.0.1"
+    },
+    {
+      "assessment": "pqcmm",
+      "version": "1.1.0",
+      "draft": true,
+      "path": "pqcmm/1.1.0"
+    }
+  ]
+}
