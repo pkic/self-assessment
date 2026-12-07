@@ -1,0 +1,14 @@
+{
+  "target": "preview/pr/189",
+  "label": "Pull request #189",
+  "commit": "71ee6e5c01554a74d402b7ad7d7e16501d064788",
+  "builtAt": "2026-12-07T14:54:19.779Z",
+  "models": [
+    {
+      "assessment": "pkimm",
+      "version": "2.0.0",
+      "draft": false,
+      "path": "pkimm/2.0.0"
+    }
+  ]
+}
